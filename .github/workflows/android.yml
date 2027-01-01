@@ -66,4 +66,15 @@ jobs:
           fi
       - name: Build signed APK
         if: github.event_name == 'push'
-        run: flutter build apk --release
+        shell: bash
+        run: |
+          rc=0
+          flutter build apk --release > build.txt 2>&1 || rc=$?
+          tail -n 80 build.txt
+          python3 - <<'PY'
+          import sys
+          lines = [l.rstrip() for l in open('build.txt', encoding='utf-8', errors='replace') if l.strip()]
+          for line in lines[-60:]:
+              print('::error title=build::' + line.replace('%', '%25'))
+          PY
+          exit $rc
