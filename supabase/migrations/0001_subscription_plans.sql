@@ -1,3 +1,8 @@
+-- REFERENCE SCHEMA ONLY. Do not apply to the live Tutor's Desk project
+-- (vxexidxdoghdmzvkvgqk), which already has subscription_plans, profiles,
+-- RLS hardening, and bKash replay protection. Use this file only as the
+-- starting schema for a fresh পাঠদান Supabase project.
+
 -- Live plan tiers and prices. The app reads these rows; prices are never
 -- hardcoded in the client. Writes are restricted to the service role.
 

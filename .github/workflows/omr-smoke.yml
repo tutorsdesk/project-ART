@@ -1,0 +1,23 @@
+name: omr-smoke
+
+# Headless OMR gate: geometry, homography, grading rules, and end-to-end
+# synthetic-sheet scans (25/30/50/100Q, all four rotations, bare-paper and
+# count-mismatch guards). Runs on every push and pull request.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  omr-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --fatal-infos
+      - run: flutter test test/omr test/qr --reporter expanded

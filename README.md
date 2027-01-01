@@ -16,11 +16,21 @@ Foundation only (commit 1):
 - Type-checked SharedPreferences readers, Bengali digit normalizer
 - Design-invariant tests (no Material Icons, no glass/blur/gradients, no B&W mode)
 - Supabase migration for `subscription_plans` and `profiles` with RLS
-- CI: Android (analyze, test, format, APK) and Windows build
+- CI: Android (analyze, test, format, APK), Windows build, and `omr-smoke` (headless OMR end-to-end)
 
-Not yet built: the 24 screens, the OMR engine (`OMrGeometry`, orientation probe,
-homography, grading), QR encode/decode, the roster parser, Supabase auth flows,
-and the `omr-smoke` headless job. See the roadmap in the project notes.
+OMR engine (pure Dart, `lib/omr/`):
+
+- `OmrGeometry`: single source of truth for the 1654 x 2339 px (200 dpi) pink drop-out template
+- Homography (DLT solve + inverse), corner-square detection, page rectification
+- Four-rotation orientation probe with the `identity.varMean < 60 && identity.varMean * 2 < blank.varMean` guard
+- Per-panel ring refinement (±12 px, accepted only when it beats (0,0))
+- Red-channel dropout + Bradley-Roth masking; fixed `fillThreshold = 0.45`, `weakThreshold = 0.22`
+- `classifyRow`, `composeDigits` (`?` for unclear), count detection with a mismatch flag
+- `td1:<paperToken>:<total>:<set>` payload codec (QR matrix encode/decode not yet built)
+
+Not yet built: the 24 screens, the QR matrix codec, the photo decoding adapter
+(camera/gallery bytes to `OmrImage`), the roster parser, and Supabase auth flows.
+The OMR code has not yet been compiled or run on a machine with the Flutter SDK.
 
 ## Setup
 

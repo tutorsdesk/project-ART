@@ -20,5 +20,16 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # Bundled Bengali font (HindSiliguri) is added under assets/fonts/ and
-  # declared here once the font files are committed.
+
+  # Bengali fonts. Uncomment once these files exist in assets/fonts/:
+  #   HindSiliguri-Regular.ttf, NotoSerifBengali-Regular.ttf,
+  #   NotoSerifBengali-Bold.ttf
+  # fonts:
+  #   - family: HindSiliguri
+  #     fonts:
+  #       - asset: assets/fonts/HindSiliguri-Regular.ttf
+  #   - family: NotoSerifBengali
+  #     fonts:
+  #       - asset: assets/fonts/NotoSerifBengali-Regular.ttf
+  #       - asset: assets/fonts/NotoSerifBengali-Bold.ttf
+  #         weight: 700
