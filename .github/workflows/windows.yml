@@ -47,8 +47,12 @@ jobs:
           tail -n 80 build.txt
           python3 - <<'PY'
           import sys
-          lines = [l.rstrip() for l in open('build.txt', encoding='utf-8', errors='replace') if l.strip() and 'Unzipping' not in l and '%' not in l]
-          for line in lines[-60:]:
+          import re
+          raw = open('build.txt', encoding='utf-8', errors='replace').read().replace('\r', '\n')
+          lines = [l.rstrip() for l in raw.split('\n') if l.strip()]
+          hits = [l for l in lines if re.search(r'error|fatal|failed|LNK|MSB|C[0-9]{4}', l, re.I)]
+          lines = hits[:40] + ['--- tail ---'] + lines[-15:]
+          for line in lines[:60]:
               print('::error title=build::' + line.replace('%', '%25'))
           PY
           exit $rc
