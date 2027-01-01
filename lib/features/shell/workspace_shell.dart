@@ -1,3 +1,6 @@
+// Material is still the widget library used by this app. The deprecation
+// notice points at a package this project does not depend on yet.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
