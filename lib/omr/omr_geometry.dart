@@ -177,62 +177,66 @@ final class OmrGeometry {
   }
 
   /// Identity grids in fixed order: roll, registration, subject code, set.
-  List<OmrBubbleGrid> get identityGrids => const <OmrBubbleGrid>[
-    OmrBubbleGrid(
-      kind: OmrPanelKind.roll,
-      index: 0,
-      cells: rollDigits,
-      choices: digitChoices,
-      originX: rollX0,
-      originY: identityTop,
-      cellDx: rollPitch,
-      cellDy: 0,
-      choiceDx: 0,
-      choiceDy: digitPitch,
-    ),
-    OmrBubbleGrid(
-      kind: OmrPanelKind.registration,
-      index: 0,
-      cells: registrationDigits,
-      choices: digitChoices,
-      originX: registrationX0,
-      originY: identityTop,
-      cellDx: registrationPitch,
-      cellDy: 0,
-      choiceDx: 0,
-      choiceDy: digitPitch,
-    ),
-    OmrBubbleGrid(
-      kind: OmrPanelKind.subjectCode,
-      index: 0,
-      cells: subjectDigits,
-      choices: digitChoices,
-      originX: subjectX0,
-      originY: identityTop,
-      cellDx: subjectPitch,
-      cellDy: 0,
-      choiceDx: 0,
-      choiceDy: digitPitch,
-    ),
-    OmrBubbleGrid(
-      kind: OmrPanelKind.setCode,
-      index: 0,
-      cells: 1,
-      choices: setCount,
-      originX: setX0,
-      originY: setY,
-      cellDx: 0,
-      cellDy: 0,
-      choiceDx: setPitch,
-      choiceDy: 0,
-    ),
-  ];
+  List<OmrBubbleGrid> get identityGrids {
+    return const <OmrBubbleGrid>[
+      OmrBubbleGrid(
+        kind: OmrPanelKind.roll,
+        index: 0,
+        cells: rollDigits,
+        choices: digitChoices,
+        originX: rollX0,
+        originY: identityTop,
+        cellDx: rollPitch,
+        cellDy: 0,
+        choiceDx: 0,
+        choiceDy: digitPitch,
+      ),
+      OmrBubbleGrid(
+        kind: OmrPanelKind.registration,
+        index: 0,
+        cells: registrationDigits,
+        choices: digitChoices,
+        originX: registrationX0,
+        originY: identityTop,
+        cellDx: registrationPitch,
+        cellDy: 0,
+        choiceDx: 0,
+        choiceDy: digitPitch,
+      ),
+      OmrBubbleGrid(
+        kind: OmrPanelKind.subjectCode,
+        index: 0,
+        cells: subjectDigits,
+        choices: digitChoices,
+        originX: subjectX0,
+        originY: identityTop,
+        cellDx: subjectPitch,
+        cellDy: 0,
+        choiceDx: 0,
+        choiceDy: digitPitch,
+      ),
+      OmrBubbleGrid(
+        kind: OmrPanelKind.setCode,
+        index: 0,
+        cells: 1,
+        choices: setCount,
+        originX: setX0,
+        originY: setY,
+        cellDx: 0,
+        cellDy: 0,
+        choiceDx: setPitch,
+        choiceDy: 0,
+      ),
+    ];
+  }
 
   /// Every grid on the sheet: identity grids first, then question grids.
-  List<OmrBubbleGrid> get allGrids => <OmrBubbleGrid>[
-    ...identityGrids,
-    ...questionGrids,
-  ];
+  List<OmrBubbleGrid> get allGrids {
+    return <OmrBubbleGrid>[
+      ...identityGrids,
+      ...questionGrids,
+    ];
+  }
 
   /// Pixel size of one QR module for a symbol of [modules] x [modules].
   static int qrModulePx(int modules) =>
