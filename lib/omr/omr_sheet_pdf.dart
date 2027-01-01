@@ -27,9 +27,9 @@ Future<Uint8List> generateBlankOmrSheetPdf({
     paperToken: paperToken,
     set: set,
   );
-  final PdfPageFormat format = PdfPageFormat.a4;
+  const PdfPageFormat format = PdfPageFormat.a4;
   final double s = format.width / OmrGeometry.pageWidth;
-  final PdfColor black = PdfColors.black;
+  const PdfColor black = PdfColors.black;
 
   final List<pw.Widget> children = <pw.Widget>[
     for (final OmrRingPrim ring in plan.rings)

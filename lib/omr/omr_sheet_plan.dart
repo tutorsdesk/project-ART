@@ -3,7 +3,6 @@ import '../qr/td1_payload.dart';
 import 'omr_geometry.dart';
 import 'omr_homography.dart';
 import 'omr_qr_zone.dart';
-import 'omr_rectify.dart';
 
 /// Role of a filled rectangle on the sheet. Only some roles may be black.
 enum OmrRectRole {
@@ -118,7 +117,7 @@ OmrSheetPlan buildOmrSheetPlan(
         x1: c.x.round() + OmrGeometry.cornerHalf - 1,
         y1: c.y.round() + OmrGeometry.cornerHalf - 1,
       ),
-    OmrRectPrim(
+    const OmrRectPrim(
       role: OmrRectRole.footerRule,
       x0: OmrGeometry.footerX0,
       y0: OmrGeometry.footerLineY - 1,
@@ -126,14 +125,14 @@ OmrSheetPlan buildOmrSheetPlan(
       y1: OmrGeometry.footerLineY + 1,
     ),
     // Header rules: one above the identity band, one above the question area.
-    OmrRectPrim(
+    const OmrRectPrim(
       role: OmrRectRole.guide,
       x0: OmrGeometry.marginX,
       y0: OmrGeometry.identityTop - 40,
       x1: OmrGeometry.pageWidth - OmrGeometry.marginX,
       y1: OmrGeometry.identityTop - 39,
     ),
-    OmrRectPrim(
+    const OmrRectPrim(
       role: OmrRectRole.guide,
       x0: OmrGeometry.marginX,
       y0: OmrGeometry.questionTop - 40,
