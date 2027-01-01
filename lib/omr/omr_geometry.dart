@@ -155,21 +155,26 @@ final class OmrGeometry {
   }
 
   /// Question grids, one per column. Cells are rows, choices are options A-D.
-  List<OmrBubbleGrid> get questionGrids => <OmrBubbleGrid>[
-    for (int column = 0; column < columns; column++)
-      OmrBubbleGrid(
-        kind: OmrPanelKind.question,
-        index: column,
-        cells: questionsInColumn(column),
-        choices: optionCount,
-        originX: columnX(column) + optionInset,
-        originY: questionTop,
-        cellDx: 0,
-        cellDy: rowPitch,
-        choiceDx: optionSpacing,
-        choiceDy: 0,
-      ),
-  ];
+  List<OmrBubbleGrid> get questionGrids {
+    final List<OmrBubbleGrid> grids = <OmrBubbleGrid>[];
+    for (int column = 0; column < columns; column++) {
+      grids.add(
+        OmrBubbleGrid(
+          kind: OmrPanelKind.question,
+          index: column,
+          cells: questionsInColumn(column),
+          choices: optionCount,
+          originX: columnX(column) + optionInset,
+          originY: questionTop,
+          cellDx: 0,
+          cellDy: rowPitch,
+          choiceDx: optionSpacing,
+          choiceDy: 0,
+        ),
+      );
+    }
+    return grids;
+  }
 
   /// Identity grids in fixed order: roll, registration, subject code, set.
   List<OmrBubbleGrid> get identityGrids => const <OmrBubbleGrid>[
