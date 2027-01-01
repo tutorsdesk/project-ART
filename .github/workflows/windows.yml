@@ -30,4 +30,10 @@ jobs:
           PY
           exit $rc
       - run: flutter test
+      - name: Generate Windows platform folder (CI only, not committed)
+        shell: bash
+        run: |
+          if [ ! -d windows ]; then
+            flutter create --platforms=windows --org com.tutorsdesk --project-name pathdan .
+          fi
       - run: flutter build windows --release
