@@ -23,16 +23,29 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
     _TabSpec(
         'Home', 'হোম', PhosphorIconsRegular.house, PhosphorIconsFill.house),
     _TabSpec(
-        'Papers', 'প্রশ্নপত্র', PhosphorIconsRegular.files, PhosphorIconsFill.files),
+      'Papers',
+      'প্রশ্নপত্র',
+      PhosphorIconsRegular.files,
+      PhosphorIconsFill.files,
+    ),
     _TabSpec(
-        'Results', 'ফলাফল', PhosphorIconsRegular.chartBar, PhosphorIconsFill.chartBar),
+      'Results',
+      'ফলাফল',
+      PhosphorIconsRegular.chartBar,
+      PhosphorIconsFill.chartBar,
+    ),
     _TabSpec(
-        'More', 'আরও', PhosphorIconsRegular.dotsThree, PhosphorIconsFill.dotsThree),
+      'More',
+      'আরও',
+      PhosphorIconsRegular.dotsThree,
+      PhosphorIconsFill.dotsThree,
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final bool wide = MediaQuery.sizeOf(context).width >= TdBreakpoints.railMinWidth;
+    final bool wide =
+        MediaQuery.sizeOf(context).width >= TdBreakpoints.railMinWidth;
     final Widget body = IndexedStack(
       index: _index,
       children: const <Widget>[
@@ -109,7 +122,10 @@ class _PlaceholderPage extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(TdSpace.lg),
           child: TdCard(
-            child: Text(title, style: const TextStyle(color: TdColors.textSecondary)),
+            child: Text(
+              title,
+              style: const TextStyle(color: TdColors.textSecondary),
+            ),
           ),
         ),
       ),
