@@ -43,7 +43,10 @@ jobs:
         shell: bash
         run: |
           rc=0
-          flutter build windows --release > build.txt 2>&1 || rc=$?
+          flutter doctor -v > doctor.txt 2>&1 || true
+          grep -i -A3 'visual studio' doctor.txt | sed 's/%/%25/g' | sed 's/^/::notice title=doctor::/' | head -20
+          flutter build windows --release --verbose > build.txt 2>&1 || rc=$?
+          find build -maxdepth 4 -type d 2>/dev/null | sed 's/%/%25/g' | sed 's/^/::notice title=tree::/' | head -40
           tail -n 80 build.txt
           python3 - <<'PY'
           import sys
@@ -51,7 +54,7 @@ jobs:
           raw = open('build.txt', encoding='utf-8', errors='replace').read().replace('\r', '\n')
           lines = [l.rstrip() for l in raw.split('\n') if l.strip()]
           hits = [l for l in lines if re.search(r'error|fatal|failed|LNK|MSB|C[0-9]{4}', l, re.I)]
-          lines = hits[:40] + ['--- tail ---'] + lines[-15:]
+          lines = hits[:20] + ['--- tail ---'] + lines[-60:]
           for line in lines[:60]:
               print('::error title=build::' + line.replace('%', '%25'))
           PY
