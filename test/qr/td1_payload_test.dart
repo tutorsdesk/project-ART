@@ -3,7 +3,8 @@ import 'package:pathdan/qr/td1_payload.dart';
 
 void main() {
   test('payload round-trips through encode and tryParse', () {
-    const Td1Payload original = Td1Payload(paperToken: 'Ab12_x-9', total: 30, set: 2);
+    const Td1Payload original =
+        Td1Payload(paperToken: 'Ab12_x-9', total: 30, set: 2);
     expect(original.encode(), 'td1:Ab12_x-9:30:2');
     expect(Td1Payload.tryParse(original.encode()), original);
   });

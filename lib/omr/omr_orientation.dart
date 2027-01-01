@@ -81,7 +81,8 @@ double _diskVariance(OmrRedSampler redAt, int cx, int cy, int radius) {
       if (dx * dx + dy * dy > r2) {
         continue;
       }
-      final double v = redAt((cx + dx).toDouble(), (cy + dy).toDouble()).toDouble();
+      final double v =
+          redAt((cx + dx).toDouble(), (cy + dy).toDouble()).toDouble();
       sum += v;
       sumSq += v * v;
       count++;

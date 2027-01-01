@@ -35,9 +35,11 @@ final class OmrBubbleGrid {
   final int choiceDx;
   final int choiceDy;
 
-  int centerX(int cell, int choice) => originX + cell * cellDx + choice * choiceDx;
+  int centerX(int cell, int choice) =>
+      originX + cell * cellDx + choice * choiceDx;
 
-  int centerY(int cell, int choice) => originY + cell * cellDy + choice * choiceDy;
+  int centerY(int cell, int choice) =>
+      originY + cell * cellDy + choice * choiceDy;
 }
 
 /// Single source of truth for every A4 @ 200 dpi coordinate (1654 x 2339 px)
@@ -227,8 +229,9 @@ final class OmrGeometry {
     ...questionGrids,
   ];
 
-  /// Top-left pixel of the QR module grid for a symbol of [modules] x [modules].
-  static int qrModulePx(int modules) => qrSize ~/ (modules + 2 * qrQuietModules);
+  /// Pixel size of one QR module for a symbol of [modules] x [modules].
+  static int qrModulePx(int modules) =>
+      qrSize ~/ (modules + 2 * qrQuietModules);
 
   static int qrOriginX(int modules) {
     final int px = qrModulePx(modules);

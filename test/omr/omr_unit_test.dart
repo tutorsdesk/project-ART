@@ -6,7 +6,7 @@ import 'package:pathdan/omr/omr_homography.dart';
 void main() {
   group('OmrGeometry', () {
     for (final int count in <int>[25, 30, 50, 100]) {
-      test('${count}Q: every option sits inside its column and above setBottom', () {
+      test('${count}Q: options sit inside their column, above setBottom', () {
         final OmrGeometry geo = OmrGeometry.forQuestionCount(count);
         for (int column = 0; column < geo.columns; column++) {
           final int left = geo.columnX(column);
@@ -118,12 +118,18 @@ void main() {
   });
 
   group('composeDigits', () {
-    RowReading digit(int d) => RowReading(answer: d, needsReview: false, blank: false);
-    const RowReading blank = RowReading(answer: null, needsReview: false, blank: true);
-    const RowReading unclear = RowReading(answer: null, needsReview: true, blank: false);
+    RowReading digit(int d) =>
+        RowReading(answer: d, needsReview: false, blank: false);
+    const RowReading blank =
+        RowReading(answer: null, needsReview: false, blank: true);
+    const RowReading unclear =
+        RowReading(answer: null, needsReview: true, blank: false);
 
     test('keeps a leading zero for a leading blank', () {
-      expect(composeDigits(<RowReading>[blank, blank, digit(1), digit(2)]), '0012');
+      expect(
+        composeDigits(<RowReading>[blank, blank, digit(1), digit(2)]),
+        '0012',
+      );
     });
 
     test('unclear column becomes ?', () {
@@ -131,7 +137,10 @@ void main() {
     });
 
     test('blank between values becomes ?, trailing blanks are dropped', () {
-      expect(composeDigits(<RowReading>[digit(1), blank, digit(2), blank]), '1?2');
+      expect(
+        composeDigits(<RowReading>[digit(1), blank, digit(2), blank]),
+        '1?2',
+      );
     });
 
     test('all blank returns empty string', () {

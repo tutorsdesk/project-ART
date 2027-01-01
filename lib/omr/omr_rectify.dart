@@ -64,9 +64,9 @@ int sampleBilinear(OmrImage img, double x, double y, int channel) {
   final int y1 = math.min(y0 + 1, img.height - 1);
   final double fx = x - x0;
   final double fy = y - y0;
-  final double top =
-      img.channel(x0, y0, channel) * (1 - fx) + img.channel(x1, y0, channel) * fx;
-  final double bottom =
-      img.channel(x0, y1, channel) * (1 - fx) + img.channel(x1, y1, channel) * fx;
+  final double top = img.channel(x0, y0, channel) * (1 - fx) +
+      img.channel(x1, y0, channel) * fx;
+  final double bottom = img.channel(x0, y1, channel) * (1 - fx) +
+      img.channel(x1, y1, channel) * fx;
   return (top * (1 - fy) + bottom * fy).round();
 }

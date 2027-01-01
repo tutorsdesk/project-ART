@@ -11,7 +11,10 @@ import '../support/omr_test_renderer.dart';
 /// This is the `omr-smoke` gate in CI.
 
 String _pattern(int n) =>
-    List<String>.generate(n, (int q) => q % 7 == 3 ? '-' : 'ABCD'[q % 4]).join();
+    List<String>.generate(
+      n,
+      (int q) => q % 7 == 3 ? '-' : 'ABCD'[q % 4],
+    ).join();
 
 const String _roll = '0012345678';
 const int _setIndex = 1; // 'B'
@@ -59,7 +62,10 @@ void main() {
   test('bare paper with no marks is rejected, not graded as zeros', () {
     final OmrGeometry geo = OmrGeometry.forQuestionCount(30);
     final OmrImage page = renderBlankPage(geo, answers: '-' * 30);
-    final OmrSheetResult result = scanSheet(renderPhoto(page), questionCount: 30);
+    final OmrSheetResult result = scanSheet(
+      renderPhoto(page),
+      questionCount: 30,
+    );
     expect(result.status, OmrScanStatus.bareSheet);
     expect(result.answers, isEmpty);
   });
@@ -89,7 +95,10 @@ void main() {
       setIndex: _setIndex,
       qr: qr,
     );
-    final OmrSheetResult result = scanSheet(renderPhoto(page), questionCount: 30);
+    final OmrSheetResult result = scanSheet(
+      renderPhoto(page),
+      questionCount: 30,
+    );
     expect(result.status, OmrScanStatus.ok);
     expect(result.qrPayload, qr.encode());
     expect(result.answers, answers);

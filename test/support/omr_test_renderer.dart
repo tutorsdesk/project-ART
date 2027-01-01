@@ -24,7 +24,10 @@ OmrImage renderBlankPage(
   bool footer = true,
   Td1Payload? qr,
 }) {
-  assert(answers.length == geo.questionCount, 'answers must match questionCount');
+  assert(
+    answers.length == geo.questionCount,
+    'answers must match questionCount',
+  );
   final OmrImage img = OmrImage.filled(
     OmrGeometry.pageWidth,
     OmrGeometry.pageHeight,
@@ -146,7 +149,8 @@ void _ring(OmrImage img, int cx, int cy) {
   for (int y = cy - 16; y <= cy + 16; y++) {
     for (int x = cx - 16; x <= cx + 16; x++) {
       final double d = _dist(x, y, cx, cy);
-      if (d >= 12.5 && d <= 15.5 && x >= 0 && y >= 0 && x < img.width && y < img.height) {
+      final bool inside = x >= 0 && y >= 0 && x < img.width && y < img.height;
+      if (d >= 12.5 && d <= 15.5 && inside) {
         img.setPixel(x, y, _pinkR, _pinkG, _pinkB);
       }
     }
@@ -156,7 +160,8 @@ void _ring(OmrImage img, int cx, int cy) {
 void _disk(OmrImage img, int cx, int cy, int radius) {
   for (int y = cy - radius; y <= cy + radius; y++) {
     for (int x = cx - radius; x <= cx + radius; x++) {
-      if (_dist(x, y, cx, cy) <= radius && x >= 0 && y >= 0 && x < img.width && y < img.height) {
+      final bool inside = x >= 0 && y >= 0 && x < img.width && y < img.height;
+      if (_dist(x, y, cx, cy) <= radius && inside) {
         img.setPixel(x, y, 20, 20, 20);
       }
     }

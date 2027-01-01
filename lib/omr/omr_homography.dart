@@ -13,7 +13,10 @@ final class Homography {
   final List<double> m;
 
   /// Solves the exact transform for four point pairs (DLT, 8x8 system).
-  static Homography fromCorrespondences(List<OmrPoint> src, List<OmrPoint> dst) {
+  static Homography fromCorrespondences(
+    List<OmrPoint> src,
+    List<OmrPoint> dst,
+  ) {
     if (src.length != 4 || dst.length != 4) {
       throw ArgumentError('Exactly four correspondences are required.');
     }

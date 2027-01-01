@@ -10,7 +10,8 @@ const int kMaxDecodedWidth = 1600;
 
 /// Decodes JPEG or PNG bytes (camera or gallery) into an [OmrImage].
 /// Applies EXIF orientation and caps the width. Returns null when the bytes
-/// are not a readable image. Pure Dart, so it is safe on Windows and in isolates.
+/// are not a readable image. Pure Dart, so it is safe on Windows and in
+/// isolates.
 OmrImage? decodeSheetBytes(Uint8List bytes) {
   final img.Image? decoded = img.decodeImage(bytes);
   if (decoded == null) {

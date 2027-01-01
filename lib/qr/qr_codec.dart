@@ -44,9 +44,24 @@ final class _Spec {
 
 const List<_Spec> _specsM = <_Spec>[
   _Spec(version: 1, blockData: <int>[16], eccPerBlock: 10, alignment: <int>[]),
-  _Spec(version: 2, blockData: <int>[28], eccPerBlock: 16, alignment: <int>[6, 18]),
-  _Spec(version: 3, blockData: <int>[44], eccPerBlock: 26, alignment: <int>[6, 22]),
-  _Spec(version: 4, blockData: <int>[32, 32], eccPerBlock: 18, alignment: <int>[6, 26]),
+  _Spec(
+    version: 2,
+    blockData: <int>[28],
+    eccPerBlock: 16,
+    alignment: <int>[6, 18],
+  ),
+  _Spec(
+    version: 3,
+    blockData: <int>[44],
+    eccPerBlock: 26,
+    alignment: <int>[6, 22],
+  ),
+  _Spec(
+    version: 4,
+    blockData: <int>[32, 32],
+    eccPerBlock: 18,
+    alignment: <int>[6, 26],
+  ),
 ];
 
 _Spec? _specFor(int version) {
@@ -65,7 +80,11 @@ _Spec _chooseSpec(int byteCount) {
       return spec;
     }
   }
-  throw ArgumentError.value(byteCount, 'byteCount', 'too long for versions 1-4 at ECC M');
+  throw ArgumentError.value(
+    byteCount,
+    'byteCount',
+    'too long for versions 1-4 at ECC M',
+  );
 }
 
 bool _maskBit(int mask, int x, int y) {
@@ -286,8 +305,14 @@ final class _Canvas {
     final int n = size;
     int p = 0;
     for (int a = 0; a < n; a++) {
-      final List<int> row = List<int>.generate(n, (int b) => modules[a * n + b]);
-      final List<int> col = List<int>.generate(n, (int b) => modules[b * n + a]);
+      final List<int> row = List<int>.generate(
+        n,
+        (int b) => modules[a * n + b],
+      );
+      final List<int> col = List<int>.generate(
+        n,
+        (int b) => modules[b * n + a],
+      );
       p += _linePenalty(row) + _linePenalty(col);
     }
     for (int y = 0; y < n - 1; y++) {
@@ -324,7 +349,8 @@ List<int> _dataBits(Uint8List data, _Spec spec) {
   for (final int b in data) {
     put(b, 8);
   }
-  final int terminator = capacity - bits.length < 4 ? capacity - bits.length : 4;
+  final int remaining = capacity - bits.length;
+  final int terminator = remaining < 4 ? remaining : 4;
   for (int i = 0; i < terminator; i++) {
     bits.add(0);
   }
@@ -404,7 +430,11 @@ QrMatrix encodeQrBytes(Uint8List data) {
   }
   base.applyMask(bestMask);
   base.drawFormat(bestMask);
-  return QrMatrix(version: spec.version, size: spec.size, modules: base.modules);
+  return QrMatrix(
+    version: spec.version,
+    size: spec.size,
+    modules: base.modules,
+  );
 }
 
 /// Decodes a QR symbol produced by [encodeQrBytes] (versions 1-4, ECC M).

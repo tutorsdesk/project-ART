@@ -15,7 +15,7 @@ final class OmrRect {
   final int y1;
 }
 
-/// Page-pixel rectangles for every dark module of [matrix], placed in the QR zone.
+/// Page-pixel rectangles for every dark module of [matrix] in the QR zone.
 List<OmrRect> qrZoneDarkRects(QrMatrix matrix) {
   final int n = matrix.size;
   final int px = OmrGeometry.qrModulePx(n);

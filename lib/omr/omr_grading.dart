@@ -15,7 +15,7 @@ abstract final class OmrThresholds {
   static const int ringGreenMax = 235;
 }
 
-/// Reading of one row of bubbles (one question, one digit position, or the set).
+/// Reading of one row of bubbles (a question, a digit position, or the set).
 final class RowReading {
   const RowReading({
     required this.answer,
@@ -42,7 +42,11 @@ RowReading classifyRow(List<double> ratios) {
     }
   }
   if (filled.length == 1) {
-    return RowReading(answer: filled.first, needsReview: weakSeen, blank: false);
+    return RowReading(
+      answer: filled.first,
+      needsReview: weakSeen,
+      blank: false,
+    );
   }
   if (filled.length > 1) {
     return const RowReading(answer: null, needsReview: true, blank: false);

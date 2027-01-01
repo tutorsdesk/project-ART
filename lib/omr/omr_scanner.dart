@@ -12,7 +12,13 @@ import 'omr_refine.dart';
 /// Question counts the count detector can recognise.
 const List<int> kSupportedQuestionCounts = <int>[25, 30, 50, 100];
 
-enum OmrScanStatus { ok, decodeFailed, sheetNotFound, orientationFailed, bareSheet }
+enum OmrScanStatus {
+  ok,
+  decodeFailed,
+  sheetNotFound,
+  orientationFailed,
+  bareSheet,
+}
 
 /// Outcome of scanning one sheet.
 ///

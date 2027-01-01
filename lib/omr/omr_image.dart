@@ -4,7 +4,10 @@ import 'dart:typed_data';
 /// in headless CI without any platform plugin.
 final class OmrImage {
   OmrImage(this.width, this.height, this.rgb)
-    : assert(rgb.length == width * height * 3, 'rgb must be width * height * 3');
+    : assert(
+        rgb.length == width * height * 3,
+        'rgb must be width * height * 3',
+      );
 
   factory OmrImage.filled(int width, int height, int r, int g, int b) {
     final Uint8List data = Uint8List(width * height * 3);

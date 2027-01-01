@@ -1,6 +1,5 @@
-/// Reed-Solomon over GF(256) with the QR primitive polynomial 0x11D.
-/// Generator roots are alpha^0 .. alpha^(ecCount-1), as QR requires.
-library;
+// Reed-Solomon over GF(256) with the QR primitive polynomial 0x11D.
+// Generator roots are alpha^0 .. alpha^(ecCount-1), as QR requires.
 
 final class _GaloisTables {
   _GaloisTables() {

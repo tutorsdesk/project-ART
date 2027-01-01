@@ -40,7 +40,10 @@ void main() {
 
   group('Reed-Solomon', () {
     test('corrects up to half the check codewords in errors', () {
-      final List<int> data = List<int>.generate(16, (int i) => (i * 37 + 5) & 0xFF);
+      final List<int> data = List<int>.generate(
+        16,
+        (int i) => (i * 37 + 5) & 0xFF,
+      );
       final List<int> ecc = rsEncode(data, 10);
       final List<int> block = <int>[...data, ...ecc];
       block[0] ^= 0x5A;

@@ -65,8 +65,12 @@ List<OmrPoint>? findCornerSquares(OmrImage photo) {
     double sumX = 0;
     double sumY = 0;
     int count = 0;
-    for (int y = math.max(0, peakY - radius); y <= math.min(h - 1, peakY + radius); y++) {
-      for (int x = math.max(0, peakX - radius); x <= math.min(w - 1, peakX + radius); x++) {
+    final int y0 = math.max(0, peakY - radius);
+    final int y1 = math.min(h - 1, peakY + radius);
+    final int x0 = math.max(0, peakX - radius);
+    final int x1 = math.min(w - 1, peakX + radius);
+    for (int y = y0; y <= y1; y++) {
+      for (int x = x0; x <= x1; x++) {
         if (dark[y * w + x] == 1) {
           sumX += x;
           sumY += y;
