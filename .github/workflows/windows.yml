@@ -13,6 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
+          # Pinned: phosphor_flutter 2.1.0 subclasses IconData, which newer SDKs reject.
+          flutter-version: '3.35.7'
           channel: stable
           cache: true
       - run: flutter pub get
@@ -44,7 +46,7 @@ jobs:
           tail -n 80 build.txt
           python3 - <<'PY'
           import sys
-          lines = [l.rstrip() for l in open('build.txt', encoding='utf-8', errors='replace') if l.strip()]
+          lines = [l.rstrip() for l in open('build.txt', encoding='utf-8', errors='replace') if l.strip() and 'Unzipping' not in l and '%' not in l]
           for line in lines[-60:]:
               print('::error title=build::' + line.replace('%', '%25'))
           PY
