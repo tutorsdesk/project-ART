@@ -19,5 +19,20 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter analyze --fatal-infos
+      - name: Analyze (annotate findings)
+        shell: bash
+        run: |
+          flutter analyze --fatal-infos > analyze.txt 2>&1
+          rc=$?
+          cat analyze.txt
+          python3 - analyze.txt <<'PY'
+          import re, sys
+          pat = re.compile(r'^\s*(error|warning|info) \u2022 (.+?) \u2022 (.+?):(\d+):(\d+) \u2022 (\S+)')
+          for line in open(sys.argv[1], encoding='utf-8'):
+              m = pat.match(line)
+              if m:
+                  level = 'error' if m.group(1) == 'error' else 'warning'
+                  print(f"::{level} file={m.group(3)},line={m.group(4)},col={m.group(5)}::{m.group(2)} ({m.group(6)})")
+          PY
+          exit $rc
       - run: flutter test test/omr test/qr --reporter expanded
