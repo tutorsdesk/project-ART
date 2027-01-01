@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'omr_masking.dart';
+
 /// Fixed grading sensitivity. There is intentionally no ink-intensity UI.
 abstract final class OmrThresholds {
   /// A bubble at or above this dark fraction counts as filled.
@@ -13,7 +15,7 @@ abstract final class OmrThresholds {
   static const int ringGreenMax = 235;
 }
 
-/// Reading of one row of bubbles (one question, one roll digit, or the set).
+/// Reading of one row of bubbles (one question, one digit position, or the set).
 final class RowReading {
   const RowReading({
     required this.answer,
@@ -54,7 +56,7 @@ RowReading classifyRow(List<double> ratios) {
 /// are dropped. An all-blank row returns ''.
 String composeDigits(List<RowReading> cells) {
   int last = cells.length - 1;
-  while (last >= 0 && cells[last].blank && !cells[last].needsReview) {
+  while (last >= 0 && cells[last].blank) {
     last--;
   }
   if (last < 0) {
@@ -75,21 +77,14 @@ String composeDigits(List<RowReading> cells) {
   return out.toString();
 }
 
-/// Fraction of dark (mask == 1) pixels inside a disk.
-double fillRatio(
-  Uint8List mask,
-  int width,
-  int height,
-  int cx,
-  int cy,
-  int radius,
-) {
+/// Fraction of dark pixels inside a disk of [radius] centred on (cx, cy).
+double fillRatio(OmrDarkMask mask, int cx, int cy, int radius) {
   int dark = 0;
   int total = 0;
   final int r2 = radius * radius;
   for (int dy = -radius; dy <= radius; dy++) {
     final int y = cy + dy;
-    if (y < 0 || y >= height) {
+    if (y < 0 || y >= mask.height) {
       continue;
     }
     for (int dx = -radius; dx <= radius; dx++) {
@@ -97,36 +92,50 @@ double fillRatio(
         continue;
       }
       final int x = cx + dx;
-      if (x < 0 || x >= width) {
+      if (x < 0 || x >= mask.width) {
         continue;
       }
       total++;
-      dark += mask[y * width + x];
+      if (mask.isDark(x, y)) {
+        dark++;
+      }
     }
   }
-  return total == 0 ? 0 : dark / total;
+  return total == 0 ? 0.0 : dark / total;
 }
 
-/// Fraction of samples on a pink bubble ring (green channel). Samples cover
-/// the ring stroke at radii 13..15 around the centre.
-double ringPresence(Uint8List green, int width, int height, int cx, int cy) {
+/// Pixel offsets on the pink ring stroke (radii 13..15, 12 angles).
+final List<(int, int)> _ringOffsets = _buildRingOffsets();
+
+List<(int, int)> _buildRingOffsets() {
   const int angles = 12;
-  const List<int> radii = <int>[13, 14, 15];
-  int hits = 0;
-  int total = 0;
-  for (final int radius in radii) {
+  final List<(int, int)> out = <(int, int)>[];
+  for (final int radius in const <int>[13, 14, 15]) {
     for (int a = 0; a < angles; a++) {
       final double theta = 2 * math.pi * a / angles;
-      final int x = (cx + radius * math.cos(theta)).round();
-      final int y = (cy + radius * math.sin(theta)).round();
-      if (x < 0 || y < 0 || x >= width || y >= height) {
-        continue;
-      }
-      total++;
-      if (green[y * width + x] < OmrThresholds.ringGreenMax) {
-        hits++;
-      }
+      out.add((
+        (radius * math.cos(theta)).round(),
+        (radius * math.sin(theta)).round(),
+      ));
     }
   }
-  return total == 0 ? 0 : hits / total;
+  return out;
+}
+
+/// Fraction of samples on a pink bubble ring, read from the green channel.
+double ringPresence(Uint8List green, int width, int height, int cx, int cy) {
+  int hits = 0;
+  int total = 0;
+  for (final (int, int) offset in _ringOffsets) {
+    final int x = cx + offset.$1;
+    final int y = cy + offset.$2;
+    if (x < 0 || y < 0 || x >= width || y >= height) {
+      continue;
+    }
+    total++;
+    if (green[y * width + x] < OmrThresholds.ringGreenMax) {
+      hits++;
+    }
+  }
+  return total == 0 ? 0.0 : hits / total;
 }

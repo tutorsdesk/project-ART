@@ -23,31 +23,34 @@ double boxSum(Float64List table, int width, int x0, int y0, int x1, int y1) {
       table[y0 * stride + x0];
 }
 
-/// Bradley-Roth adaptive dark mask. A pixel is "dark" (1) when it is more than
-/// [tolerance] below the mean of its (2*halfWindow+1)^2 neighbourhood. Applied
-/// to the red channel, so pink drop-out ink reads as paper and only black marks
-/// survive.
-Uint8List bradleyRothDarkMask(
-  Uint8List gray,
-  int width,
-  int height, {
-  int halfWindow = 15,
-  double tolerance = 0.15,
-}) {
-  final Float64List table = integralImage(gray, width, height);
-  final Uint8List mask = Uint8List(width * height);
-  for (int y = 0; y < height; y++) {
+/// Bradley-Roth adaptive dark mask, evaluated per pixel on demand. A pixel is
+/// dark when it is more than [tolerance] below the mean of its neighbourhood.
+/// Built on the red channel, so pink drop-out ink reads as paper and only
+/// black marks survive.
+final class OmrDarkMask {
+  OmrDarkMask(
+    Uint8List red,
+    this.width,
+    this.height, {
+    this.halfWindow = 15,
+    this.tolerance = 0.15,
+  }) : _red = red,
+       _table = integralImage(red, width, height);
+
+  final int width;
+  final int height;
+  final int halfWindow;
+  final double tolerance;
+  final Uint8List _red;
+  final Float64List _table;
+
+  bool isDark(int x, int y) {
+    final int x0 = x - halfWindow < 0 ? 0 : x - halfWindow;
     final int y0 = y - halfWindow < 0 ? 0 : y - halfWindow;
+    final int x1 = x + halfWindow >= width ? width - 1 : x + halfWindow;
     final int y1 = y + halfWindow >= height ? height - 1 : y + halfWindow;
-    for (int x = 0; x < width; x++) {
-      final int x0 = x - halfWindow < 0 ? 0 : x - halfWindow;
-      final int x1 = x + halfWindow >= width ? width - 1 : x + halfWindow;
-      final double area = ((x1 - x0 + 1) * (y1 - y0 + 1)).toDouble();
-      final double mean = boxSum(table, width, x0, y0, x1, y1) / area;
-      if (gray[y * width + x] < mean * (1 - tolerance)) {
-        mask[y * width + x] = 1;
-      }
-    }
+    final double area = ((x1 - x0 + 1) * (y1 - y0 + 1)).toDouble();
+    final double mean = boxSum(_table, width, x0, y0, x1, y1) / area;
+    return _red[y * width + x] < mean * (1 - tolerance);
   }
-  return mask;
 }

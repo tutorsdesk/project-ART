@@ -3,6 +3,9 @@ import 'dart:math' as math;
 import 'package:pathdan/omr/omr_geometry.dart';
 import 'package:pathdan/omr/omr_homography.dart';
 import 'package:pathdan/omr/omr_image.dart';
+import 'package:pathdan/omr/omr_qr_zone.dart';
+import 'package:pathdan/qr/qr_codec.dart';
+import 'package:pathdan/qr/td1_payload.dart';
 
 const int _pinkR = 240;
 const int _pinkG = 150;
@@ -19,6 +22,7 @@ OmrImage renderBlankPage(
   String roll = '',
   int? setIndex,
   bool footer = true,
+  Td1Payload? qr,
 }) {
   assert(answers.length == geo.questionCount, 'answers must match questionCount');
   final OmrImage img = OmrImage.filled(
@@ -48,6 +52,13 @@ OmrImage renderBlankPage(
       OmrGeometry.footerLineY + 1,
     ]) {
       _fillRect(img, OmrGeometry.footerX0, y, OmrGeometry.footerX1, y);
+    }
+  }
+
+  if (qr != null) {
+    final QrMatrix matrix = encodeTd1(qr);
+    for (final OmrRect r in qrZoneDarkRects(matrix)) {
+      _fillRect(img, r.x0, r.y0, r.x1, r.y1);
     }
   }
 
@@ -82,9 +93,9 @@ OmrImage renderBlankPage(
   // Set bubbles.
   for (int option = 0; option < OmrGeometry.setCount; option++) {
     final int x = geo.setOptionX(option);
-    _ring(img, x, geo.setY);
+    _ring(img, x, OmrGeometry.setY);
     if (option == setIndex) {
-      _disk(img, x, geo.setY, OmrGeometry.markRadius);
+      _disk(img, x, OmrGeometry.setY, OmrGeometry.markRadius);
     }
   }
   return img;

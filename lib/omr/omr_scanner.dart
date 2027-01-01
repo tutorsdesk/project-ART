@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'omr_corners.dart';
 import 'omr_geometry.dart';
 import 'omr_grading.dart';
@@ -7,29 +5,34 @@ import 'omr_homography.dart';
 import 'omr_image.dart';
 import 'omr_masking.dart';
 import 'omr_orientation.dart';
+import 'omr_qr_zone.dart';
 import 'omr_rectify.dart';
 import 'omr_refine.dart';
 
 /// Question counts the count detector can recognise.
 const List<int> kSupportedQuestionCounts = <int>[25, 30, 50, 100];
 
-enum OmrScanStatus { ok, sheetNotFound, orientationFailed, bareSheet }
+enum OmrScanStatus { ok, decodeFailed, sheetNotFound, orientationFailed, bareSheet }
 
 /// Outcome of scanning one sheet.
 ///
-/// answers: one char per question: 'A'..'D', '-' (blank), '?' (unclear).
-/// roll:    composed digits ('?' unclear, leading '0' for leading blanks).
-/// setLetter: 'A'..'D', '?' unclear, or '' when blank.
+/// answers:    one char per question: 'A'..'D', '-' (blank), '?' (unclear).
+/// roll:       composed digits ('?' unclear, leading '0' for leading blanks).
+/// setLetter:  'A'..'D', '?' unclear, or '' when blank.
+/// qrPayload:  canonical td1 payload when the header QR decoded, else null.
 final class OmrSheetResult {
   const OmrSheetResult({
     required this.status,
     required this.questionCount,
     this.quarterTurns = 0,
     this.roll = '',
+    this.registration = '',
+    this.subjectCode = '',
     this.setLetter = '',
     this.answers = '',
     this.reviewCount = 0,
     this.detectedQuestionCount,
+    this.qrPayload,
     this.diagnostics = const <String, Object>{},
   });
 
@@ -37,10 +40,13 @@ final class OmrSheetResult {
   final int questionCount;
   final int quarterTurns;
   final String roll;
+  final String registration;
+  final String subjectCode;
   final String setLetter;
   final String answers;
   final int reviewCount;
   final int? detectedQuestionCount;
+  final String? qrPayload;
   final Map<String, Object> diagnostics;
 
   bool get countMismatch =>
@@ -48,20 +54,25 @@ final class OmrSheetResult {
 }
 
 final class _Candidate {
-  const _Candidate(this.turns, this.page, this.probe);
+  const _Candidate({
+    required this.turns,
+    required this.oriented,
+    required this.pageToPhoto,
+    required this.probe,
+  });
 
   final int turns;
-  final OmrPageRaster page;
+  final OmrImage oriented;
+  final Homography pageToPhoto;
   final OrientationProbe probe;
 }
 
 /// Scans one photographed pink drop-out sheet.
 ///
-/// Tries all four rotations, keeps the upright candidate that passes the
-/// orientation probe with the widest gap, refines each question panel, then
-/// grades. The sheet is graded at [questionCount]. If the sheet looks like a
-/// different supported count, [OmrSheetResult.countMismatch] is set so the UI
-/// can offer a one-tap rescan.
+/// Tries all four rotations and probes each cheaply. The upright candidate
+/// with the widest probe gap is warped once, refined per panel, and graded.
+/// Grading uses [questionCount]. If the sheet looks like another supported
+/// count, [OmrSheetResult.countMismatch] is set so the UI can offer a rescan.
 OmrSheetResult scanSheet(OmrImage photo, {required int questionCount}) {
   final OmrGeometry geo = OmrGeometry.forQuestionCount(questionCount);
   bool sawCorners = false;
@@ -73,15 +84,19 @@ OmrSheetResult scanSheet(OmrImage photo, {required int questionCount}) {
       continue;
     }
     sawCorners = true;
-    final OmrPageRaster page = rectifyToPage(
-      photo: oriented,
-      pageToPhoto: Homography.fromCorrespondences(OmrGeometry.pageCorners, corners),
-    );
-    final OrientationProbe probe = probeOrientation(page, geo);
+    final Homography pageToPhoto =
+        Homography.fromCorrespondences(OmrGeometry.pageCorners, corners);
+    final OrientationProbe probe =
+        probeOrientation(photoRedSampler(oriented, pageToPhoto), geo);
     if (!probe.passes) {
       continue;
     }
-    final _Candidate candidate = _Candidate(turns, page, probe);
+    final _Candidate candidate = _Candidate(
+      turns: turns,
+      oriented: oriented,
+      pageToPhoto: pageToPhoto,
+      probe: probe,
+    );
     final _Candidate? current = chosen;
     if (current == null || candidate.probe.gap > current.probe.gap) {
       chosen = candidate;
@@ -102,7 +117,10 @@ OmrSheetResult scanSheet(OmrImage photo, {required int questionCount}) {
     );
   }
 
-  final OmrPageRaster page = picked.page;
+  final OmrPageRaster page = rectifyToPage(
+    photo: picked.oriented,
+    pageToPhoto: picked.pageToPhoto,
+  );
   final Map<String, Object> diagnostics = <String, Object>{
     'rot': picked.turns,
     'b': picked.probe.blankVar,
@@ -110,68 +128,46 @@ OmrSheetResult scanSheet(OmrImage photo, {required int questionCount}) {
     'g': picked.probe.gap,
   };
   final int? detected = detectQuestionCount(page);
-  final List<PanelShift> shifts = refinePanels(page, geo);
-  diagnostics['panelShifts'] = shifts.map((PanelShift s) => '${s.dx},${s.dy}').join(' ');
+  final List<OmrBubbleGrid> grids = geo.allGrids;
+  final List<PanelShift> shifts = refinePanels(page, grids);
+  diagnostics['panelShifts'] =
+      shifts.map((PanelShift s) => '${s.dx},${s.dy}').join(' ');
 
-  final Uint8List mask = bradleyRothDarkMask(page.red, page.width, page.height);
-
-  final List<RowReading> rollCells = <RowReading>[];
-  for (int column = 0; column < OmrGeometry.rollDigits; column++) {
-    final List<double> ratios = <double>[
-      for (int digit = 0; digit < 10; digit++)
-        fillRatio(
-          mask,
-          page.width,
-          page.height,
-          geo.identityDigitX(column),
-          geo.identityDigitY(digit),
-          OmrGeometry.sampleRadius,
-        ),
-    ];
-    rollCells.add(classifyRow(ratios));
+  final OmrDarkMask mask = OmrDarkMask(page.red, page.width, page.height);
+  final List<List<RowReading>> readings = <List<RowReading>>[];
+  for (int g = 0; g < grids.length; g++) {
+    final OmrBubbleGrid grid = grids[g];
+    final PanelShift shift = shifts[g];
+    final List<RowReading> cells = <RowReading>[];
+    for (int cell = 0; cell < grid.cells; cell++) {
+      final List<double> ratios = <double>[
+        for (int choice = 0; choice < grid.choices; choice++)
+          fillRatio(
+            mask,
+            grid.centerX(cell, choice) + shift.dx,
+            grid.centerY(cell, choice) + shift.dy,
+            OmrGeometry.sampleRadius,
+          ),
+      ];
+      cells.add(classifyRow(ratios));
+    }
+    readings.add(cells);
   }
 
-  final List<double> setRatios = <double>[
-    for (int option = 0; option < OmrGeometry.setCount; option++)
-      fillRatio(
-        mask,
-        page.width,
-        page.height,
-        geo.setOptionX(option),
-        geo.setY,
-        OmrGeometry.sampleRadius,
-      ),
+  // Grid order is fixed by OmrGeometry: roll, registration, subject, set, then
+  // question columns.
+  final List<RowReading> roll = readings[0];
+  final List<RowReading> registration = readings[1];
+  final List<RowReading> subject = readings[2];
+  final List<RowReading> setCells = readings[3];
+  final List<RowReading> questions = <RowReading>[
+    for (int g = 4; g < readings.length; g++) ...readings[g],
   ];
-  final RowReading setReading = classifyRow(setRatios);
 
-  final StringBuffer answers = StringBuffer();
-  final List<RowReading> questions = <RowReading>[];
-  for (int q = 0; q < questionCount; q++) {
-    final int column = geo.slotColumn(q);
-    final int row = geo.slotRow(q);
-    final PanelShift shift = shifts[column];
-    final List<double> ratios = <double>[
-      for (int option = 0; option < OmrGeometry.optionCount; option++)
-        fillRatio(
-          mask,
-          page.width,
-          page.height,
-          geo.optionX(column, option) + shift.dx,
-          geo.rowY(row) + shift.dy,
-          OmrGeometry.sampleRadius,
-        ),
-    ];
-    final RowReading reading = classifyRow(ratios);
-    questions.add(reading);
-    answers.write(_answerChar(reading));
-  }
-
-  final String answerText = answers.toString();
-  final String rollText = composeDigits(rollCells);
-  final bool anyRoll = rollCells.any((RowReading c) => !c.blank);
-  final bool anyAnswer = questions.any((RowReading c) => !c.blank);
-  final bool anySet = !setReading.blank;
-  if (!anyRoll && !anyAnswer && !anySet) {
+  final bool anyMark = readings.any(
+    (List<RowReading> cells) => cells.any((RowReading c) => !c.blank),
+  );
+  if (!anyMark) {
     return OmrSheetResult(
       status: OmrScanStatus.bareSheet,
       questionCount: questionCount,
@@ -181,20 +177,34 @@ OmrSheetResult scanSheet(OmrImage photo, {required int questionCount}) {
     );
   }
 
-  final int reviewCount =
-      '?'.allMatches(answerText).length +
-      '?'.allMatches(rollText).length +
-      (setReading.needsReview ? 1 : 0);
+  final StringBuffer answers = StringBuffer();
+  for (final RowReading reading in questions) {
+    answers.write(_answerChar(reading));
+  }
+  final String answerText = answers.toString();
+  final String rollText = composeDigits(roll);
+  final String registrationText = composeDigits(registration);
+  final String subjectText = composeDigits(subject);
+  final String setText = setCells.isEmpty ? '' : _setChar(setCells.first);
+
+  final int reviewCount = _countUnclear(answerText) +
+      _countUnclear(rollText) +
+      _countUnclear(registrationText) +
+      _countUnclear(subjectText) +
+      (setText == '?' ? 1 : 0);
 
   return OmrSheetResult(
     status: OmrScanStatus.ok,
     questionCount: questionCount,
     quarterTurns: picked.turns,
     roll: rollText,
-    setLetter: _setChar(setReading),
+    registration: registrationText,
+    subjectCode: subjectText,
+    setLetter: setText,
     answers: answerText,
     reviewCount: reviewCount,
     detectedQuestionCount: detected,
+    qrPayload: readQrZone(page),
     diagnostics: diagnostics,
   );
 }
@@ -214,20 +224,19 @@ int? detectQuestionCount(OmrPageRaster page) {
 bool _hasBottomRow(OmrPageRaster page, OmrGeometry geo) {
   int present = 0;
   int total = 0;
-  for (int column = 0; column < geo.columns; column++) {
-    final int rows = geo.questionsInColumn(column);
-    if (rows <= 0) {
+  for (final OmrBubbleGrid grid in geo.questionGrids) {
+    if (grid.cells <= 0) {
       continue;
     }
-    final int lastRow = rows - 1;
+    final int lastRow = grid.cells - 1;
     for (int option = 0; option < OmrGeometry.optionCount; option++) {
       total++;
       final double r = ringPresence(
         page.green,
         page.width,
         page.height,
-        geo.optionX(column, option),
-        geo.rowY(lastRow),
+        grid.centerX(lastRow, option),
+        grid.centerY(lastRow, option),
       );
       if (r >= 0.35) {
         present++;
@@ -236,6 +245,8 @@ bool _hasBottomRow(OmrPageRaster page, OmrGeometry geo) {
   }
   return total > 0 && present >= total * 0.75;
 }
+
+int _countUnclear(String text) => RegExp(r'\?').allMatches(text).length;
 
 String _answerChar(RowReading reading) {
   if (reading.needsReview) {

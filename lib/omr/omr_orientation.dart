@@ -1,15 +1,14 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
 
 import 'omr_geometry.dart';
 import 'omr_rectify.dart';
 
-/// Result of the upright-orientation probe on one rectified candidate.
+/// Result of the upright-orientation probe on one candidate.
 ///
-/// identity: disks on the printed question area (pink ring ink only, so low
-///           variance when upright; filled answer marks are trimmed away).
-/// blank:    disks on the black signature footer lines (high variance when
-///           upright, low when the sheet is upside down or sideways).
+/// identityVar: disks on the printed question area. Pink ring ink only, so low
+///              variance when upright. Filled answer marks are trimmed away.
+/// blankVar:    disks on the black signature footer lines. High variance when
+///              upright, low when the sheet is upside down or sideways.
 final class OrientationProbe {
   const OrientationProbe({required this.identityVar, required this.blankVar});
 
@@ -22,20 +21,19 @@ final class OrientationProbe {
   bool get passes => identityVar < 60 && identityVar * 2 < blankVar;
 }
 
-/// Probes one candidate orientation in page pixels (32 px disks).
-OrientationProbe probeOrientation(OmrPageRaster page, OmrGeometry geo) {
+/// Probes one candidate orientation. Only the probe disks are sampled, so the
+/// sheet never has to be fully warped for candidates that fail.
+OrientationProbe probeOrientation(OmrRedSampler redAt, OmrGeometry geo) {
   final List<double> identity = <double>[];
-  for (int col = 0; col < geo.columns; col++) {
-    final int rows = math.min(2, geo.questionsInColumn(col));
+  for (final OmrBubbleGrid grid in geo.questionGrids) {
+    final int rows = math.min(2, grid.cells);
     for (int row = 0; row < rows; row++) {
       for (int option = 0; option < OmrGeometry.optionCount; option++) {
         identity.add(
           _diskVariance(
-            page.red,
-            page.width,
-            page.height,
-            geo.optionX(col, option),
-            geo.rowY(row),
+            redAt,
+            grid.centerX(row, option),
+            grid.centerY(row, option),
             OmrGeometry.probeRadius,
           ),
         );
@@ -46,9 +44,7 @@ OrientationProbe probeOrientation(OmrPageRaster page, OmrGeometry geo) {
   for (int i = 0; i < 6; i++) {
     blank.add(
       _diskVariance(
-        page.red,
-        page.width,
-        page.height,
+        redAt,
         OmrGeometry.footerX0 + 200 * i,
         OmrGeometry.footerLineY,
         OmrGeometry.probeRadius,
@@ -75,30 +71,25 @@ double _trimmedMean(List<double> values) {
   return sum / keep;
 }
 
-double _diskVariance(Uint8List gray, int width, int height, int cx, int cy, int radius) {
+double _diskVariance(OmrRedSampler redAt, int cx, int cy, int radius) {
   double sum = 0;
   double sumSq = 0;
   int count = 0;
   final int r2 = radius * radius;
   for (int dy = -radius; dy <= radius; dy++) {
-    final int y = cy + dy;
-    if (y < 0 || y >= height) {
-      continue;
-    }
     for (int dx = -radius; dx <= radius; dx++) {
-      final int x = cx + dx;
-      if (dx * dx + dy * dy > r2 || x < 0 || x >= width) {
+      if (dx * dx + dy * dy > r2) {
         continue;
       }
-      final double v = gray[y * width + x].toDouble();
+      final double v = redAt((cx + dx).toDouble(), (cy + dy).toDouble()).toDouble();
       sum += v;
       sumSq += v * v;
       count++;
     }
   }
   if (count == 0) {
-    return 0;
+    return 0.0;
   }
   final double mean = sum / count;
-  return math.max(0, sumSq / count - mean * mean);
+  return math.max(0.0, sumSq / count - mean * mean);
 }

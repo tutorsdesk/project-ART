@@ -6,7 +6,7 @@ import 'omr_homography.dart';
 import 'omr_image.dart';
 
 /// A sheet warped into upright page pixels (1654 x 2339). Only the red channel
-/// (drop-out for grading) and green channel (ring detection) are kept.
+/// (drop-out and grading) and green channel (ring detection) are kept.
 final class OmrPageRaster {
   const OmrPageRaster({
     required this.red,
@@ -19,6 +19,18 @@ final class OmrPageRaster {
   final Uint8List green;
   final int width;
   final int height;
+}
+
+/// Reads the red channel at a page coordinate (0..255).
+typedef OmrRedSampler = int Function(double x, double y);
+
+/// Red-channel sampler that maps page coordinates into the photo on demand.
+/// Used by the orientation probe so candidates are never fully warped.
+OmrRedSampler photoRedSampler(OmrImage photo, Homography pageToPhoto) {
+  return (double x, double y) {
+    final OmrPoint p = pageToPhoto.map(x, y);
+    return sampleBilinear(photo, p.x, p.y, 0);
+  };
 }
 
 /// Inverse-maps every page pixel through [pageToPhoto] and samples the photo.

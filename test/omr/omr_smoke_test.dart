@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pathdan/omr/omr_geometry.dart';
 import 'package:pathdan/omr/omr_image.dart';
 import 'package:pathdan/omr/omr_scanner.dart';
+import 'package:pathdan/qr/td1_payload.dart';
 
 import '../support/omr_test_renderer.dart';
 
@@ -75,5 +76,22 @@ void main() {
     final OmrSheetResult result = _scan(_pattern(30), 30);
     expect(result.detectedQuestionCount, 30);
     expect(result.countMismatch, isFalse);
+  });
+
+  test('header QR decodes to the td1 payload when printed', () {
+    const Td1Payload qr = Td1Payload(paperToken: 'Ab12_x-9', total: 30, set: 2);
+    final String answers = _pattern(30);
+    final OmrGeometry geo = OmrGeometry.forQuestionCount(30);
+    final OmrImage page = renderBlankPage(
+      geo,
+      answers: answers,
+      roll: _roll,
+      setIndex: _setIndex,
+      qr: qr,
+    );
+    final OmrSheetResult result = scanSheet(renderPhoto(page), questionCount: 30);
+    expect(result.status, OmrScanStatus.ok);
+    expect(result.qrPayload, qr.encode());
+    expect(result.answers, answers);
   });
 }
