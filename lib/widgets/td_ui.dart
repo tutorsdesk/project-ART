@@ -7,7 +7,11 @@ import '../theme/design_tokens.dart';
 
 /// Solid white, 1px hairline, 16px radius surface. The only card style.
 class TdCard extends StatelessWidget {
-  const TdCard({required this.child, this.padding = const EdgeInsets.all(TdSpace.md), super.key});
+  const TdCard({
+    required this.child,
+    this.padding = const EdgeInsets.all(TdSpace.md),
+    super.key,
+  });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -27,7 +31,11 @@ class TdCard extends StatelessWidget {
 
 /// The single solid emerald primary button allowed per screen.
 class TdPrimaryButton extends StatelessWidget {
-  const TdPrimaryButton({required this.label, required this.onPressed, super.key});
+  const TdPrimaryButton({
+    required this.label,
+    required this.onPressed,
+    super.key,
+  });
 
   final String label;
   final VoidCallback? onPressed;
@@ -42,7 +50,9 @@ class TdPrimaryButton extends StatelessWidget {
           foregroundColor: TdColors.surface,
           disabledBackgroundColor: TdColors.hairline,
           elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TdRadius.control)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(TdRadius.control),
+          ),
         ),
         onPressed: onPressed,
         child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -53,7 +63,11 @@ class TdPrimaryButton extends StatelessWidget {
 
 /// Neutral secondary action: white surface, hairline border, emerald text.
 class TdSecondaryButton extends StatelessWidget {
-  const TdSecondaryButton({required this.label, required this.onPressed, super.key});
+  const TdSecondaryButton({
+    required this.label,
+    required this.onPressed,
+    super.key,
+  });
 
   final String label;
   final VoidCallback? onPressed;
@@ -67,7 +81,9 @@ class TdSecondaryButton extends StatelessWidget {
           foregroundColor: TdColors.emerald,
           backgroundColor: TdColors.surface,
           side: const BorderSide(color: TdColors.hairline),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TdRadius.control)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(TdRadius.control),
+          ),
         ),
         onPressed: onPressed,
         child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -90,7 +106,10 @@ class TdReviewBanner extends StatelessWidget {
         borderRadius: BorderRadius.circular(TdRadius.control),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: TdSpace.md, vertical: TdSpace.sm),
+        padding: const EdgeInsets.symmetric(
+          horizontal: TdSpace.md,
+          vertical: TdSpace.sm,
+        ),
         child: Text(message, style: const TextStyle(color: TdColors.reviewInk)),
       ),
     );

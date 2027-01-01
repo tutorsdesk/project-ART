@@ -11,7 +11,8 @@ void main() {
       .where((File f) => f.path.endsWith('.dart'))
       .toList();
 
-  String allSource() => sources.map((File f) => f.readAsStringSync()).join('\n');
+  String allSource() =>
+      sources.map((File f) => f.readAsStringSync()).join('\n');
 
   test('no Material Icons usage (Phosphor only)', () {
     expect(allSource().contains('Icons.'), isFalse);
@@ -40,8 +41,15 @@ void main() {
   });
 
   test('four tab labels in the shell', () {
-    final String shell = File('lib/features/shell/workspace_shell.dart').readAsStringSync();
-    for (final String tab in <String>["'Home'", "'Papers'", "'Results'", "'More'"]) {
+    final String shell = File(
+      'lib/features/shell/workspace_shell.dart',
+    ).readAsStringSync();
+    for (final String tab in <String>[
+      "'Home'",
+      "'Papers'",
+      "'Results'",
+      "'More'",
+    ]) {
       expect(shell.contains(tab), isTrue, reason: 'missing $tab');
     }
   });
