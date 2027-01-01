@@ -55,4 +55,12 @@ jobs:
           for line in lines[:60]:
               print('::error title=build::' + line.replace('%', '%25'))
           PY
+          if [ $rc -ne 0 ]; then
+            find build/windows -maxdepth 6 \( -name 'CMakeError.log' -o -name 'CMakeOutput.log' -o -name '*.log' \) 2>/dev/null | head -5 > logs.txt
+            while read -r f; do
+              echo "== $f"
+              tail -n 40 "$f" | tr -d '\r' | sed 's/^/::error title=cmake-log::/' | sed 's/%/%25/g'
+            done < logs.txt
+            cat logs.txt
+          fi
           exit $rc
