@@ -10,11 +10,13 @@ import '../support/omr_test_renderer.dart';
 /// drop-out sheet, warps it into a perspective photo, rotates it, and scans it.
 /// This is the `omr-smoke` gate in CI.
 
-String _pattern(int n) =>
-    List<String>.generate(
-      n,
-      (int q) => q % 7 == 3 ? '-' : 'ABCD'[q % 4],
-    ).join();
+String _pattern(int n) {
+  final List<String> out = List<String>.generate(
+    n,
+    (int q) => q % 7 == 3 ? '-' : 'ABCD'[q % 4],
+  );
+  return out.join();
+}
 
 const String _roll = '0012345678';
 const int _setIndex = 1; // 'B'

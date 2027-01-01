@@ -215,10 +215,9 @@ final class _Canvas {
           continue;
         }
         final bool inside = dx >= 0 && dx <= 6 && dy >= 0 && dy <= 6;
-        final bool dark = inside &&
-            (dx == 0 || dx == 6 || dy == 0 || dy == 6 ||
-                (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4));
-        _set(x, y, dark);
+        final bool border = dx == 0 || dx == 6 || dy == 0 || dy == 6;
+        final bool core = dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4;
+        _set(x, y, inside && (border || core));
       }
     }
   }
