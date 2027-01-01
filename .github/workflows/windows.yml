@@ -2,8 +2,9 @@ name: Windows
 
 on:
   push:
-    branches: [main]
+    branches: [main, arena/2fc904b2-project-art]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   build:

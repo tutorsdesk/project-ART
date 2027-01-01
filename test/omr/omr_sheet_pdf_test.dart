@@ -9,7 +9,9 @@ String _ascii(Uint8List bytes) => latin1.decode(bytes, allowInvalid: true);
 void main() {
   for (final int count in <int>[30, 50, 100]) {
     test('${count}Q produces a valid PDF document', () async {
-      final Uint8List bytes = await generateBlankOmrSheetPdf(questionCount: count);
+      final Uint8List bytes = await generateBlankOmrSheetPdf(
+        questionCount: count,
+      );
       final String text = _ascii(bytes);
       expect(text.startsWith('%PDF-'), isTrue);
       expect(text.trimRight().endsWith('%%EOF'), isTrue);

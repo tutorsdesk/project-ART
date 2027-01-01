@@ -54,11 +54,21 @@ void main() {
       });
 
       test('everything stays on the A4 page', () {
-        final OmrSheetPlan plan = buildOmrSheetPlan(count, includeQr: true, paperToken: 'Blank01');
+        final OmrSheetPlan plan = buildOmrSheetPlan(
+          count,
+          includeQr: true,
+          paperToken: 'Blank01',
+        );
         for (final OmrRingPrim ring in plan.rings) {
           expect(ring.cx - OmrGeometry.bubbleRadius, greaterThanOrEqualTo(0));
-          expect(ring.cx + OmrGeometry.bubbleRadius, lessThan(OmrGeometry.pageWidth));
-          expect(ring.cy + OmrGeometry.bubbleRadius, lessThan(OmrGeometry.pageHeight));
+          expect(
+            ring.cx + OmrGeometry.bubbleRadius,
+            lessThan(OmrGeometry.pageWidth),
+          );
+          expect(
+            ring.cy + OmrGeometry.bubbleRadius,
+            lessThan(OmrGeometry.pageHeight),
+          );
         }
         for (final OmrRectPrim r in plan.rects) {
           expect(r.x0, greaterThanOrEqualTo(0));
