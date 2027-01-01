@@ -34,8 +34,7 @@ final class OmrDarkMask {
     this.height, {
     this.halfWindow = 15,
     this.tolerance = 0.15,
-  }) : _red = red,
-       _table = integralImage(red, width, height);
+  }) : _red = red, _table = integralImage(red, width, height);
 
   final int width;
   final int height;
