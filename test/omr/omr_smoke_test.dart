@@ -72,7 +72,16 @@ void main() {
 
   test('a 30Q sheet scanned as 25Q raises a count mismatch', () {
     final String answers = _pattern(30);
-    final OmrSheetResult result = _scan(answers, 25);
+    final OmrImage page = renderBlankPage(
+      OmrGeometry.forQuestionCount(30),
+      answers: answers,
+      roll: _roll,
+      setIndex: _setIndex,
+    );
+    final OmrSheetResult result = scanSheet(
+      renderPhoto(page),
+      questionCount: 25,
+    );
     expect(result.status, OmrScanStatus.ok);
     expect(result.detectedQuestionCount, 30);
     expect(result.countMismatch, isTrue);
