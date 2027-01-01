@@ -43,10 +43,7 @@ jobs:
         shell: bash
         run: |
           rc=0
-          flutter doctor -v > doctor.txt 2>&1 || true
-          grep -i -A3 'visual studio' doctor.txt | sed 's/%/%25/g' | sed 's/^/::notice title=doctor::/' | head -20
           flutter build windows --release --verbose > build.txt 2>&1 || rc=$?
-          find build -maxdepth 4 -type d 2>/dev/null | sed 's/%/%25/g' | sed 's/^/::notice title=tree::/' | head -40
           tail -n 80 build.txt
           python3 - <<'PY'
           import sys

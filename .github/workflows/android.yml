@@ -24,8 +24,6 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Format check (annotated)
-        # Temporary: keep going so analyze and test report on this branch too.
-        continue-on-error: true
         shell: bash
         run: |
           rc=0
