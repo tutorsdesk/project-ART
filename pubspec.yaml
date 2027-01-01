@@ -9,7 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  image: ^4.2.0
+  # Capped: image >=4.11 needs archive APIs newer than Flutter 3.35's Dart.
+  image: '>=4.2.0 <4.11.0'
   pdf: ^3.11.1
   phosphor_flutter: ^2.1.0
   shared_preferences: ^2.3.2
