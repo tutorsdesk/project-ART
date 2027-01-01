@@ -1,0 +1,24 @@
+name: pathdan
+description: "পাঠদান — সহজ পাঠদান, নির্ভুল মূল্যায়ন. Offline-first question-paper studio and OMR batch scanner."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  phosphor_flutter: ^2.1.0
+  shared_preferences: ^2.3.2
+  supabase_flutter: ^2.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  # Bundled Bengali font (HindSiliguri) is added under assets/fonts/ and
+  # declared here once the font files are committed.

@@ -1,0 +1,22 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+*.g.dart.tmp
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock.bak
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Secrets and local env — never commit
+.env
+.env.*
+*.keystore
+*.jks
+key.properties
+supabase/.branches
+supabase/.temp
