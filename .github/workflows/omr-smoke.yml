@@ -20,4 +20,18 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter analyze --fatal-infos
-      - run: flutter test test/omr test/qr --reporter expanded
+      - name: Test (annotate failures)
+        shell: bash
+        run: |
+          rc=0
+          flutter test test/omr test/qr --reporter expanded > test.txt 2>&1 || rc=$?
+          cat test.txt
+          python3 - test.txt <<'PY'
+          import sys
+          keys = ('[E]', 'Expected', 'Actual', 'Exception', 'Error', 'error', 'Failed', 'FAILED', 'Bad state', 'RangeError', 'Null check', 'type ')
+          lines = [l.rstrip() for l in open(sys.argv[1], encoding='utf-8') if l.strip()]
+          picked = [l for l in lines if any(k in l for k in keys)][:50]
+          for line in picked:
+              print('::error title=test::' + line.replace('%', '%25'))
+          PY
+          exit $rc
