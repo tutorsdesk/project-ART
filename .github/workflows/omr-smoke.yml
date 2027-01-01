@@ -19,7 +19,19 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter analyze --fatal-infos
+      - name: Analyze (annotated)
+        shell: bash
+        run: |
+          rc=0
+          flutter analyze --fatal-infos > analyze.txt 2>&1 || rc=$?
+          cat analyze.txt
+          python3 - analyze.txt <<'PY'
+          import sys
+          lines = [l.rstrip() for l in open(sys.argv[1], encoding='utf-8') if l.strip()]
+          for line in lines[:80]:
+              print('::error title=analyze::' + line.replace('%', '%25'))
+          PY
+          exit $rc
       - name: Test (annotate failures)
         shell: bash
         run: |
