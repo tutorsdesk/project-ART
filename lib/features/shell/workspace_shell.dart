@@ -20,10 +20,14 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
   int _index = 0;
 
   static const List<_TabSpec> _tabs = <_TabSpec>[
-    _TabSpec('Home', 'হোম', PhosphorIconsRegular.house, PhosphorIconsFill.house),
-    _TabSpec('Papers', 'প্রশ্নপত্র', PhosphorIconsRegular.files, PhosphorIconsFill.files),
-    _TabSpec('Results', 'ফলাফল', PhosphorIconsRegular.chartBar, PhosphorIconsFill.chartBar),
-    _TabSpec('More', 'আরও', PhosphorIconsRegular.dotsThree, PhosphorIconsFill.dotsThree),
+    _TabSpec(
+        'Home', 'হোম', PhosphorIconsRegular.house, PhosphorIconsFill.house),
+    _TabSpec(
+        'Papers', 'প্রশ্নপত্র', PhosphorIconsRegular.files, PhosphorIconsFill.files),
+    _TabSpec(
+        'Results', 'ফলাফল', PhosphorIconsRegular.chartBar, PhosphorIconsFill.chartBar),
+    _TabSpec(
+        'More', 'আরও', PhosphorIconsRegular.dotsThree, PhosphorIconsFill.dotsThree),
   ];
 
   @override

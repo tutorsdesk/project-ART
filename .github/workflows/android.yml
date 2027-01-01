@@ -31,6 +31,7 @@ jobs:
           for f in files:
               formatted = subprocess.run(['dart', 'format', '-o', 'show', f], capture_output=True, text=True).stdout
               current = open(f, encoding='utf-8').read()
+              formatted = formatted.replace('Formatted 1 file', '', 1) if formatted.rstrip().endswith('in 0.00 seconds.') else formatted
               if formatted == current:
                   continue
               for line in difflib.unified_diff(current.splitlines(), formatted.splitlines(), 'current', 'formatted', n=0, lineterm=''):
