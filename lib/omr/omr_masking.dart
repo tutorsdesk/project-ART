@@ -34,14 +34,17 @@ final class OmrDarkMask {
     this.height, {
     this.halfWindow = 15,
     this.tolerance = 0.15,
-  }) : _red = red, _table = integralImage(red, width, height);
+  }) {
+    _red = red;
+    _table = integralImage(red, width, height);
+  }
 
   final int width;
   final int height;
   final int halfWindow;
   final double tolerance;
-  final Uint8List _red;
-  final Float64List _table;
+  late final Uint8List _red;
+  late final Float64List _table;
 
   bool isDark(int x, int y) {
     final int x0 = x - halfWindow < 0 ? 0 : x - halfWindow;

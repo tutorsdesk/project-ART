@@ -180,23 +180,25 @@ int _linePenalty(List<int> line) {
 
 /// Working symbol: module values plus a flag for reserved (function) modules.
 final class _Canvas {
-  _Canvas(this.spec)
-    : size = spec.size,
-      modules = Uint8List(spec.size * spec.size),
-      reserved = Uint8List(spec.size * spec.size);
+  _Canvas._(this.spec, this.modules, this.reserved) : size = spec.size;
 
-  _Canvas._copy(_Canvas other)
-    : spec = other.spec,
-      size = other.size,
-      modules = Uint8List.fromList(other.modules),
-      reserved = Uint8List.fromList(other.reserved);
+  factory _Canvas(_Spec spec) {
+    final int cells = spec.size * spec.size;
+    return _Canvas._(spec, Uint8List(cells), Uint8List(cells));
+  }
 
   final _Spec spec;
   final int size;
   final Uint8List modules;
   final Uint8List reserved;
 
-  _Canvas copy() => _Canvas._copy(this);
+  _Canvas copy() {
+    return _Canvas._(
+      spec,
+      Uint8List.fromList(modules),
+      Uint8List.fromList(reserved),
+    );
+  }
 
   void _set(int x, int y, bool dark) {
     final int i = y * size + x;
