@@ -2,8 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pathdan/features/omr/blank_omr_screen.dart';
 
+void _useTallView(WidgetTester tester) {
+  tester.view.physicalSize = const Size(800, 1600);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+}
+
 void main() {
   testWidgets('one QR toggle, default OFF', (WidgetTester tester) async {
+    _useTallView(tester);
     await tester.pumpWidget(const MaterialApp(home: BlankOmrScreen()));
     await tester.pumpAndSettle();
 
@@ -19,6 +27,7 @@ void main() {
   });
 
   testWidgets('tapping the QR toggle turns it on', (WidgetTester tester) async {
+    _useTallView(tester);
     await tester.pumpWidget(const MaterialApp(home: BlankOmrScreen()));
     await tester.pumpAndSettle();
 
