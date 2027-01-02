@@ -59,7 +59,7 @@ void main() {
     await tester.tap(find.text('Sign out'));
     await _settle(tester);
 
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Sign in to your desk'), findsOneWidget);
     expect(await tester.runAsync(_auth.isSignedIn), isFalse);
     final AccountProfile? account =
         await tester.runAsync<AccountProfile?>(_currentAccount);
@@ -83,7 +83,7 @@ void main() {
     await tester.tap(find.text('Cancel'));
     await _settle(tester);
 
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Sign in to your desk'), findsNothing);
     expect(await tester.runAsync(_auth.isSignedIn), isTrue);
   });
 

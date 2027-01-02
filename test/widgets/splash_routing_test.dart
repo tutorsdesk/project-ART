@@ -38,7 +38,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: SplashScreen()));
     await _settle(tester);
 
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Sign in to your desk'), findsOneWidget);
     expect(find.text('Sign In'), findsOneWidget);
   });
 
@@ -53,7 +53,7 @@ void main() {
     await _settle(tester);
 
     expect(find.text('Recent'), findsOneWidget);
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Sign in to your desk'), findsNothing);
   });
 
   testWidgets('splash shows name, subtitle and version footer',

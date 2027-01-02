@@ -30,7 +30,7 @@ void main() {
     await tester.tap(find.text('Skip'));
     await _settle(tester);
 
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Sign in to your desk'), findsOneWidget);
     expect(await tester.runAsync(_auth.hasSeenOnboarding), isTrue);
   });
 
@@ -54,7 +54,7 @@ void main() {
     await tester.tap(find.text('Get Started'));
     await _settle(tester);
 
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Sign in to your desk'), findsOneWidget);
     expect(await tester.runAsync(_auth.hasSeenOnboarding), isTrue);
   });
 

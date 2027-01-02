@@ -109,7 +109,7 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     return AuthFrame(
-      title: 'Welcome back',
+      title: 'Sign in to your desk',
       subtitle: 'Sign in to open your paper desk.',
       child: Form(
         key: _formKey,
