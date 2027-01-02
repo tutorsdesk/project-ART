@@ -162,5 +162,7 @@ flutter build windows --release
 
 ## License
 
-No license file has been added yet. All rights are reserved by the project
-owners until one is chosen.
+**All rights reserved.** Pathdan is proprietary software, not open source.
+© 2027 পাঠদান (Pathdan). See [LICENSE](LICENSE) for the full notice. No part
+of this software may be copied, modified, distributed, or used without prior
+written permission from the copyright holder.
