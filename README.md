@@ -1,84 +1,166 @@
-# পাঠদান (pathdan)
+<div align="center">
 
-*সহজ পাঠদান, নির্ভুল মূল্যায়ন*
+# পাঠদান (Pathdan)
+
+**সহজ পাঠদান, নির্ভুল মূল্যায়ন**
+*Simple teaching, accurate assessment.*
 
 An offline-first question-paper studio and rapid-fire OMR batch scanner for
-Bangladeshi SSC teachers and coaching centers. Flutter (Android + Windows)
-with Supabase for auth, profiles, and live plan data.
+SSC teachers and coaching centres in Bangladesh.
+
+[![Android](https://github.com/tutorsdesk/project-ART/actions/workflows/android.yml/badge.svg)](https://github.com/tutorsdesk/project-ART/actions/workflows/android.yml)
+[![Windows](https://github.com/tutorsdesk/project-ART/actions/workflows/windows.yml/badge.svg)](https://github.com/tutorsdesk/project-ART/actions/workflows/windows.yml)
+[![omr-smoke](https://github.com/tutorsdesk/project-ART/actions/workflows/omr-smoke.yml/badge.svg)](https://github.com/tutorsdesk/project-ART/actions/workflows/omr-smoke.yml)
+[![Latest release](https://img.shields.io/github/v/release/tutorsdesk/project-ART?label=latest)](https://github.com/tutorsdesk/project-ART/releases/latest)
+
+</div>
+
+---
+
+## Overview
+
+Pathdan helps a teacher do three jobs in one app, without needing an
+internet connection:
+
+1. **Create question papers** from the SSC 2027 pattern or a custom layout,
+   in English or বাংলা, and export them as PDF.
+2. **Print pink drop-out OMR sheets** for multiple-choice questions.
+3. **Scan filled sheets in batches** with a phone camera or photo, review
+   unclear marks, and get a class summary with a per-question miss rate.
+
+## Features
+
+| Area | What it does |
+| --- | --- |
+| **Papers** | Create papers from the SSC 2027 pattern or a custom layout. Add, edit, reorder, and undo MCQ, creative (CQ), and short questions. |
+| **Paper PDF** | Export a paper as PDF. Labels switch between English and বাংলা with the bundled Bengali fonts. |
+| **OMR sheets** | Print pink drop-out answer sheets for 15, 25, 30, 50, or 100 MCQs, with registration corners and an optional QR code (off by default). |
+| **Batch scanning** | Scan sheets from the camera or gallery in a sitting. The engine reads answers and flags unclear marks for review. |
+| **Sheet review** | Fix flagged answers and roll numbers before saving. |
+| **Rosters** | Create a batch, paste a student list, and import it. |
+| **Results** | Per-question miss rates (worst first, over 50% flagged), the class summary, and a shareable results view. |
+| **Accounts** | Create an account, sign in, edit your profile, and sign out. Data stays on the device. |
+| **Language** | English or বাংলা from Settings. The choice is saved and applies to the UI and paper PDFs. |
 
 ## Status
 
-Foundation only (commit 1):
+| Area | State |
+| --- | --- |
+| Paper editor, PDF export, SSC 2027 pattern | Implemented |
+| OMR sheet generation and batch scanning engine | Implemented; verified headlessly in CI (`omr-smoke`) |
+| Rosters, batch summary, results, sharing | Implemented |
+| Bangla UI and PDF labels | Implemented |
+| Help & Support | Implemented, with a placeholder-free support address |
+| On-device accounts | Implemented (local only) |
+| Supabase auth and profiles | **Planned.** `AuthService` is the interface a Supabase implementation will replace. |
+| Plan & Billing | **Planned.** Shows an honest empty state until a backend is connected. No prices are hardcoded. |
+| AI Assistant | **Planned.** The chat screen is ready. It shows a "not configured" state until a service is connected. |
 
-- Project config, strict analyzer (correctness lints as errors)
-- Flat matte design tokens and shared `td_ui` widgets
-- 4-tab workspace shell (Home · Papers · Results · More), rail past 900px
-- Type-checked SharedPreferences readers, Bengali digit normalizer
-- Design-invariant tests (no Material Icons, no glass/blur/gradients, no B&W mode)
-- Supabase migration for `subscription_plans` and `profiles` with RLS
-- CI: Android (analyze, test, format, APK), Windows build, and `omr-smoke` (headless OMR end-to-end)
+The OMR engine is pure Dart and is tested in CI. Real-phone photo quality has
+not been field-tested yet.
 
-OMR engine (pure Dart, `lib/omr/`):
+## Getting started
 
-- `OmrGeometry`: single source of truth for the 1654 x 2339 px (200 dpi) pink drop-out template
-- Homography (DLT solve + inverse), corner-square detection, page rectification
-- Four-rotation orientation probe with the `identity.varMean < 60 && identity.varMean * 2 < blank.varMean` guard
-- Per-panel ring refinement (±12 px, accepted only when it beats (0,0))
-- Red-channel dropout + Bradley-Roth masking; fixed `fillThreshold = 0.45`, `weakThreshold = 0.22`
-- `classifyRow`, `composeDigits` (`?` for unclear), count detection with a mismatch flag
-- `td1:<paperToken>:<total>:<set>` payload codec (QR matrix encode/decode not yet built)
+### Requirements
 
-Not yet built: the 24 screens, the QR matrix codec, the photo decoding adapter
-(camera/gallery bytes to `OmrImage`), the roster parser, and Supabase auth flows.
-The OMR code has not yet been compiled or run on a machine with the Flutter SDK.
+- Flutter **3.35.7** (pinned in CI; newer SDKs reject the pinned Phosphor icon package)
+- Python 3, used only to set the display name in generated platform folders
 
-## Setup
+### Run the checks
 
 ```bash
 flutter pub get
 flutter analyze
+dart format --output=none --set-exit-if-changed lib test
 flutter test
 ```
 
-Platform folders (`android/`, `windows/`) are generated with
-`flutter create --platforms=android,windows --org com.pathdan .` on a
-machine with the Flutter SDK. Bundled font files go in `assets/fonts/`
-(HindSiliguri Regular; NotoSerifBengali Regular and Bold).
+### Generate platform folders
+
+The `android/` and `windows/` folders are generated, not committed:
+
+```bash
+flutter create --platforms=android,windows --org com.pathdan --project-name pathdan .
+python3 tool/set_platform_names.py
+```
+
+The script sets the display name to পাঠদান. It skips folders that do not
+exist, so it is safe to run on any platform.
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `lib/app`, `lib/main.dart` | App entry point, theme wiring, startup |
+| `lib/features/` | Screens, grouped by feature (papers, editor, scan, results, rosters, auth, settings, help, billing, AI) |
+| `lib/paper/` | Paper model, SSC 2027 pattern, editing, PDF layout |
+| `lib/omr/` | OMR engine: geometry, homography, rectification, decoding, grading, sheet PDF |
+| `lib/qr/` | QR payload and Reed–Solomon codec |
+| `lib/data/`, `lib/roster/` | Local stores (SharedPreferences) and roster parsing |
+| `lib/core/` | Localization, Bangla strings, preference readers |
+| `lib/theme/`, `lib/widgets/` | Design tokens and shared widgets |
+| `assets/fonts/` | HindSiliguri and NotoSerifBengali (SIL Open Font License) |
+| `supabase/migrations/` | Planned backend schema (subscription plans) |
+| `tool/` | Build helper scripts |
+| `test/` | Unit, widget, and design-invariant tests |
 
 ## Language
 
-Settings → Language switches the UI between English and বাংলা, and the
-choice is saved. Bangla text lives in `lib/core/bn_strings.dart`, keyed by
-the English string. A key that is missing there shows English, so add an
-entry there to translate a new label. Paper PDFs use the same switch.
+Settings → Language switches the app between **English** and **বাংলা**. The
+choice is saved under the `app_language` key. Bangla text lives in
+`lib/core/bn_strings.dart`, keyed by the English text. A key that is missing
+there shows English, so add an entry to translate a new label.
+
+## Design principles
+
+- **Offline first.** Papers, scans, and results work without a network.
+- **Flat and matte.** No gradients, glass, or blur. Phosphor icons only.
+- **Pink drop-out OMR only.** There is no black-and-white mode.
+- **Fixed OMR thresholds** (fill 0.45, weak 0.22) so results are repeatable.
+- **No hardcoded prices or secrets.** Plans will come from the backend.
+
+## Testing and CI
+
+| Workflow | Runs on | Checks |
+| --- | --- | --- |
+| `android.yml` | push, pull request | Analyze, format, tests, release APK artifact |
+| `windows.yml` | push, pull request | Analyze, tests, Windows release build |
+| `omr-smoke.yml` | push, pull request | Headless OMR end-to-end scan |
+| `release.yml` | `vX.Y.Z` tag | Builds APK and Windows zip, publishes the release |
 
 ## Release
 
-Official builds come from `.github/workflows/release.yml` when a `vX.Y.Z`
-tag is pushed. It builds the Android APK and the Windows zip, then publishes
-a GitHub release that is not a prerelease and is marked as latest.
+Official releases are built by `.github/workflows/release.yml` when a
+`vX.Y.Z` tag is pushed. The workflow builds the Android APK and the Windows
+zip, then publishes a GitHub release that is not a prerelease and is marked
+as the latest.
 
 ```bash
-git tag v1.0.0
+git tag -a v1.0.0 -m "পাঠদান 1.0.0"
 git push origin v1.0.0
 ```
 
 To build the same artifacts locally:
 
 ```bash
-flutter create --platforms=android,windows --org com.pathdan --project-name pathdan .
-python3 tool/set_platform_names.py   # sets the পাঠদান display name
 flutter build apk --release
 flutter build windows --release
 ```
 
-Do not commit the generated `android/` and `windows/` folders. Release
-builds currently use the template's debug signing. Add an upload keystore
-as repository secrets before a store release.
+> **Signing:** release builds currently use the Flutter template's debug
+> signing. Before a store release, add an upload keystore as repository
+> secrets and configure it in `android/app/build.gradle`. Never commit
+> keystores or `key.properties`.
 
-## Rules
+## Contributing
 
-- Flat matte UI only. Phosphor icons only.
-- OMR: pink/red drop-out template only. No B&W mode anywhere.
-- Never hardcode prices or secrets; read plans from `subscription_plans`.
-- Check `context.mounted` after every await before navigating or showing dialogs.
+1. Branch from `main` and keep each change focused.
+2. Run `flutter analyze`, the format check, and `flutter test` before pushing.
+3. Keep Dart files under 2,000 lines and lines within 80 columns.
+4. Follow the design principles above. Any change to the OMR engine must keep
+   the fixed thresholds and the pink drop-out template.
+
+## License
+
+No license file has been added yet. All rights are reserved by the project
+owners until one is chosen.
