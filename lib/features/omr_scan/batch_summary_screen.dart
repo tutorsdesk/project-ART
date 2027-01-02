@@ -111,13 +111,13 @@ class _BatchSummaryScreenState extends State<BatchSummaryScreen> {
     }
     final OmBatchSession? s = _session;
     if (s == null) {
-      return Scaffold(
+      return const Scaffold(
         backgroundColor: TdColors.scaffold,
         body: SafeArea(
           child: Column(
             children: <Widget>[
-              const TdTopBar(title: 'Batch Summary'),
-              const Expanded(
+              TdTopBar(title: 'Batch Summary'),
+              Expanded(
                 child: Center(
                   child: Text(
                     'No active sitting. Scan a sheet to start one.',
@@ -330,9 +330,8 @@ class _StudentRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String subtitle = row.inRoster
-        ? 'Roll ${row.roll}'
-        : 'Roll ${row.roll} · Not in roster';
+    final String subtitle =
+        row.inRoster ? 'Roll ${row.roll}' : 'Roll ${row.roll} · Not in roster';
     return InkWell(
       onTap: onTap,
       child: Padding(

@@ -357,9 +357,7 @@ class _ScanScreenState extends State<ScanScreen> {
             ),
           const Spacer(),
           OutlinedButton.icon(
-            onPressed: _busy
-                ? null
-                : () => _capture(ScanSource.gallery),
+            onPressed: _busy ? null : () => _capture(ScanSource.gallery),
             icon: const PhosphorIcon(PhosphorIconsRegular.image),
             label: const Text('Gallery'),
           ),
@@ -378,6 +376,14 @@ class _ScanScreenState extends State<ScanScreen> {
       ),
     );
   }
+}
+
+/// Name for the toast headline. Without a roster it says "Student".
+String _headline(OmRoster? roster, String name) {
+  if (roster == null) {
+    return 'Student';
+  }
+  return name.isEmpty ? 'Not in roster' : name;
 }
 
 class _Pill extends StatelessWidget {
@@ -475,9 +481,7 @@ class _ScoreToast extends StatelessWidget {
     final int? percent = percentScore(sheet, session.answerKey);
     final bool clear = sheet.unclearCount == 0;
     final String name = rosterNameFor(roster, sheet.roll);
-    final String headline = roster == null
-        ? 'Student'
-        : (name.isEmpty ? 'Not in roster' : name);
+    final String headline = _headline(roster, name);
     return Padding(
       padding: const EdgeInsets.fromLTRB(TdSpace.md, 0, TdSpace.md, TdSpace.sm),
       child: TdCard(

@@ -77,9 +77,9 @@ class _BracketPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 4
       ..strokeCap = StrokeCap.square;
-    final double l = _inset;
+    const double l = _inset;
     final double r = size.width - _inset;
-    final double t = _inset;
+    const double t = _inset;
     final double b = size.height - _inset;
     canvas
       ..drawLine(Offset(l, t), Offset(l + _arm, t), paint)

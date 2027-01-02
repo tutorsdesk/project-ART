@@ -177,7 +177,7 @@ class _SheetReviewScreenState extends State<SheetReviewScreen> {
     if (s == null || sheet == null) {
       return Scaffold(
         backgroundColor: TdColors.scaffold,
-        appBar: AppBar(title: const Text('Sheet Review')),
+        appBar: const AppBar(title: Text('Sheet Review')),
         body: const Center(
           child: Text(
             'This sheet is no longer in the sitting.',
@@ -459,7 +459,7 @@ class _KeyButton extends StatelessWidget {
 class _QuestionGrid extends StatelessWidget {
   const _QuestionGrid({
     required this.answers,
-    required this.key,
+    required this.keyLetters,
     required this.selected,
     required this.onSelect,
     required this.onChoose,

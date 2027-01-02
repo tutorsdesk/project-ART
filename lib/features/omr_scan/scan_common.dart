@@ -1,3 +1,4 @@
+import '../../omr/omr_batch.dart';
 import '../../roster/om_roster.dart';
 
 /// Loads rosters, and treats a corrupt roster payload as "no rosters" so the
