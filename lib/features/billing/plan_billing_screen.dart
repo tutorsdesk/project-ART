@@ -72,24 +72,24 @@ class _PlanBillingScreenState extends State<PlanBillingScreen> {
             padding: EdgeInsets.zero,
             child: Column(
               children: <Widget>[
-                const _FeatureRow(
+                _FeatureRow(
                   label: 'Papers and question editor',
                   status: 'On this device',
                   available: true,
                 ),
-                const Divider(height: 1, color: TdColors.hairline),
-                const _FeatureRow(
+                Divider(height: 1, color: TdColors.hairline),
+                _FeatureRow(
                   label: 'OMR sheet printing',
                   status: 'On this device',
                   available: true,
                 ),
-                const Divider(height: 1, color: TdColors.hairline),
-                const _FeatureRow(
+                Divider(height: 1, color: TdColors.hairline),
+                _FeatureRow(
                   label: 'OMR batch scanning',
                   status: 'On this device',
                   available: true,
                 ),
-                const Divider(height: 1, color: TdColors.hairline),
+                Divider(height: 1, color: TdColors.hairline),
                 const _FeatureRow(
                   label: 'Sync across devices',
                   status: 'Not available yet',

@@ -133,12 +133,12 @@ class _NotConnectedBanner extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const PhosphorIcon(
+            PhosphorIcon(
               PhosphorIconsRegular.plugs,
               color: TdColors.textSecondary,
             ),
-            const SizedBox(width: TdSpace.sm),
-            const Expanded(
+            SizedBox(width: TdSpace.sm),
+            Expanded(
               child: Text(
                 'AI Assistant is not connected in this build. Messages are '
                 'not sent anywhere, and no replies are made up.',
