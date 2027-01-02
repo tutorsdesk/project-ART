@@ -154,7 +154,11 @@ const List<PatternSection> _generalMathSections = <PatternSection>[
     groups: <PatternGroup>[
       PatternGroup(label: 'Algebra', minItems: 12, maxItems: 15),
       PatternGroup(label: 'Geometry', minItems: 10, maxItems: 13),
-      PatternGroup(label: 'Trigonometry & Mensuration', minItems: 5, maxItems: 5),
+      PatternGroup(
+        label: 'Trigonometry & Mensuration',
+        minItems: 5,
+        maxItems: 5,
+      ),
     ],
   ),
   PatternSection(
@@ -194,7 +198,11 @@ const List<PatternSection> _higherMathTheory75 = <PatternSection>[
     groups: <PatternGroup>[
       PatternGroup(label: 'Algebra', minItems: 8, maxItems: 12),
       PatternGroup(label: 'Geometry & Vector', minItems: 8, maxItems: 12),
-      PatternGroup(label: 'Trigonometry & Probability', minItems: 5, maxItems: 5),
+      PatternGroup(
+        label: 'Trigonometry & Probability',
+        minItems: 5,
+        maxItems: 5,
+      ),
     ],
   ),
   PatternSection(
@@ -264,8 +272,18 @@ const List<PatternSection> _bangla1stSections = <PatternSection>[
     answerCount: 5,
     marks: 50,
     groups: <PatternGroup>[
-      PatternGroup(label: 'Prose (গদ্য)', minItems: 4, maxItems: 4, minAnswer: 2),
-      PatternGroup(label: 'Poetry (কবিতা)', minItems: 4, maxItems: 4, minAnswer: 2),
+      PatternGroup(
+        label: 'Prose (গদ্য)',
+        minItems: 4,
+        maxItems: 4,
+        minAnswer: 2,
+      ),
+      PatternGroup(
+        label: 'Poetry (কবিতা)',
+        minItems: 4,
+        maxItems: 4,
+        minAnswer: 2,
+      ),
     ],
   ),
   PatternSection(
@@ -275,8 +293,18 @@ const List<PatternSection> _bangla1stSections = <PatternSection>[
     answerCount: 2,
     marks: 20,
     groups: <PatternGroup>[
-      PatternGroup(label: 'Novel (উপন্যাস)', minItems: 2, maxItems: 2, minAnswer: 1),
-      PatternGroup(label: 'Drama (নাটক)', minItems: 2, maxItems: 2, minAnswer: 1),
+      PatternGroup(
+        label: 'Novel (উপন্যাস)',
+        minItems: 2,
+        maxItems: 2,
+        minAnswer: 1,
+      ),
+      PatternGroup(
+        label: 'Drama (নাটক)',
+        minItems: 2,
+        maxItems: 2,
+        minAnswer: 1,
+      ),
     ],
   ),
 ];
@@ -327,7 +355,11 @@ const List<PatternSection> _english1stSections = <PatternSection>[
 ];
 
 const List<PatternSection> _english2ndSections = <PatternSection>[
-  PatternSection(label: 'Grammar (9 items)', kind: SscSectionKind.written, marks: 60),
+  PatternSection(
+    label: 'Grammar (9 items)',
+    kind: SscSectionKind.written,
+    marks: 60,
+  ),
   PatternSection(label: 'Paragraph', kind: SscSectionKind.written, marks: 10),
   PatternSection(
     label: 'Email / letter / application',

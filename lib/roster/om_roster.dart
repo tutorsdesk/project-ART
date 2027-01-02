@@ -118,7 +118,10 @@ final RegExp _rollLine = RegExp(r'^\s*([0-9০-৯]+)\s*(?:[,\t|:\-]\s*)?(.*)$')
 /// - other lines without a roll number are counted as invalid;
 /// - a repeated roll keeps its first occurrence and counts as a duplicate;
 /// - rolls are normalized (Bengali digits to ASCII, leading zeros removed).
-RosterParseReport parseRosterText(String raw, {Set<String> existingRolls = const <String>{}}) {
+RosterParseReport parseRosterText(
+  String raw, {
+  Set<String> existingRolls = const <String>{},
+}) {
   final List<RosterEntry> entries = <RosterEntry>[];
   final Set<String> seen = <String>{...existingRolls};
   int blank = 0;
@@ -153,7 +156,8 @@ RosterParseReport parseRosterText(String raw, {Set<String> existingRolls = const
       continue;
     }
     seen.add(roll);
-    final String name = (match.group(2) ?? '').trim().replaceAll(RegExp(r'\s+'), ' ');
+    final String name =
+        (match.group(2) ?? '').trim().replaceAll(RegExp(r'\s+'), ' ');
     entries.add(RosterEntry(roll: roll, name: name));
   }
 

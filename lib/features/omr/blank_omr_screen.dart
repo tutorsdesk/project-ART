@@ -159,7 +159,8 @@ class _BlankOmrScreenState extends State<BlankOmrScreen> {
               SizedBox(width: TdSpace.sm),
               Expanded(
                 child: Text(
-                  'Print on A4 at 100% scale. Pink drop-out ink is invisible to the scanner.',
+                  'Print on A4 at 100% scale. '
+                  'Pink drop-out ink is invisible to the scanner.',
                   style: TextStyle(color: TdColors.textSecondary),
                 ),
               ),

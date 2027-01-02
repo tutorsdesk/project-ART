@@ -49,7 +49,9 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
   Future<void> _paste() async {
     final RosterParseReport? report = await showPasteRosterSheet(
       context,
-      existingRolls: <String>{for (final RosterEntry e in _roster.entries) e.roll},
+      existingRolls: <String>{
+        for (final RosterEntry e in _roster.entries) e.roll,
+      },
     );
     if (report == null || !mounted) {
       return;
