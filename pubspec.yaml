@@ -27,15 +27,15 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  # Bengali fonts. Uncomment once these files exist in assets/fonts/:
-  #   HindSiliguri-Regular.ttf, NotoSerifBengali-Regular.ttf,
-  #   NotoSerifBengali-Bold.ttf
-  # fonts:
-  #   - family: HindSiliguri
-  #     fonts:
-  #       - asset: assets/fonts/HindSiliguri-Regular.ttf
-  #   - family: NotoSerifBengali
-  #     fonts:
-  #       - asset: assets/fonts/NotoSerifBengali-Regular.ttf
-  #       - asset: assets/fonts/NotoSerifBengali-Bold.ttf
-  #         weight: 700
+  # Bengali fonts (OFL, see assets/fonts/*-OFL.txt).
+  fonts:
+    - family: HindSiliguri
+      fonts:
+        - asset: assets/fonts/HindSiliguri-Regular.ttf
+          weight: 400
+    - family: NotoSerifBengali
+      fonts:
+        - asset: assets/fonts/NotoSerifBengali-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSerifBengali-Bold.ttf
+          weight: 700

@@ -83,18 +83,21 @@ class PaperPreviewCard extends StatelessWidget {
       }
       children.add(_questionRow(q, i, body));
     }
-    return Container(
-      width: double.infinity,
-      constraints: const BoxConstraints(minHeight: 560),
-      padding: const EdgeInsets.all(TdSpace.lg),
-      decoration: BoxDecoration(
-        color: TdColors.surface,
-        borderRadius: BorderRadius.circular(TdRadius.control),
-        border: Border.all(color: TdColors.hairline),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: children,
+    return DefaultTextStyle(
+      style: const TextStyle(fontFamily: TdFonts.paper),
+      child: Container(
+        width: double.infinity,
+        constraints: const BoxConstraints(minHeight: 560),
+        padding: const EdgeInsets.all(TdSpace.lg),
+        decoration: BoxDecoration(
+          color: TdColors.surface,
+          borderRadius: BorderRadius.circular(TdRadius.control),
+          border: Border.all(color: TdColors.hairline),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: children,
+        ),
       ),
     );
   }

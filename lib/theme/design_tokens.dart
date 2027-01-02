@@ -43,6 +43,15 @@ abstract final class TdOmrInk {
   static const Color scannerBlack = Color(0xFF000000);
 }
 
+/// Bundled font families (see pubspec.yaml). Bengali-capable.
+abstract final class TdFonts {
+  /// UI labels and body text.
+  static const String ui = 'HindSiliguri';
+
+  /// Question paper body and headings, matching the PDF output.
+  static const String paper = 'NotoSerifBengali';
+}
+
 abstract final class TdRadius {
   static const double card = 16;
   static const double control = 12;

@@ -12,6 +12,8 @@ import '../../core/prefs_readers.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
 import '../../widgets/td_ui.dart';
+import '../billing/plan_billing_screen.dart';
+import '../help/help_support_screen.dart';
 import '../profile/edit_profile_screen.dart';
 
 const String kOfflineModeKey = 'offline_mode';
@@ -85,6 +87,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  void _open(Widget page) {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(builder: (BuildContext _) => page),
+      ),
+    );
+  }
+
   Future<void> _save(String key, Object value) async {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -147,6 +157,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           setState(() => _language = picked);
                           unawaited(_save(kLanguageKey, picked));
                         },
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: TdSpace.md),
+                TdCard(
+                  padding: EdgeInsets.zero,
+                  child: Column(
+                    children: <Widget>[
+                      ListTile(
+                        leading: const PhosphorIcon(
+                          PhosphorIconsRegular.creditCard,
+                          color: TdColors.emerald,
+                        ),
+                        title: const Text('Plan & Billing'),
+                        trailing: const PhosphorIcon(
+                          PhosphorIconsRegular.caretRight,
+                          color: TdColors.textSecondary,
+                        ),
+                        onTap: () => _open(const PlanBillingScreen()),
+                      ),
+                      const Divider(height: 1, color: TdColors.hairline),
+                      ListTile(
+                        leading: const PhosphorIcon(
+                          PhosphorIconsRegular.question,
+                          color: TdColors.emerald,
+                        ),
+                        title: const Text('Help & Support'),
+                        trailing: const PhosphorIcon(
+                          PhosphorIconsRegular.caretRight,
+                          color: TdColors.textSecondary,
+                        ),
+                        onTap: () => _open(const HelpSupportScreen()),
                       ),
                     ],
                   ),

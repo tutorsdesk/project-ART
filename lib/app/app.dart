@@ -23,7 +23,7 @@ class PathdanApp extends StatelessWidget {
         useMaterial3: true,
         colorScheme: scheme,
         scaffoldBackgroundColor: TdColors.scaffold,
-        fontFamily: 'HindSiliguri',
+        fontFamily: TdFonts.ui,
         appBarTheme: const AppBarTheme(
           backgroundColor: TdColors.scaffold,
           foregroundColor: TdColors.textPrimary,

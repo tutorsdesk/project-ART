@@ -8,10 +8,12 @@ import '../../auth/auth_service.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
 import '../../widgets/td_ui.dart';
+import '../ai_assistant/ai_assistant_screen.dart';
 import '../auth/sign_in_screen.dart';
+import '../billing/plan_billing_screen.dart';
+import '../help/help_support_screen.dart';
 import '../omr/blank_omr_screen.dart';
 import '../rosters/batch_rosters_screen.dart';
-import 'coming_soon_screen.dart';
 import 'settings_screen.dart';
 
 /// More tab: Tools and Account & App.
@@ -95,10 +97,7 @@ class MoreTab extends StatelessWidget {
                 _MoreRow(
                   icon: PhosphorIconsRegular.sparkle,
                   label: 'AI Assistant',
-                  onTap: () => _open(
-                    context,
-                    const ComingSoonScreen(title: 'AI Assistant'),
-                  ),
+                  onTap: () => _open(context, const AiAssistantScreen()),
                 ),
                 const Divider(height: 1, color: TdColors.hairline),
                 _MoreRow(
@@ -124,10 +123,7 @@ class MoreTab extends StatelessWidget {
                 _MoreRow(
                   icon: PhosphorIconsRegular.creditCard,
                   label: 'Plan & Billing',
-                  onTap: () => _open(
-                    context,
-                    const ComingSoonScreen(title: 'Plan & Billing'),
-                  ),
+                  onTap: () => _open(context, const PlanBillingScreen()),
                 ),
                 const Divider(height: 1, color: TdColors.hairline),
                 _MoreRow(
@@ -139,10 +135,7 @@ class MoreTab extends StatelessWidget {
                 _MoreRow(
                   icon: PhosphorIconsRegular.question,
                   label: 'Help & Support',
-                  onTap: () => _open(
-                    context,
-                    const ComingSoonScreen(title: 'Help & Support'),
-                  ),
+                  onTap: () => _open(context, const HelpSupportScreen()),
                 ),
                 const Divider(height: 1, color: TdColors.hairline),
                 _MoreRow(

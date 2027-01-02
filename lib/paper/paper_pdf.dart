@@ -4,21 +4,24 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import 'paper_document.dart';
+import 'paper_fonts.dart';
 
 /// Builds an A4 PDF of [doc] with the same header and numbering as the
-/// editor preview. Labels are English; the default PDF font has no Bengali.
+/// editor preview. Text uses the bundled Noto Serif Bengali faces, so
+/// Bengali titles and questions embed correctly.
 Future<Uint8List> buildPaperPdf(PaperDocument doc) async {
+  final PaperFonts fonts = await loadPaperFonts();
   final double base = doc.fontSize.toDouble();
-  final pw.TextStyle body = pw.TextStyle(fontSize: base);
+  final pw.TextStyle body = pw.TextStyle(font: fonts.regular, fontSize: base);
   final pw.TextStyle heading = pw.TextStyle(
+    font: fonts.bold,
     fontSize: base + 2,
-    fontWeight: pw.FontWeight.bold,
   );
   final List<pw.Widget> widgets = <pw.Widget>[
     pw.Center(
       child: pw.Text(
         doc.title,
-        style: pw.TextStyle(fontSize: base + 6, fontWeight: pw.FontWeight.bold),
+        style: pw.TextStyle(font: fonts.bold, fontSize: base + 6),
       ),
     ),
     pw.SizedBox(height: 4),
