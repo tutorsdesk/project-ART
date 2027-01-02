@@ -121,7 +121,7 @@ class _AddPaperDialogState extends State<_AddPaperDialog> {
               initialValue: _subject,
               decoration: InputDecoration(
                 labelText: context.tr('Subject'),
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
               ),
               items: <DropdownMenuItem<String>>[
                 for (final SscSubjectPattern p in kSscSubjectPatterns)

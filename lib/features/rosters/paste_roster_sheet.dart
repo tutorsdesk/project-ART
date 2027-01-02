@@ -91,7 +91,7 @@ class _PasteRosterSheetState extends State<_PasteRosterSheet> {
               onChanged: (String _) => setState(() {}),
               decoration: InputDecoration(
                 hintText: context.tr('Roll, name — one per line'),
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: TdSpace.sm),

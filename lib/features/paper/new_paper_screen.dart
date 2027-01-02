@@ -280,7 +280,7 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
               decoration: InputDecoration(
                 labelText: context.tr('Title'),
                 hintText: context.tr('e.g. Physics Term Test 1'),
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: TdSpace.md),
@@ -289,7 +289,7 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
               initialValue: _duration,
               decoration: InputDecoration(
                 labelText: context.tr('Time Limit'),
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
               ),
               items: <DropdownMenuItem<int>>[
                 for (final int m in kTimeLimitChoices)
@@ -318,7 +318,7 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
                     onSubmitted: (String _) => _addChapter(),
                     decoration: InputDecoration(
                       labelText: context.tr('Chapter'),
-                      border: OutlineInputBorder(),
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                 ),

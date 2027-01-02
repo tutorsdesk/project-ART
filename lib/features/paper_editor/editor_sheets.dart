@@ -154,7 +154,7 @@ class _QuestionEditorState extends State<_QuestionEditor> {
             maxLines: 6,
             decoration: InputDecoration(
               labelText: context.tr('Question text'),
-              border: OutlineInputBorder(),
+              border: const OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: TdSpace.md),

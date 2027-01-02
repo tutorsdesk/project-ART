@@ -17,7 +17,7 @@ final ValueNotifier<String> appLanguage = ValueNotifier<String>(kLangEnglish);
 /// every route rebuilds its translated text when the language changes.
 class TdLanguageScope extends InheritedNotifier<ValueNotifier<String>> {
   TdLanguageScope({required super.child, super.key})
-    : super(notifier: appLanguage);
+      : super(notifier: appLanguage);
 }
 
 /// Translation helpers for widgets. [tr] and [uiLanguage] register the
