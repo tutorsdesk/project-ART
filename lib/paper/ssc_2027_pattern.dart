@@ -508,7 +508,7 @@ bool groupsMatchItems(PatternSection section) {
   }
   final int items = section.itemCount!;
   final bool itemsFit = minSum <= items && items <= maxSum;
-  final bool answersFit = section.answerCount == null ||
-      minAnswerSum <= section.answerCount!;
+  final bool answersFit =
+      section.answerCount == null || minAnswerSum <= section.answerCount!;
   return itemsFit && answersFit;
 }

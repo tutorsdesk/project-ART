@@ -12,8 +12,9 @@ final class RosterEntry {
   final String roll;
   final String name;
 
-  Map<String, Object?> toMap() =>
-      <String, Object?>{'roll': roll, 'name': name};
+  Map<String, Object?> toMap() {
+    return <String, Object?>{'roll': roll, 'name': name};
+  }
 
   static RosterEntry? tryFromMap(Object? raw) {
     if (raw is! Map<String, Object?>) {
@@ -58,13 +59,15 @@ final class OmRoster {
     return false;
   }
 
-  Map<String, Object?> toMap() => <String, Object?>{
-        'id': id,
-        'name': name,
-        'entries': <Map<String, Object?>>[
-          for (final RosterEntry e in entries) e.toMap(),
-        ],
-      };
+  Map<String, Object?> toMap() {
+    return <String, Object?>{
+      'id': id,
+      'name': name,
+      'entries': <Map<String, Object?>>[
+        for (final RosterEntry e in entries) e.toMap(),
+      ],
+    };
+  }
 
   static OmRoster? tryFromMap(Object? raw) {
     if (raw is! Map<String, Object?>) {

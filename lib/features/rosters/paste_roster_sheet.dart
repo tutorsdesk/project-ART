@@ -101,9 +101,8 @@ class _PasteRosterSheetState extends State<_PasteRosterSheet> {
             const SizedBox(height: TdSpace.md),
             TdPrimaryButton(
               label: 'Import $count',
-              onPressed: count == 0
-                  ? null
-                  : () => Navigator.of(context).pop(report),
+              onPressed:
+                  count == 0 ? null : () => Navigator.of(context).pop(report),
             ),
             const SizedBox(height: TdSpace.sm),
             TdSecondaryButton(
