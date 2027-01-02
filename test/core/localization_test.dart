@@ -54,6 +54,15 @@ void main() {
       expect(translateFor('Not a key', kLangBangla), 'Not a key');
     });
 
+    test('paper preview strings have Bangla text', () {
+      expect(translateFor('Untitled paper', kLangBangla), 'অনামী প্রশ্নপত্র');
+      expect(
+        translateFor('Multiple Choice', kLangBangla),
+        isNot('Multiple Choice'),
+      );
+      expect(translateFor('(empty question)', kLangBangla), '(খালি প্রশ্ন)');
+    });
+
     test('every core tab has a Bangla label', () {
       for (final String tab in <String>['Home', 'Papers', 'Results', 'More']) {
         expect(translateFor(tab, kLangBangla), isNot(tab));

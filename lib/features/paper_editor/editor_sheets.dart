@@ -30,7 +30,7 @@ Future<QuestionKind?> showAddKindSheet(BuildContext context) {
               ListTile(
                 key: ValueKey<String>('add-${kind.name}'),
                 title: TdText(kind.label),
-                subtitle: TdText(sectionTitleOf(kind)),
+                subtitle: TdText(sheetContext.tr(sectionTitleOf(kind))),
                 onTap: () => Navigator.of(sheetContext).pop(kind),
               ),
           ],

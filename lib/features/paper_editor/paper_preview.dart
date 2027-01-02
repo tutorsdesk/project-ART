@@ -31,7 +31,7 @@ class PaperPreviewCard extends StatelessWidget {
     final String timeText = localizedTimeLimit(doc.timeLimitMinutes, lang);
     final List<Widget> children = <Widget>[
       TdText(
-        doc.title.isEmpty ? 'Untitled paper' : doc.title,
+        doc.title.isEmpty ? context.tr('Untitled paper') : doc.title,
         textAlign: TextAlign.center,
         style: TextStyle(
           fontSize: base + 6,
@@ -67,7 +67,7 @@ class PaperPreviewCard extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(vertical: TdSpace.xl),
           child: TdText(
-            'No questions yet. Tap Add Q to start.',
+            context.tr('No questions yet. Tap Add Q to start.'),
             textAlign: TextAlign.center,
             style: TextStyle(color: _muted, fontSize: base),
           ),
@@ -82,7 +82,7 @@ class PaperPreviewCard extends StatelessWidget {
         children.add(const SizedBox(height: TdSpace.sm));
         children.add(
           TdText(
-            sectionTitleOf(q.kind),
+            context.tr(sectionTitleOf(q.kind)),
             style: TextStyle(
               fontSize: base + 2,
               fontWeight: FontWeight.w700,
@@ -91,7 +91,7 @@ class PaperPreviewCard extends StatelessWidget {
           ),
         );
       }
-      children.add(_questionRow(q, i, body));
+      children.add(_questionRow(context, q, i, body));
     }
     return DefaultTextStyle(
       style: const TextStyle(fontFamily: TdFonts.paper),
@@ -112,8 +112,14 @@ class PaperPreviewCard extends StatelessWidget {
     );
   }
 
-  Widget _questionRow(PaperQuestion q, int index, TextStyle body) {
+  Widget _questionRow(
+    BuildContext context,
+    PaperQuestion q,
+    int index,
+    TextStyle body,
+  ) {
     final bool blank = q.isBlank;
+    final String text = blank ? context.tr('(empty question)') : q.text;
     return InkWell(
       key: ValueKey<String>('question-${q.id}'),
       onTap: () => onTapQuestion(q.id),
@@ -127,7 +133,7 @@ class PaperPreviewCard extends StatelessWidget {
               children: <Widget>[
                 Expanded(
                   child: TdText(
-                    '${index + 1}. ${blank ? '(empty question)' : q.text}',
+                    '${index + 1}. $text',
                     style: blank ? body.copyWith(color: _muted) : body,
                   ),
                 ),

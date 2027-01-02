@@ -151,6 +151,8 @@ const Map<String, String> kBanglaStrings = <String, String>{
   'English': 'English',
   'Bangla': 'বাংলা',
   'Offline Mode': 'অফলাইন মোড',
+  'Work from saved data without sync.':
+      'সিঙ্ক ছাড়া সংরক্ষিত তথ্য থেকে কাজ করুন।',
   'Font size': 'ফন্টের আকার',
   'Larger text': 'বড় লেখা',
   'Smaller text': 'ছোট লেখা',
@@ -170,20 +172,76 @@ const Map<String, String> kBanglaStrings = <String, String>{
   'Support email copied.': 'সহায়তার ইমেইল কপি হয়েছে।',
   'Tap to copy the support email': 'সহায়তার ইমেইল কপি করতে ট্যাপ করুন',
   'Does the app work offline?': 'অ্যাপটি কি অফলাইনে কাজ করে?',
+  'Are my papers and scans backed up?':
+      'আমার প্রশ্নপত্র ও স্ক্যান কি ব্যাকআপ হয়?',
   'How do I scan sheets well?': 'শিট ভালোভাবে স্ক্যান করব কীভাবে?',
+  'How do I print pink drop-out OMR sheets?':
+      'গোলাপি ড্রপ-আউট ওএমআর শিট কীভাবে প্রিন্ট করব?',
+  'Can I print a black-and-white copy instead?':
+      'বদলে কি সাদা-কালো কপি প্রিন্ট করা যাবে?',
   'Works offline, data stays here': 'অফলাইনে কাজ করে, তথ্য এখানেই থাকে',
+  'Ask about an SSC 2027 paper':
+      'এসএসসি ২০২৭ প্রশ্নপত্র সম্পর্কে জিজ্ঞাসা করুন',
+  'Explain the SSC 2027 ICT pattern':
+      'এসএসসি ২০২৭ আইসিটি প্যাটার্ন ব্যাখ্যা করুন',
   'Make MCQs on Bangla grammar': 'বাংলা ব্যাকরণের এমসিকিউ তৈরি করুন',
+  'Plan a 100-mark SSC 2027 Physics paper':
+      '১০০ নম্বরের এসএসসি ২০২৭ পদার্থবিজ্ঞান প্রশ্নপত্র পরিকল্পনা',
+  'Which SSC 2027 pattern does a paper use?':
+      'প্রশ্নপত্রে কোন এসএসসি ২০২৭ প্যাটার্ন ব্যবহৃত হয়?',
+  'Open Scan OMR to review unclear sheets':
+      'অস্পষ্ট শিট দেখতে ওএমআর স্ক্যান খুলুন',
   'Build SSC papers in minutes': 'মিনিটের মধ্যে এসএসসি প্রশ্নপত্র তৈরি করুন',
+  'Pink drop-out ink is invisible to the scanner.':
+      'গোলাপি ড্রপ-আউট কালি স্ক্যানারে দেখা যায় না।',
+  'Could not build the OMR sheet. Try again.':
+      'ওএমআর শিট তৈরি করা যায়নি। আবার চেষ্টা করুন।',
+  'Could not build the PDF. Try again.':
+      'পিডিএফ তৈরি করা যায়নি। আবার চেষ্টা করুন।',
+  'Could not copy. Select the address instead.':
+      'কপি করা যায়নি। ঠিকানা সিলেক্ট করুন।',
+  'Could not create the batch. Try again.':
+      'ব্যাচ তৈরি করা যায়নি। আবার চেষ্টা করুন।',
+  'Could not create the paper. Try again.':
+      'প্রশ্নপত্র তৈরি করা যায়নি। আবার চেষ্টা করুন।',
+  'Could not delete the batch. Try again.':
+      'ব্যাচ মোছা যায়নি। আবার চেষ্টা করুন।',
   'Could not delete. Try again.': 'মোছা যায়নি। আবার চেষ্টা করুন।',
   'Could not duplicate. Try again.': 'ডুপ্লিকেট করা যায়নি। আবার চেষ্টা করুন।',
+  'Could not export the PDF. Try again.':
+      'পিডিএফ রপ্তানি করা যায়নি। আবার চেষ্টা করুন।',
   'Could not get a reply. Try again.': 'উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।',
   'Could not load papers.': 'প্রশ্নপত্র লোড করা যায়নি।',
   'Could not load recent papers.': 'সাম্প্রতিক প্রশ্নপত্র লোড করা যায়নি।',
   'Could not load results.': 'ফলাফল লোড করা যায়নি।',
   'Could not load rosters.': 'তালিকা লোড করা যায়নি।',
   'Could not load your profile.': 'প্রোফাইল লোড করা যায়নি।',
+  'Could not open local storage. Try again.':
+      'স্থানীয় স্টোরেজ খোলা যায়নি। আবার চেষ্টা করুন।',
   'Could not open this paper.': 'প্রশ্নপত্রটি খোলা যায়নি।',
+  'Could not open this photo. Try a clearer image.':
+      'ছবিটি খোলা যায়নি। আরও স্পষ্ট ছবি দিন।',
+  'Could not orient the sheet. Retake the photo.':
+      'শিটের দিক ঠিক করা যায়নি। আবার ছবি তুলুন।',
+  'Could not print the sheet. Try again.':
+      'শিট প্রিন্ট করা যায়নি। আবার চেষ্টা করুন।',
+  'Could not read this photo. Try again.':
+      'ছবিটি পড়া যায়নি। আবার চেষ্টা করুন।',
+  'Could not save the paper. Try again.':
+      'প্রশ্নপত্র সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',
+  'Could not save the roster. Try again.':
+      'তালিকা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',
   'Could not save this setting.': 'এই সেটিং সংরক্ষণ করা যায়নি।',
+  'Could not save your account. Try again.':
+      'অ্যাকাউন্ট সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',
+  'Could not save your profile. Try again.':
+      'প্রোফাইল সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',
+  'Could not send the reset link. Try again.':
+      'রিসেট লিংক পাঠানো যায়নি। আবার চেষ্টা করুন।',
+  'Could not share the results. Try again.':
+      'ফলাফল শেয়ার করা যায়নি। আবার চেষ্টা করুন।',
+  'Could not share the sheet. Try again.':
+      'শিট শেয়ার করা যায়নি। আবার চেষ্টা করুন।',
   'Could not sign out. Try again.': 'সাইন আউট করা যায়নি। আবার চেষ্টা করুন।',
   'Check your connection and try again.': 'সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।',
   'Copied. Paste it into WhatsApp.': 'কপি হয়েছে। হোয়াটসঅ্যাপে পেস্ট করুন।',
@@ -199,11 +257,43 @@ const Map<String, String> kBanglaStrings = <String, String>{
   'Enter your full name.': 'আপনার পুরো নাম লিখুন।',
   'Enter your password.': 'পাসওয়ার্ড লিখুন।',
   'Use at least 6 characters.': 'কমপক্ষে ৬টি অক্ষর ব্যবহার করুন।',
+  'Add MCQs before printing an OMR sheet.':
+      'ওএমআর শিট প্রিন্ট করার আগে এমসিকিউ যোগ করুন।',
+  'An OMR sheet holds at most 100 questions.':
+      'একটি ওএমআর শিটে সর্বোচ্চ ১০০টি প্রশ্ন থাকে।',
   'No questions to reorder.': 'ক্রম বদলের জন্য কোনো প্রশ্ন নেই।',
+  'No questions yet. Tap Add Q to start.':
+      'এখনও কোনো প্রশ্ন নেই। শুরু করতে প্রশ্ন যোগ-এ ট্যাপ করুন।',
+  'No papers yet. Tap New Paper to start your first one.':
+      'এখনও কোনো প্রশ্নপত্র নেই। নতুন প্রশ্নপত্রে ট্যাপ করুন।',
+  'No papers yet. Use + to create your first paper.':
+      'এখনও কোনো প্রশ্নপত্র নেই। + ব্যবহার করে তৈরি করুন।',
+  'No papers match this search or filter.':
+      'এই অনুসন্ধানে কোনো প্রশ্নপত্র মেলেনি।',
+  'No graded exams yet. Scanned sheets appear here.':
+      'এখনও মূল্যায়িত পরীক্ষা নেই। স্ক্যান করা শিট এখানে দেখা যাবে।',
   'No sheets scanned yet.': 'এখনও কোনো শিট স্ক্যান হয়নি।',
+  'No active sitting. Scan a sheet to start one.':
+      'কোনো সক্রিয় অধিবেশন নেই। একটি শিট স্ক্যান করে শুরু করুন।',
+  'No batches yet. Create a batch, then paste a roll list.':
+      'এখনও কোনো ব্যাচ নেই। ব্যাচ তৈরি করে রোলের তালিকা পেস্ট করুন।',
+  'No students yet. Paste a list or add one by hand.':
+      'এখনও শিক্ষার্থী নেই। তালিকা পেস্ট করুন বা হাতে যোগ করুন।',
+  'No marks found. Check that the sheet was filled in.':
+      'কোনো নম্বর পাওয়া যায়নি। শিটটি ঠিকভাবে পূরণ হয়েছে কি না দেখুন।',
   'Not in roster': 'তালিকায় নেই',
+  'Not saved. Changes are kept; try another edit.':
+      'সংরক্ষিত হয়নি। পরিবর্তন রাখা হয়েছে; আবার চেষ্টা করুন।',
+  'No sitting open. Start one to set the exam and answer key.':
+      'কোনো অধিবেশন খোলা নেই। পরীক্ষা ও উত্তরপত্র সেট করতে একটি শুরু করুন।',
+  'Question count is fixed after the first sheet.':
+      'প্রথম শিটের পর প্রশ্নসংখ্যা স্থির হয়ে যায়।',
   'Delete this paper?': 'এই প্রশ্নপত্রটি মুছবেন?',
+  'The paper and its questions will be removed from this device.':
+      'প্রশ্নপত্র ও এর প্রশ্নগুলো এই ডিভাইস থেকে মুছে যাবে।',
   'This sheet is no longer in the sitting.': 'এই শিটটি আর অধিবেশনে নেই।',
+  'Photos are not available here. Try New Paper.':
+      'এখানে ছবি পাওয়া যাচ্ছে না। নতুন প্রশ্নপত্র চেষ্টা করুন।',
   'Google sign-in is unavailable right now.': 'এখন গুগল সাইন-ইন উপলব্ধ নেই।',
   'Saving...': 'সংরক্ষণ হচ্ছে...',
   'Saving…': 'সংরক্ষণ হচ্ছে…',
@@ -222,16 +312,22 @@ const Map<String, String> kBanglaStrings = <String, String>{
   'SSC pattern': 'এসএসসি প্যাটার্ন',
   'Quick Presets': 'দ্রুত প্রিসেট',
   'Quick 10 MCQ': 'দ্রুত ১০ এমসিকিউ',
+  'Add a chapter or turn on All chapters to create the paper.':
+      'অধ্যায় যোগ করুন বা সব অধ্যায় চালু করুন।',
   'Tools': 'টুলস',
   'Account & App': 'অ্যাকাউন্ট ও অ্যাপ',
   'Sign in to set up your profile': 'প্রোফাইল সেট করতে সাইন ইন করুন',
   'Sign in to edit your profile.': 'প্রোফাইল সম্পাদনা করতে সাইন ইন করুন।',
   'Sign in to open your paper desk.': 'প্রশ্নপত্র ডেস্ক খুলতে সাইন ইন করুন।',
+  'Set up your desk. Your details stay on this device.':
+      'ডেস্ক সাজান। আপনার তথ্য এই ডিভাইসেই থাকে।',
   'Fill the frame with one sheet': 'ফ্রেমে একটি শিট পূরণ করুন',
   'Import a sheet photo to grade it': 'মূল্যায়নের জন্য শিটের ছবি আমদানি করুন',
   'Ready': 'প্রস্তুত',
   'Done ✓': 'সম্পন্ন ✓',
   'Email (read-only)': 'ইমেইল (শুধু পড়ার জন্য)',
+  'Email is your sign-in and cannot be changed here.':
+      'ইমেইল আপনার সাইন-ইন, এখানে বদলানো যায় না।',
   'Pick a subject': 'বিষয় বাছুন',
   'Pink drop-out': 'গোলাপি ড্রপ-আউট',
   '(empty question)': '(খালি প্রশ্ন)',
@@ -291,4 +387,5 @@ const Map<String, String> kBanglaStrings = <String, String>{
   'English 2nd': 'ইংরেজি ২য়',
   'ICT': 'আইসিটি',
   'Bangladesh and Global Studies': 'বাংলাদেশ ও বিশ্বপরিচয়',
+  'Untitled paper': 'অনামী প্রশ্নপত্র',
 };
