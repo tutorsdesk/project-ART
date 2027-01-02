@@ -88,7 +88,7 @@ jobs:
       - name: Set display name (CI only)
         shell: bash
         run: python3 tool/set_platform_names.py
-      - name: Build signed APK
+      - name: Build release APK
         if: github.event_name == 'push'
         shell: bash
         run: |
@@ -102,3 +102,10 @@ jobs:
               print('::error title=build::' + line.replace('%', '%25'))
           PY
           exit $rc
+      - name: Upload release APK
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pathdan-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
