@@ -32,7 +32,23 @@ jobs:
               print('::error title=analyze::' + line.replace('%', '%25'))
           PY
           exit $rc
-      - run: flutter test
+      - name: Test (annotated)
+        shell: bash
+        run: |
+          rc=0
+          flutter test --reporter expanded > test.txt 2>&1 || rc=$?
+          cat test.txt
+          python3 - test.txt <<'PY'
+          import sys
+          lines = [l.rstrip() for l in open(sys.argv[1], encoding='utf-8') if l.strip()]
+          keys = ('[E]', 'Expected', 'Actual', 'Exception', 'Error', 'FAILED', 'Some tests failed')
+          picked = [l for l in lines if any(k in l for k in keys)][:40]
+          for line in picked:
+              print('::error title=test::' + line.replace('%', '%25'))
+          for line in lines[-40:]:
+              print('::error title=test-tail::' + line.replace('%', '%25'))
+          PY
+          exit $rc
       - name: Generate Windows platform folder (CI only, not committed)
         shell: bash
         run: |
