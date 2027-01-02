@@ -68,7 +68,7 @@ class _PlanBillingScreenState extends State<PlanBillingScreen> {
           _planArea(),
           const SizedBox(height: TdSpace.lg),
           const _SectionLabel('What this build includes'),
-          TdCard(
+          const TdCard(
             padding: EdgeInsets.zero,
             child: Column(
               children: <Widget>[

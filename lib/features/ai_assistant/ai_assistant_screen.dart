@@ -43,8 +43,7 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
 
   bool get _connected => widget.service.isConfigured;
 
-  bool get _canSend =>
-      _connected && !_sending && _input.text.trim().isNotEmpty;
+  bool get _canSend => _connected && !_sending && _input.text.trim().isNotEmpty;
 
   @override
   void dispose() {
@@ -128,13 +127,8 @@ class _NotConnectedBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        TdSpace.md,
-        TdSpace.md,
-        TdSpace.md,
-        0,
-      ),
+    return const Padding(
+      padding: EdgeInsets.fromLTRB(TdSpace.md, TdSpace.md, TdSpace.md, 0),
       child: TdCard(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,

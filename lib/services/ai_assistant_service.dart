@@ -1,6 +1,6 @@
-/// Boundary for the AI Assistant. No backend is wired in this build, so the
-/// default service never answers and holds no API keys. A future version
-/// would call a Supabase Edge Function behind this same interface.
+// Boundary for the AI Assistant. No backend is wired in this build, so the
+// default service never answers and holds no API keys. A future version
+// would call a Supabase Edge Function behind this same interface.
 
 /// One reply from the assistant.
 final class AiReply {

@@ -1,6 +1,6 @@
-/// Boundary for plan and billing data. This build has no billing backend and
-/// shows no prices. A future version would read the plan from a connected
-/// account service behind this same interface.
+// Boundary for plan and billing data. This build has no billing backend and
+// shows no prices. A future version would read the plan from a connected
+// account service behind this same interface.
 
 /// Plan details when a billing backend answers.
 final class BillingSnapshot {
