@@ -3,7 +3,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
-import '../features/shell/workspace_shell.dart';
+import '../features/auth/splash_screen.dart';
 import '../theme/design_tokens.dart';
 
 class PathdanApp extends StatelessWidget {
@@ -37,7 +37,7 @@ class PathdanApp extends StatelessWidget {
           surfaceTintColor: Colors.transparent,
         ),
       ),
-      home: const WorkspaceShell(),
+      home: const SplashScreen(),
     );
   }
 }

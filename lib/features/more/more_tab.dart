@@ -4,9 +4,11 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../auth/auth_service.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
 import '../../widgets/td_ui.dart';
+import '../auth/sign_in_screen.dart';
 import '../omr/blank_omr_screen.dart';
 import '../rosters/batch_rosters_screen.dart';
 import 'coming_soon_screen.dart';
@@ -14,14 +16,21 @@ import 'settings_screen.dart';
 
 /// More tab: Tools and Account & App.
 class MoreTab extends StatelessWidget {
-  const MoreTab({super.key});
+  const MoreTab({this.auth = const LocalAuthService(), super.key});
 
+  final AuthService auth;
+
+  /// Ends the session and returns to Sign In. Papers, rosters and scans stay
+  /// on the device, and the account is kept so the user can sign back in.
   Future<void> _confirmSignOut(BuildContext context) async {
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (BuildContext dialogContext) => AlertDialog(
         title: const Text('Sign out?'),
-        content: const Text('You can sign in again at any time.'),
+        content: const Text(
+          'You can sign in again at any time. Your papers, rosters and '
+          'scans stay on this device.',
+        ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -38,7 +47,23 @@ class MoreTab extends StatelessWidget {
     if (confirmed != true || !context.mounted) {
       return;
     }
-    showTdMessage(context, 'No account is connected in this build yet.');
+    try {
+      await auth.signOut();
+    } on Object {
+      if (context.mounted) {
+        showTdMessage(context, 'Could not sign out. Try again.');
+      }
+      return;
+    }
+    if (!context.mounted) {
+      return;
+    }
+    Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
+      MaterialPageRoute<void>(
+        builder: (BuildContext _) => SignInScreen(auth: auth),
+      ),
+      (Route<dynamic> _) => false,
+    );
   }
 
   void _open(BuildContext context, Widget page) {
