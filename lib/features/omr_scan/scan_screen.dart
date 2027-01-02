@@ -4,12 +4,14 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../core/localization.dart';
 import '../../data/omr_batch_store.dart';
 import '../../omr/omr_batch.dart';
 import '../../omr/omr_report.dart';
 import '../../omr/omr_scanner.dart';
 import '../../roster/om_roster.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_top_bar.dart';
 import '../../widgets/td_ui.dart';
 import 'batch_summary_screen.dart';
@@ -231,7 +233,7 @@ class _ScanScreenState extends State<ScanScreen> {
         children: <Widget>[
           const TdTopBar(title: 'Scan OMR'),
           const Spacer(),
-          const Text(
+          const TdText(
             'No sitting open. Start one to set the exam and answer key.',
             textAlign: TextAlign.center,
             style: TextStyle(color: TdColors.textSecondary),
@@ -271,7 +273,7 @@ class _ScanScreenState extends State<ScanScreen> {
         if (_error != null)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: TdSpace.md),
-            child: Text(
+            child: TdText(
               _error!,
               style: const TextStyle(color: TdColors.destructive),
             ),
@@ -303,7 +305,7 @@ class _ScanScreenState extends State<ScanScreen> {
 
   Widget _examPill(OmBatchSession s) {
     return PopupMenuButton<String>(
-      tooltip: 'Sitting options',
+      tooltip: context.tr('Sitting options'),
       onSelected: (String v) {
         if (v == 'edit') {
           unawaited(_openSetup());
@@ -312,10 +314,10 @@ class _ScanScreenState extends State<ScanScreen> {
         }
       },
       itemBuilder: (BuildContext _) => const <PopupMenuEntry<String>>[
-        PopupMenuItem<String>(value: 'edit', child: Text('Edit sitting')),
+        PopupMenuItem<String>(value: 'edit', child: TdText('Edit sitting')),
         PopupMenuItem<String>(
           value: 'new',
-          child: Text('Start new sitting'),
+          child: TdText('Start new sitting'),
         ),
       ],
       child: _Pill(
@@ -342,8 +344,8 @@ class _ScanScreenState extends State<ScanScreen> {
           if (canCapture)
             SegmentedButton<bool>(
               segments: const <ButtonSegment<bool>>[
-                ButtonSegment<bool>(value: false, label: Text('Batch')),
-                ButtonSegment<bool>(value: true, label: Text('Auto')),
+                ButtonSegment<bool>(value: false, label: TdText('Batch')),
+                ButtonSegment<bool>(value: true, label: TdText('Auto')),
               ],
               selected: <bool>{_auto},
               showSelectedIcon: false,
@@ -359,12 +361,12 @@ class _ScanScreenState extends State<ScanScreen> {
           OutlinedButton.icon(
             onPressed: _busy ? null : () => _capture(ScanSource.gallery),
             icon: const PhosphorIcon(PhosphorIconsRegular.image),
-            label: const Text('Gallery'),
+            label: const TdText('Gallery'),
           ),
           if (canCapture) ...<Widget>[
             const SizedBox(width: TdSpace.sm),
             IconButton.outlined(
-              tooltip: 'Capture sheet',
+              tooltip: context.tr('Capture sheet'),
               onPressed: _busy ? null : () => _capture(ScanSource.camera),
               icon: const PhosphorIcon(
                 PhosphorIconsRegular.camera,
@@ -406,7 +408,7 @@ class _Pill extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        child: Text(
+        child: TdText(
           label,
           style: TextStyle(
             fontSize: 13,
@@ -444,7 +446,7 @@ class _WarningBar extends StatelessWidget {
           child: Row(
             children: <Widget>[
               Expanded(
-                child: Text(
+                child: TdText(
                   message,
                   style: const TextStyle(
                     fontSize: 13,
@@ -452,7 +454,7 @@ class _WarningBar extends StatelessWidget {
                   ),
                 ),
               ),
-              TextButton(onPressed: onRescan, child: const Text('Rescan')),
+              TextButton(onPressed: onRescan, child: const TdText('Rescan')),
             ],
           ),
         ),
@@ -491,14 +493,14 @@ class _ScoreToast extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(
+                  TdText(
                     headline,
                     style: const TextStyle(
                       fontWeight: FontWeight.w700,
                       color: TdColors.textPrimary,
                     ),
                   ),
-                  Text(
+                  TdText(
                     'Roll ${sheet.roll}',
                     style: const TextStyle(color: TdColors.textSecondary),
                   ),
@@ -513,7 +515,7 @@ class _ScoreToast extends StatelessWidget {
             const SizedBox(width: TdSpace.sm),
             TextButton(
               onPressed: busy ? null : onRescan,
-              child: const Text('Rescan'),
+              child: const TdText('Rescan'),
             ),
           ],
         ),

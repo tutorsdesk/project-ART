@@ -4,7 +4,9 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../core/localization.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 import '../shell/workspace_shell.dart';
 
 /// Shared chrome for the sign-in family: flat scaffold, title block and a
@@ -33,7 +35,7 @@ class AuthFrame extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: IconButton(
-                  tooltip: 'Back',
+                  tooltip: context.tr('Back'),
                   onPressed: () => Navigator.of(context).maybePop(),
                   icon: const PhosphorIcon(
                     PhosphorIconsRegular.arrowLeft,
@@ -41,7 +43,7 @@ class AuthFrame extends StatelessWidget {
                   ),
                 ),
               ),
-            Text(
+            TdText(
               title,
               style: const TextStyle(
                 fontSize: 26,
@@ -50,7 +52,7 @@ class AuthFrame extends StatelessWidget {
               ),
             ),
             const SizedBox(height: TdSpace.sm),
-            Text(
+            TdText(
               subtitle,
               style: const TextStyle(color: TdColors.textSecondary),
             ),
@@ -95,7 +97,7 @@ class AuthMessage extends StatelessWidget {
     final Color color = isError ? TdColors.destructive : TdColors.emerald;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: TdSpace.sm),
-      child: Text(text, style: TextStyle(color: color)),
+      child: TdText(text, style: TextStyle(color: color)),
     );
   }
 }
@@ -111,7 +113,7 @@ class AuthOrDivider extends StatelessWidget {
         Expanded(child: Divider(color: TdColors.hairline)),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: TdSpace.sm),
-          child: Text('or', style: TextStyle(color: TdColors.textSecondary)),
+          child: TdText('or', style: TextStyle(color: TdColors.textSecondary)),
         ),
         Expanded(child: Divider(color: TdColors.hairline)),
       ],

@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../core/bengali_digits.dart';
+import '../../core/localization.dart';
 import '../../roster/om_roster.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 import 'paste_roster_sheet.dart';
 
@@ -105,17 +107,17 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (BuildContext dialogContext) => AlertDialog(
-        title: const Text('Delete batch?'),
-        content: Text('"${_roster.name}" and its students will be removed.'),
+        title: const TdText('Delete batch?'),
+        content: TdText('"${_roster.name}" and its students will be removed.'),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: const TdText('Cancel'),
           ),
           TextButton(
             style: TextButton.styleFrom(foregroundColor: TdColors.destructive),
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Delete'),
+            child: const TdText('Delete'),
           ),
         ],
       ),
@@ -140,10 +142,10 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(_roster.name),
+        title: TdText(_roster.name),
         actions: <Widget>[
           IconButton(
-            tooltip: 'Delete batch',
+            tooltip: context.tr('Delete batch'),
             onPressed: () => _deleteBatch(),
             icon: const PhosphorIcon(PhosphorIconsRegular.trash),
           ),
@@ -152,7 +154,7 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
       body: ListView(
         padding: const EdgeInsets.all(TdSpace.md),
         children: <Widget>[
-          Text(
+          TdText(
             '${_roster.entries.length} students',
             style: const TextStyle(color: TdColors.textSecondary),
           ),
@@ -208,7 +210,7 @@ class _EntryRow extends StatelessWidget {
         children: <Widget>[
           SizedBox(
             width: 64,
-            child: Text(
+            child: TdText(
               entry.roll,
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
@@ -217,14 +219,14 @@ class _EntryRow extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: Text(
+            child: TdText(
               entry.name.isEmpty ? '—' : entry.name,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(color: TdColors.textPrimary),
             ),
           ),
           IconButton(
-            tooltip: 'Edit student',
+            tooltip: context.tr('Edit student'),
             onPressed: onEdit,
             icon: const PhosphorIcon(
               PhosphorIconsRegular.pencilSimple,
@@ -232,7 +234,7 @@ class _EntryRow extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Delete student',
+            tooltip: context.tr('Delete student'),
             onPressed: onDelete,
             icon: const PhosphorIcon(
               PhosphorIconsRegular.trash,
@@ -289,7 +291,7 @@ class _EntryDialogState extends State<_EntryDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(widget.entry == null ? 'Add student' : 'Edit student'),
+      title: TdText(widget.entry == null ? 'Add student' : 'Edit student'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
@@ -297,23 +299,23 @@ class _EntryDialogState extends State<_EntryDialog> {
             controller: _roll,
             keyboardType: TextInputType.number,
             decoration: InputDecoration(
-              labelText: 'Roll',
+              labelText: context.tr('Roll'),
               errorText: _error,
             ),
           ),
           const SizedBox(height: TdSpace.sm),
           TextField(
             controller: _name,
-            decoration: const InputDecoration(labelText: 'Name'),
+            decoration: InputDecoration(labelText: context.tr('Name')),
           ),
         ],
       ),
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: const TdText('Cancel'),
         ),
-        TextButton(onPressed: _save, child: const Text('Save')),
+        TextButton(onPressed: _save, child: const TdText('Save')),
       ],
     );
   }

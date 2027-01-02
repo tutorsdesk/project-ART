@@ -7,8 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../auth/auth_service.dart';
+import '../../core/localization.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 import '../auth/auth_widgets.dart';
 
@@ -120,7 +122,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Edit Profile')),
+      appBar: AppBar(title: const TdText('Edit Profile')),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -178,7 +180,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             controller: _email,
             readOnly: true,
             decoration: tdInputDecoration('Email (read-only)').copyWith(
-              helperText: 'Email is your sign-in and cannot be changed here.',
+              helperText: context.tr(
+                'Email is your sign-in and cannot be changed here.',
+              ),
               suffixIcon: const Padding(
                 padding: EdgeInsets.all(12),
                 child: PhosphorIcon(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 
 /// Camera-first viewfinder: a flat mint panel, four emerald corner brackets,
 /// the exam pill at top-left, the scanned counter at top-right, and a hint.
@@ -46,7 +47,7 @@ class ScanFrame extends StatelessWidget {
             Center(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: TdSpace.lg),
-                child: Text(
+                child: TdText(
                   hint,
                   textAlign: TextAlign.center,
                   style: const TextStyle(

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../core/localization.dart';
 import '../../services/ai_assistant_service.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 
 /// Suggested SSC 2027 prompts. Tapping one fills and sends it when the
@@ -89,7 +91,7 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('AI Assistant')),
+      appBar: AppBar(title: const TdText('AI Assistant')),
       body: SafeArea(
         child: Column(
           children: <Widget>[
@@ -139,7 +141,7 @@ class _NotConnectedBanner extends StatelessWidget {
             ),
             SizedBox(width: TdSpace.sm),
             Expanded(
-              child: Text(
+              child: TdText(
                 'AI Assistant is not connected in this build. Messages are '
                 'not sent anywhere, and no replies are made up.',
                 style: TextStyle(color: TdColors.textSecondary),
@@ -160,7 +162,7 @@ class _EmptyHint extends StatelessWidget {
     return const Center(
       child: Padding(
         padding: EdgeInsets.all(TdSpace.lg),
-        child: Text(
+        child: TdText(
           'Ask about SSC 2027 papers, subject patterns, or OMR sheets.',
           textAlign: TextAlign.center,
           style: TextStyle(color: TdColors.textSecondary),
@@ -199,7 +201,7 @@ class _Bubble extends StatelessWidget {
           borderRadius: BorderRadius.circular(TdRadius.control),
           border: Border.all(color: TdColors.hairline),
         ),
-        child: Text(line.text, style: TextStyle(color: ink)),
+        child: TdText(line.text, style: TextStyle(color: ink)),
       ),
     );
   }
@@ -223,7 +225,7 @@ class _PromptChips extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: TdSpace.sm),
               child: ActionChip(
-                label: Text(prompt),
+                label: TdText(prompt),
                 backgroundColor: TdColors.surface,
                 side: const BorderSide(color: TdColors.hairline),
                 onPressed: enabled ? () => onPick(prompt) : null,
@@ -269,14 +271,14 @@ class _Composer extends StatelessWidget {
               minLines: 1,
               maxLines: 4,
               onChanged: (String _) => onChanged(),
-              decoration: const InputDecoration(
-                hintText: 'Ask about an SSC 2027 paper',
+              decoration: InputDecoration(
+                hintText: context.tr('Ask about an SSC 2027 paper'),
                 border: InputBorder.none,
               ),
             ),
           ),
           IconButton(
-            tooltip: 'Send',
+            tooltip: context.tr('Send'),
             onPressed: canSend ? () => onSend() : null,
             icon: const PhosphorIcon(PhosphorIconsRegular.paperPlaneRight),
           ),

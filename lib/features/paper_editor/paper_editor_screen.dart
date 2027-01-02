@@ -7,6 +7,7 @@ import 'package:pdf/pdf.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:printing/printing.dart';
 
+import '../../core/localization.dart';
 import '../../data/local_records.dart';
 import '../../data/paper_document_store.dart';
 import '../../omr/omr_scanner.dart';
@@ -18,6 +19,7 @@ import '../../paper/paper_pdf.dart';
 import '../../paper/ssc_2027_pattern.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import 'editor_sheets.dart';
 import 'paper_preview.dart';
 
@@ -250,7 +252,10 @@ class _PaperEditorScreenState extends State<PaperEditorScreen> {
   Future<void> _printPdf() async {
     final PaperDocument doc = _doc;
     try {
-      final Uint8List bytes = await buildPaperPdf(doc);
+      final Uint8List bytes = await buildPaperPdf(
+        doc,
+        language: appLanguage.value,
+      );
       if (!mounted) {
         return;
       }
@@ -331,21 +336,21 @@ class _PaperEditorScreenState extends State<PaperEditorScreen> {
       context: context,
       builder: (BuildContext dialogContext) {
         return AlertDialog(
-          title: const Text('Delete this paper?'),
-          content: const Text(
+          title: const TdText('Delete this paper?'),
+          content: const TdText(
             'The paper and its questions will be removed from this device.',
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Cancel'),
+              child: const TdText('Cancel'),
             ),
             TextButton(
               style: TextButton.styleFrom(
                 foregroundColor: TdColors.destructive,
               ),
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('Delete'),
+              child: const TdText('Delete'),
             ),
           ],
         );
@@ -408,7 +413,7 @@ class _PaperEditorScreenState extends State<PaperEditorScreen> {
       child: Row(
         children: <Widget>[
           IconButton(
-            tooltip: 'Back',
+            tooltip: context.tr('Back'),
             onPressed: () => Navigator.of(context).maybePop(),
             icon: const PhosphorIcon(
               PhosphorIconsRegular.caretLeft,
@@ -425,10 +430,10 @@ class _PaperEditorScreenState extends State<PaperEditorScreen> {
                   focusNode: _titleFocus,
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => _commitTitle(),
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     isDense: true,
                     border: InputBorder.none,
-                    hintText: 'Paper title',
+                    hintText: context.tr('Paper title'),
                   ),
                   style: const TextStyle(
                     fontSize: 17,
@@ -436,7 +441,7 @@ class _PaperEditorScreenState extends State<PaperEditorScreen> {
                     color: TdColors.textPrimary,
                   ),
                 ),
-                Text(
+                TdText(
                   _saveLabel(),
                   style: const TextStyle(
                     fontSize: 12,
@@ -447,28 +452,28 @@ class _PaperEditorScreenState extends State<PaperEditorScreen> {
             ),
           ),
           IconButton(
-            tooltip: 'Undo',
+            tooltip: context.tr('Undo'),
             onPressed: h.canUndo ? _undo : null,
             icon: const PhosphorIcon(
               PhosphorIconsRegular.arrowCounterClockwise,
             ),
           ),
           IconButton(
-            tooltip: 'Redo',
+            tooltip: context.tr('Redo'),
             onPressed: h.canRedo ? _redo : null,
             icon: const PhosphorIcon(PhosphorIconsRegular.arrowClockwise),
           ),
           PopupMenuButton<String>(
-            tooltip: 'More',
+            tooltip: context.tr('More'),
             onSelected: _onMenu,
             itemBuilder: (BuildContext _) => const <PopupMenuEntry<String>>[
               PopupMenuItem<String>(
                 value: 'duplicate',
-                child: Text('Duplicate'),
+                child: TdText('Duplicate'),
               ),
               PopupMenuItem<String>(
                 value: 'delete',
-                child: Text(
+                child: TdText(
                   'Delete',
                   style: TextStyle(color: TdColors.destructive),
                 ),
@@ -547,7 +552,7 @@ class _PaperEditorScreenState extends State<PaperEditorScreen> {
             children: <Widget>[
               PhosphorIcon(icon, color: TdColors.emerald),
               const SizedBox(height: TdSpace.xs),
-              Text(
+              TdText(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

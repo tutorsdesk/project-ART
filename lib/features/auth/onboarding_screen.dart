@@ -6,6 +6,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../auth/auth_service.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 import 'auth_widgets.dart';
 import 'sign_in_screen.dart';
@@ -119,7 +120,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: _busy ? null : _finish,
-                  child: const Text(
+                  child: const TdText(
                     'Skip',
                     style: TextStyle(color: TdColors.emerald),
                   ),
@@ -175,7 +176,7 @@ class _SlideView extends StatelessWidget {
           ),
         ),
         const SizedBox(height: TdSpace.xl),
-        Text(
+        TdText(
           slide.headline,
           textAlign: TextAlign.center,
           style: const TextStyle(
@@ -185,7 +186,7 @@ class _SlideView extends StatelessWidget {
           ),
         ),
         const SizedBox(height: TdSpace.sm),
-        Text(
+        TdText(
           slide.subtitle,
           textAlign: TextAlign.center,
           style: const TextStyle(color: TdColors.textSecondary),

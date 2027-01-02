@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization.dart';
 import '../../paper/paper_document.dart';
+import '../../paper/paper_labels.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 
 /// White A4-style preview of a paper. Tapping a question opens its editor.
 /// Text stays dark on white regardless of the app's matte theme.
@@ -22,8 +25,12 @@ class PaperPreviewCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final double base = doc.fontSize.toDouble();
     final TextStyle body = TextStyle(fontSize: base, color: _ink, height: 1.4);
+    final String lang = context.uiLanguage;
+    final String yearLabel = context.tr('Year');
+    final String timeLabel = context.tr('Time');
+    final String timeText = localizedTimeLimit(doc.timeLimitMinutes, lang);
     final List<Widget> children = <Widget>[
-      Text(
+      TdText(
         doc.title.isEmpty ? 'Untitled paper' : doc.title,
         textAlign: TextAlign.center,
         style: TextStyle(
@@ -33,8 +40,8 @@ class PaperPreviewCard extends StatelessWidget {
         ),
       ),
       const SizedBox(height: TdSpace.xs),
-      Text(
-        '${doc.subject} · Year ${doc.year}',
+      TdText(
+        '${doc.subject} · $yearLabel ${doc.year}',
         textAlign: TextAlign.center,
         style: body,
       ),
@@ -42,12 +49,15 @@ class PaperPreviewCard extends StatelessWidget {
       Row(
         children: <Widget>[
           Expanded(
-            child: Text(
-              'Time: ${timeLimitLabel(doc.timeLimitMinutes)}',
+            child: TdText(
+              '$timeLabel: $timeText',
               style: body,
             ),
           ),
-          Text('Full Marks: ${doc.totalMarks}', style: body),
+          TdText(
+            '${context.tr('Full Marks')}: ${doc.totalMarks}',
+            style: body,
+          ),
         ],
       ),
       const Divider(color: _muted, height: TdSpace.lg),
@@ -56,7 +66,7 @@ class PaperPreviewCard extends StatelessWidget {
       children.add(
         Padding(
           padding: const EdgeInsets.symmetric(vertical: TdSpace.xl),
-          child: Text(
+          child: TdText(
             'No questions yet. Tap Add Q to start.',
             textAlign: TextAlign.center,
             style: TextStyle(color: _muted, fontSize: base),
@@ -71,7 +81,7 @@ class PaperPreviewCard extends StatelessWidget {
         section = q.kind;
         children.add(const SizedBox(height: TdSpace.sm));
         children.add(
-          Text(
+          TdText(
             sectionTitleOf(q.kind),
             style: TextStyle(
               fontSize: base + 2,
@@ -116,12 +126,12 @@ class PaperPreviewCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Expanded(
-                  child: Text(
+                  child: TdText(
                     '${index + 1}. ${blank ? '(empty question)' : q.text}',
                     style: blank ? body.copyWith(color: _muted) : body,
                   ),
                 ),
-                Text('[${q.marks}]', style: body),
+                TdText('[${q.marks}]', style: body),
               ],
             ),
             if (q.kind == QuestionKind.mcq && q.options.isNotEmpty)
@@ -135,7 +145,7 @@ class PaperPreviewCard extends StatelessWidget {
   Widget _options(PaperQuestion q, TextStyle body) {
     final List<Widget> items = <Widget>[
       for (int o = 0; o < q.options.length; o++)
-        Text('${optionLetter(o)}. ${q.options[o]}', style: body),
+        TdText('${optionLetter(o)}. ${q.options[o]}', style: body),
     ];
     const EdgeInsets pad = EdgeInsets.only(left: TdSpace.md, top: 2);
     if (doc.optionsInRow) {

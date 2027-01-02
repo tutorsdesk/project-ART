@@ -13,6 +13,7 @@ import '../../omr/omr_sheet_pdf.dart';
 import '../../omr/omr_sheet_plan.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 import 'blank_omr_preview.dart';
 
@@ -94,14 +95,14 @@ class _BlankOmrScreenState extends State<BlankOmrScreen> {
       paperToken: _paperToken,
     );
     return Scaffold(
-      appBar: AppBar(title: const Text('Blank OMR Sheet')),
+      appBar: AppBar(title: const TdText('Blank OMR Sheet')),
       body: ListView(
         padding: const EdgeInsets.all(TdSpace.md),
         children: <Widget>[
           SegmentedButton<int>(
             segments: <ButtonSegment<int>>[
               for (final int n in _choices)
-                ButtonSegment<int>(value: n, label: Text('$n Q')),
+                ButtonSegment<int>(value: n, label: TdText('$n Q')),
             ],
             selected: <int>{_questionCount},
             onSelectionChanged: _busy
@@ -129,8 +130,8 @@ class _BlankOmrScreenState extends State<BlankOmrScreen> {
           TdCard(
             padding: EdgeInsets.zero,
             child: SwitchListTile(
-              title: const Text('Include QR Code'),
-              subtitle: const Text(
+              title: const TdText('Include QR Code'),
+              subtitle: const TdText(
                 'Adds a td1 code to the header. Off by default.',
               ),
               value: _includeQr,
@@ -158,7 +159,7 @@ class _BlankOmrScreenState extends State<BlankOmrScreen> {
               ),
               SizedBox(width: TdSpace.sm),
               Expanded(
-                child: Text(
+                child: TdText(
                   'Print on A4 at 100% scale. '
                   'Pink drop-out ink is invisible to the scanner.',
                   style: TextStyle(color: TdColors.textSecondary),

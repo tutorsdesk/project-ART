@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../core/localization.dart';
 import '../../paper/paper_document.dart';
 import '../../paper/ssc_2027_pattern.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 
 /// Where a new paper's content should come from.
 enum AddPaperSource { photos, pdf }
@@ -94,7 +96,7 @@ class _AddPaperDialogState extends State<_AddPaperDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            const Text(
+            const TdText(
               'Add a Paper',
               style: TextStyle(
                 fontSize: 20,
@@ -108,7 +110,7 @@ class _AddPaperDialogState extends State<_AddPaperDialog> {
               controller: _title,
               onChanged: (String _) => setState(() {}),
               decoration: InputDecoration(
-                labelText: 'Paper Title',
+                labelText: context.tr('Paper Title'),
                 errorText: _titleError,
                 border: const OutlineInputBorder(),
               ),
@@ -117,13 +119,16 @@ class _AddPaperDialogState extends State<_AddPaperDialog> {
             DropdownButtonFormField<String>(
               key: const ValueKey<String>('add-paper-subject'),
               initialValue: _subject,
-              decoration: const InputDecoration(
-                labelText: 'Subject',
+              decoration: InputDecoration(
+                labelText: context.tr('Subject'),
                 border: OutlineInputBorder(),
               ),
               items: <DropdownMenuItem<String>>[
                 for (final SscSubjectPattern p in kSscSubjectPatterns)
-                  DropdownMenuItem<String>(value: p.name, child: Text(p.name)),
+                  DropdownMenuItem<String>(
+                    value: p.name,
+                    child: TdText(p.name),
+                  ),
               ],
               onChanged: (String? v) {
                 if (v != null) {
@@ -138,7 +143,7 @@ class _AddPaperDialogState extends State<_AddPaperDialog> {
               keyboardType: TextInputType.number,
               onChanged: (String _) => setState(() {}),
               decoration: InputDecoration(
-                labelText: 'Year',
+                labelText: context.tr('Year'),
                 errorText: yearError,
                 border: const OutlineInputBorder(),
               ),
@@ -151,7 +156,7 @@ class _AddPaperDialogState extends State<_AddPaperDialog> {
                     key: const ValueKey<String>('add-paper-photos'),
                     onPressed: () => _choose(AddPaperSource.photos),
                     icon: const PhosphorIcon(PhosphorIconsRegular.image),
-                    label: const Text('From Photos'),
+                    label: const TdText('From Photos'),
                   ),
                 ),
                 const SizedBox(width: TdSpace.sm),
@@ -160,7 +165,7 @@ class _AddPaperDialogState extends State<_AddPaperDialog> {
                     key: const ValueKey<String>('add-paper-pdf'),
                     onPressed: () => _choose(AddPaperSource.pdf),
                     icon: const PhosphorIcon(PhosphorIconsRegular.filePdf),
-                    label: const Text('From PDF'),
+                    label: const TdText('From PDF'),
                   ),
                 ),
               ],
@@ -170,7 +175,7 @@ class _AddPaperDialogState extends State<_AddPaperDialog> {
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: const Text('Cancel'),
+                child: const TdText('Cancel'),
               ),
             ),
           ],

@@ -6,6 +6,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../auth/auth_service.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 import 'auth_widgets.dart';
 
@@ -150,7 +151,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               onPressed: _busy ? null : _submit,
             ),
             const SizedBox(height: TdSpace.md),
-            const Text(
+            const TdText(
               'By creating an account you agree to the Terms and Privacy '
               'Policy.',
               textAlign: TextAlign.center,

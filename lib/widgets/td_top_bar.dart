@@ -4,7 +4,9 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../core/localization.dart';
 import '../theme/design_tokens.dart';
+import 'td_text.dart';
 
 /// Flat screen header: optional back arrow, title with subtitle, and an
 /// optional trailing widget such as a status pill.
@@ -34,7 +36,7 @@ class TdTopBar extends StatelessWidget {
         children: <Widget>[
           if (canPop)
             IconButton(
-              tooltip: 'Back',
+              tooltip: context.tr('Back'),
               onPressed: () => Navigator.of(context).maybePop(),
               icon: const PhosphorIcon(
                 PhosphorIconsRegular.arrowLeft,
@@ -45,7 +47,7 @@ class TdTopBar extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(
+                TdText(
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -56,7 +58,7 @@ class TdTopBar extends StatelessWidget {
                   ),
                 ),
                 if (subtitle.isNotEmpty)
-                  Text(
+                  TdText(
                     subtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -100,7 +102,7 @@ class TdPill extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        child: Text(
+        child: TdText(
           label,
           style: TextStyle(
             fontSize: 13,

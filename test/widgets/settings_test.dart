@@ -14,7 +14,7 @@ void main() {
 
     expect(find.text('Offline Mode'), findsOneWidget);
     expect(find.text('English'), findsOneWidget);
-    expect(find.text('Bangla'), findsOneWidget);
+    expect(find.text('বাংলা'), findsOneWidget);
     expect(find.byType(Slider), findsNothing);
     expect(find.textContaining('Glass'), findsNothing);
   });

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../core/localization.dart';
 import '../../paper/paper_document.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 
 /// Bottom sheets used by the Paper Editor. Each sheet reports back through
@@ -19,7 +21,7 @@ Future<QuestionKind?> showAddKindSheet(BuildContext context) {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             const ListTile(
-              title: Text(
+              title: TdText(
                 'Add a question',
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
@@ -27,8 +29,8 @@ Future<QuestionKind?> showAddKindSheet(BuildContext context) {
             for (final QuestionKind kind in QuestionKind.values)
               ListTile(
                 key: ValueKey<String>('add-${kind.name}'),
-                title: Text(kind.label),
-                subtitle: Text(sectionTitleOf(kind)),
+                title: TdText(kind.label),
+                subtitle: TdText(sectionTitleOf(kind)),
                 onTap: () => Navigator.of(sheetContext).pop(kind),
               ),
           ],
@@ -136,7 +138,7 @@ class _QuestionEditorState extends State<_QuestionEditor> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
+          TdText(
             'Q${widget.number} · ${widget.question.kind.label}',
             style: const TextStyle(
               fontSize: 16,
@@ -150,28 +152,28 @@ class _QuestionEditorState extends State<_QuestionEditor> {
             controller: _text,
             minLines: 2,
             maxLines: 6,
-            decoration: const InputDecoration(
-              labelText: 'Question text',
+            decoration: InputDecoration(
+              labelText: context.tr('Question text'),
               border: OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: TdSpace.md),
           Row(
             children: <Widget>[
-              const Text(
+              const TdText(
                 'Marks',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
               const Spacer(),
               IconButton(
-                tooltip: 'Fewer marks',
+                tooltip: context.tr('Fewer marks'),
                 onPressed:
                     _marks > 0 ? () => setState(() => _marks -= 1) : null,
                 icon: const PhosphorIcon(PhosphorIconsRegular.minus),
               ),
-              Text('$_marks', style: const TextStyle(fontSize: 16)),
+              TdText('$_marks', style: const TextStyle(fontSize: 16)),
               IconButton(
-                tooltip: 'More marks',
+                tooltip: context.tr('More marks'),
                 onPressed: _marks < kMaxMarks
                     ? () => setState(() => _marks += 1)
                     : null,
@@ -185,7 +187,7 @@ class _QuestionEditorState extends State<_QuestionEditor> {
           TextButton(
             onPressed: widget.onDelete,
             style: TextButton.styleFrom(foregroundColor: TdColors.destructive),
-            child: const Text('Delete question'),
+            child: const TdText('Delete question'),
           ),
         ],
       ),
@@ -210,11 +212,11 @@ class _QuestionEditorState extends State<_QuestionEditor> {
         children: <Widget>[
           TextButton(
             onPressed: _options.length < kMaxOptions ? _addOption : null,
-            child: const Text('Add option'),
+            child: const TdText('Add option'),
           ),
           TextButton(
             onPressed: _options.length > 2 ? _removeOption : null,
-            child: const Text('Remove option'),
+            child: const TdText('Remove option'),
           ),
         ],
       ),
@@ -283,14 +285,14 @@ class _ReorderSheetState extends State<_ReorderSheet> {
         child: Column(
           children: <Widget>[
             const ListTile(
-              title: Text(
+              title: TdText(
                 'Reorder questions',
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
             Expanded(
               child: _order.isEmpty
-                  ? const Center(child: Text('No questions to reorder.'))
+                  ? const Center(child: TdText('No questions to reorder.'))
                   : ReorderableListView.builder(
                       buildDefaultDragHandles: false,
                       itemCount: _order.length,
@@ -307,7 +309,7 @@ class _ReorderSheetState extends State<_ReorderSheet> {
                               PhosphorIconsRegular.dotsSixVertical,
                             ),
                           ),
-                          title: Text(
+                          title: TdText(
                             'Q${i + 1} · ${q.kind.label} · $preview',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -375,24 +377,24 @@ class _TextSettingsSheetState extends State<_TextSettingsSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const Text(
+            const TdText(
               'Text and layout',
               style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
             ),
             Row(
               children: <Widget>[
-                const Text('Font size'),
+                const TdText('Font size'),
                 const Spacer(),
                 IconButton(
-                  tooltip: 'Smaller text',
+                  tooltip: context.tr('Smaller text'),
                   onPressed: _size > kMinFontSize
                       ? () => setState(() => _size -= 1)
                       : null,
                   icon: const PhosphorIcon(PhosphorIconsRegular.minus),
                 ),
-                Text('$_size pt'),
+                TdText('$_size pt'),
                 IconButton(
-                  tooltip: 'Larger text',
+                  tooltip: context.tr('Larger text'),
                   onPressed: _size < kMaxFontSize
                       ? () => setState(() => _size += 1)
                       : null,
@@ -402,7 +404,7 @@ class _TextSettingsSheetState extends State<_TextSettingsSheet> {
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Options in one row'),
+              title: const TdText('Options in one row'),
               value: _inRow,
               onChanged: (bool v) => setState(() => _inRow = v),
             ),

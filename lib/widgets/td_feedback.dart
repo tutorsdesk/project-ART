@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/design_tokens.dart';
+import 'td_text.dart';
 
 /// Shows a short, flat feedback message. Never call after an await without a
 /// mounted check.
@@ -12,7 +13,7 @@ void showTdMessage(BuildContext context, String message) {
     ?..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        content: Text(message),
+        content: TdText(message),
         backgroundColor: TdColors.emerald,
         behavior: SnackBarBehavior.floating,
       ),
@@ -29,7 +30,7 @@ class TdEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: TdSpace.lg),
-      child: Text(
+      child: TdText(
         message,
         textAlign: TextAlign.center,
         style: const TextStyle(color: TdColors.textSecondary),

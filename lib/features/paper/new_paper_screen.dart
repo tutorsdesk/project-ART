@@ -6,12 +6,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../core/localization.dart';
 import '../../data/local_records.dart';
 import '../../data/paper_document_store.dart';
 import '../../paper/paper_document.dart';
 import '../../paper/ssc_2027_pattern.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 import '../paper_editor/paper_editor_screen.dart';
 
@@ -189,7 +191,7 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
   Widget build(BuildContext context) {
     final SscSubjectPattern p = _pattern;
     return Scaffold(
-      appBar: AppBar(title: const Text('New Paper')),
+      appBar: AppBar(title: const TdText('New Paper')),
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
@@ -203,7 +205,7 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
               children: <Widget>[
                 for (final SscSubjectPattern s in kSscSubjectPatterns)
                   ChoiceChip(
-                    label: Text(s.name),
+                    label: TdText(s.name),
                     selected: _subject == s.name,
                     selectedColor: TdColors.mint,
                     backgroundColor: TdColors.surface,
@@ -213,7 +215,7 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
               ],
             ),
             const SizedBox(height: TdSpace.xs),
-            Text(
+            TdText(
               'Theory ${p.theoryMarks} · Practical ${p.practicalMarks} · '
               '${_timeLabel(p.durationMinutes)}',
               style: const TextStyle(color: TdColors.textSecondary),
@@ -225,15 +227,15 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
               runSpacing: TdSpace.sm,
               children: <Widget>[
                 ActionChip(
-                  label: const Text('SSC pattern'),
+                  label: const TdText('SSC pattern'),
                   onPressed: () => _applyPreset('pattern'),
                 ),
                 ActionChip(
-                  label: const Text('Half pattern'),
+                  label: const TdText('Half pattern'),
                   onPressed: () => _applyPreset('half'),
                 ),
                 ActionChip(
-                  label: const Text('Quick 10 MCQ'),
+                  label: const TdText('Quick 10 MCQ'),
                   onPressed: () => _applyPreset('quick'),
                 ),
               ],
@@ -266,7 +268,7 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
             if (_total > kMaxTotalQuestions)
               const Padding(
                 padding: EdgeInsets.only(top: TdSpace.xs),
-                child: Text(
+                child: TdText(
                   'An OMR sheet holds at most 100 questions.',
                   style: TextStyle(color: TdColors.destructive),
                 ),
@@ -275,9 +277,9 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
             TextField(
               controller: _title,
               onChanged: (String _) => setState(() {}),
-              decoration: const InputDecoration(
-                labelText: 'Title',
-                hintText: 'e.g. Physics Term Test 1',
+              decoration: InputDecoration(
+                labelText: context.tr('Title'),
+                hintText: context.tr('e.g. Physics Term Test 1'),
                 border: OutlineInputBorder(),
               ),
             ),
@@ -285,13 +287,13 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
             DropdownButtonFormField<int>(
               key: ValueKey<int>(_duration),
               initialValue: _duration,
-              decoration: const InputDecoration(
-                labelText: 'Time Limit',
+              decoration: InputDecoration(
+                labelText: context.tr('Time Limit'),
                 border: OutlineInputBorder(),
               ),
               items: <DropdownMenuItem<int>>[
                 for (final int m in kTimeLimitChoices)
-                  DropdownMenuItem<int>(value: m, child: Text(_timeLabel(m))),
+                  DropdownMenuItem<int>(value: m, child: TdText(_timeLabel(m))),
               ],
               onChanged: (int? v) {
                 if (v != null) {
@@ -303,7 +305,7 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
             const _SectionTitle('Chapters'),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('All chapters'),
+              title: const TdText('All chapters'),
               value: _allChapters,
               onChanged: (bool v) => setState(() => _allChapters = v),
             ),
@@ -314,14 +316,14 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
                     controller: _chapterInput,
                     enabled: !_allChapters,
                     onSubmitted: (String _) => _addChapter(),
-                    decoration: const InputDecoration(
-                      labelText: 'Chapter',
+                    decoration: InputDecoration(
+                      labelText: context.tr('Chapter'),
                       border: OutlineInputBorder(),
                     ),
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Add chapter',
+                  tooltip: context.tr('Add chapter'),
                   onPressed: _allChapters ? null : _addChapter,
                   icon: const PhosphorIcon(PhosphorIconsRegular.plus),
                 ),
@@ -334,7 +336,7 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
               children: <Widget>[
                 for (final String c in _chapters)
                   InputChip(
-                    label: Text(c),
+                    label: TdText(c),
                     onDeleted: () => setState(() => _chapters.remove(c)),
                   ),
               ],
@@ -342,7 +344,7 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
             const SizedBox(height: TdSpace.lg),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Include OMR Answer Sheet'),
+              title: const TdText('Include OMR Answer Sheet'),
               value: _includeOmr,
               onChanged: (bool v) => setState(() => _includeOmr = v),
             ),
@@ -350,7 +352,7 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
             if (!_hasChapterSource)
               const Padding(
                 padding: EdgeInsets.only(bottom: TdSpace.sm),
-                child: Text(
+                child: TdText(
                   'Add a chapter or turn on All chapters to create the paper.',
                   style: TextStyle(color: TdColors.textSecondary),
                 ),
@@ -382,7 +384,7 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: TdSpace.sm),
-      child: Text(
+      child: TdText(
         text,
         style: const TextStyle(
           fontSize: 16,
@@ -409,7 +411,7 @@ class _Stepper extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        Expanded(child: Text(label)),
+        Expanded(child: TdText(label)),
         IconButton(
           tooltip: 'Fewer $label',
           onPressed: value > 0 ? () => onChanged(value - 1) : null,
@@ -417,7 +419,7 @@ class _Stepper extends StatelessWidget {
         ),
         SizedBox(
           width: 40,
-          child: Text(
+          child: TdText(
             '$value',
             textAlign: TextAlign.center,
             style: const TextStyle(fontWeight: FontWeight.w600),

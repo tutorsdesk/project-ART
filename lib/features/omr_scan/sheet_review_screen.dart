@@ -8,6 +8,7 @@ import '../../omr/omr_report.dart';
 import '../../roster/om_roster.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_top_bar.dart';
 import '../../widgets/td_ui.dart';
 import 'scan_common.dart';
@@ -177,9 +178,9 @@ class _SheetReviewScreenState extends State<SheetReviewScreen> {
     if (s == null || sheet == null) {
       return Scaffold(
         backgroundColor: TdColors.scaffold,
-        appBar: AppBar(title: const Text('Sheet Review')),
+        appBar: AppBar(title: const TdText('Sheet Review')),
         body: const Center(
-          child: Text(
+          child: TdText(
             'This sheet is no longer in the sitting.',
             style: TextStyle(color: TdColors.textSecondary),
           ),
@@ -281,7 +282,7 @@ class _ProgressBlock extends StatelessWidget {
         Row(
           children: <Widget>[
             const Expanded(
-              child: Text(
+              child: TdText(
                 'Review Grading',
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
@@ -289,7 +290,7 @@ class _ProgressBlock extends StatelessWidget {
                 ),
               ),
             ),
-            Text(
+            TdText(
               '$checked of $total checked',
               style: const TextStyle(color: TdColors.textSecondary),
             ),
@@ -333,7 +334,7 @@ class _IdentityBlock extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const Text(
+          const TdText(
             'Roll number',
             style: TextStyle(color: TdColors.textSecondary),
           ),
@@ -418,7 +419,7 @@ class _RollBox extends StatelessWidget {
         child: SizedBox(
           height: 40,
           child: Center(
-            child: Text(
+            child: TdText(
               text,
               style: TextStyle(
                 fontSize: 16,
@@ -455,7 +456,7 @@ class _KeyButton extends StatelessWidget {
         padding: EdgeInsets.zero,
         foregroundColor: TdColors.emerald,
       ),
-      child: Text(label),
+      child: TdText(label),
     );
   }
 }
@@ -483,7 +484,7 @@ class _QuestionGrid extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const Text(
+          const TdText(
             'Answers',
             style: TextStyle(color: TdColors.textSecondary),
           ),
@@ -507,7 +508,7 @@ class _QuestionGrid extends StatelessWidget {
                       width: 40,
                       child: Column(
                         children: <Widget>[
-                          Text(
+                          TdText(
                             'Q${q + 1}',
                             style: const TextStyle(
                               fontSize: 11,
@@ -530,7 +531,7 @@ class _QuestionGrid extends StatelessWidget {
                               width: 36,
                               height: 32,
                               child: Center(
-                                child: Text(
+                                child: TdText(
                                   answers[q] == '-' ? '–' : answers[q],
                                   style: TextStyle(
                                     fontWeight: FontWeight.w700,
@@ -550,7 +551,7 @@ class _QuestionGrid extends StatelessWidget {
           ),
           if (selected != null) ...<Widget>[
             const SizedBox(height: TdSpace.sm),
-            Text(
+            TdText(
               'Q${selected! + 1}',
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
@@ -568,7 +569,7 @@ class _QuestionGrid extends StatelessWidget {
                       minimumSize: const Size(44, 40),
                       foregroundColor: TdColors.emerald,
                     ),
-                    child: Text(c == '-' ? 'Blank' : c),
+                    child: TdText(c == '-' ? 'Blank' : c),
                   ),
               ],
             ),

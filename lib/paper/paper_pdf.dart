@@ -3,13 +3,26 @@ import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../core/translate.dart';
 import 'paper_document.dart';
 import 'paper_fonts.dart';
+import 'paper_labels.dart';
 
 /// Builds an A4 PDF of [doc] with the same header and numbering as the
 /// editor preview. Text uses the bundled Noto Serif Bengali faces, so
-/// Bengali titles and questions embed correctly.
-Future<Uint8List> buildPaperPdf(PaperDocument doc) async {
+/// Bengali titles and questions embed correctly. [language] picks the
+/// labels: 'en' keeps English, 'bn' writes section titles and metadata in
+/// Bangla.
+Future<Uint8List> buildPaperPdf(
+  PaperDocument doc, {
+  String language = kLangEnglish,
+}) async {
+  String t(String english) => translateFor(english, language);
+  final String yearLabel = t('Year');
+  final String timeLabel = t('Time');
+  final String marksLabel = t('Full Marks');
+  final String timeText = localizedTimeLimit(doc.timeLimitMinutes, language);
+  final String blankLabel = t('(empty question)');
   final PaperFonts fonts = await loadPaperFonts();
   final double base = doc.fontSize.toDouble();
   final pw.TextStyle body = pw.TextStyle(font: fonts.regular, fontSize: base);
@@ -25,13 +38,15 @@ Future<Uint8List> buildPaperPdf(PaperDocument doc) async {
       ),
     ),
     pw.SizedBox(height: 4),
-    pw.Center(child: pw.Text('${doc.subject} · Year ${doc.year}', style: body)),
+    pw.Center(
+      child: pw.Text('${doc.subject} · $yearLabel ${doc.year}', style: body),
+    ),
     pw.SizedBox(height: 4),
     pw.Row(
       mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
       children: <pw.Widget>[
-        pw.Text('Time: ${timeLimitLabel(doc.timeLimitMinutes)}', style: body),
-        pw.Text('Full Marks: ${doc.totalMarks}', style: body),
+        pw.Text('$timeLabel: $timeText', style: body),
+        pw.Text('$marksLabel: ${doc.totalMarks}', style: body),
       ],
     ),
     pw.Divider(),
@@ -42,7 +57,7 @@ Future<Uint8List> buildPaperPdf(PaperDocument doc) async {
     if (q.kind != section) {
       section = q.kind;
       widgets.add(pw.SizedBox(height: 8));
-      widgets.add(pw.Text(sectionTitleOf(q.kind), style: heading));
+      widgets.add(pw.Text(t(sectionTitleOf(q.kind)), style: heading));
     }
     widgets.add(pw.SizedBox(height: 6));
     widgets.add(
@@ -51,7 +66,7 @@ Future<Uint8List> buildPaperPdf(PaperDocument doc) async {
         children: <pw.Widget>[
           pw.Expanded(
             child: pw.Text(
-              '${i + 1}. ${q.isBlank ? '(empty question)' : q.text}',
+              '${i + 1}. ${q.isBlank ? blankLabel : q.text}',
               style: body,
             ),
           ),

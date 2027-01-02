@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/design_tokens.dart';
+import 'td_text.dart';
 
 /// Solid white, 1px hairline, 16px radius surface. The only card style.
 class TdCard extends StatelessWidget {
@@ -55,7 +56,10 @@ class TdPrimaryButton extends StatelessWidget {
           ),
         ),
         onPressed: onPressed,
-        child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+        child: TdText(
+          label,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
       ),
     );
   }
@@ -86,7 +90,10 @@ class TdSecondaryButton extends StatelessWidget {
           ),
         ),
         onPressed: onPressed,
-        child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+        child: TdText(
+          label,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
       ),
     );
   }
@@ -110,7 +117,10 @@ class TdReviewBanner extends StatelessWidget {
           horizontal: TdSpace.md,
           vertical: TdSpace.sm,
         ),
-        child: Text(message, style: const TextStyle(color: TdColors.reviewInk)),
+        child: TdText(
+          message,
+          style: const TextStyle(color: TdColors.reviewInk),
+        ),
       ),
     );
   }

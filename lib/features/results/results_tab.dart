@@ -9,6 +9,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../../data/local_records.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 
 /// Results tab: 3-stat card, review CTA, and Exam History.
@@ -90,7 +91,7 @@ class _ResultsTabState extends State<ResultsTab> {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(TdSpace.md),
           children: <Widget>[
-            const Text(
+            const TdText(
               'Results',
               style: TextStyle(
                 fontSize: 22,
@@ -126,7 +127,7 @@ class _ResultsTabState extends State<ResultsTab> {
         _ReviewCta(count: stats.flagged, onTap: widget.onReviewUnclear),
       ],
       const SizedBox(height: TdSpace.lg),
-      const Text(
+      const TdText(
         'Exam History',
         style: TextStyle(
           fontSize: 18,
@@ -174,11 +175,11 @@ class _ErrorCard extends StatelessWidget {
             color: TdColors.destructive,
           ),
           const SizedBox(height: TdSpace.sm),
-          const Text(
+          const TdText(
             'Could not load results.',
             style: TextStyle(color: TdColors.textPrimary),
           ),
-          TextButton(onPressed: onRetry, child: const Text('Try again')),
+          TextButton(onPressed: onRetry, child: const TdText('Try again')),
         ],
       ),
     );
@@ -215,7 +216,7 @@ class _Stat extends StatelessWidget {
     return Expanded(
       child: Column(
         children: <Widget>[
-          Text(
+          TdText(
             value,
             style: const TextStyle(
               fontSize: 22,
@@ -224,7 +225,7 @@ class _Stat extends StatelessWidget {
             ),
           ),
           const SizedBox(height: TdSpace.xs),
-          Text(
+          TdText(
             label,
             style: const TextStyle(color: TdColors.textSecondary),
           ),
@@ -267,7 +268,7 @@ class _ReviewCta extends StatelessWidget {
               ),
               const SizedBox(width: TdSpace.sm),
               Expanded(
-                child: Text(
+                child: TdText(
                   'Review $count unclear',
                   style: const TextStyle(
                     color: TdColors.reviewInk,
@@ -294,14 +295,14 @@ class _ExamCard extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Expanded(
-            child: Text(
+            child: TdText(
               record.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(color: TdColors.textPrimary),
             ),
           ),
-          Text(
+          TdText(
             '${record.scorePercent}%',
             style: const TextStyle(
               fontWeight: FontWeight.w600,

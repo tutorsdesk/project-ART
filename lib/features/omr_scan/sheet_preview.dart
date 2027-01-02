@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 
 /// How one answer reads against the key.
 enum AnswerGrade { correct, wrong, review }
@@ -174,7 +175,7 @@ class _LegendItem extends StatelessWidget {
           child: const SizedBox(width: 12, height: 12),
         ),
         const SizedBox(width: TdSpace.xs),
-        Text(
+        TdText(
           label,
           style: const TextStyle(
             fontSize: 13,
@@ -195,7 +196,7 @@ class _Caption extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: TdSpace.xs),
-      child: Text(
+      child: TdText(
         text,
         style: const TextStyle(
           fontSize: 12,
@@ -223,7 +224,7 @@ class _MiniCell extends StatelessWidget {
         width: 28,
         height: 28,
         child: Center(
-          child: Text(
+          child: TdText(
             text.isEmpty ? '-' : text,
             style: TextStyle(
               fontSize: 13,

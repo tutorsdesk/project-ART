@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../core/localization.dart';
 import '../../data/local_records.dart';
 import '../../data/paper_document_store.dart';
 import '../../paper/paper_document.dart';
@@ -14,6 +15,7 @@ import '../../paper/paper_editing.dart';
 import '../../paper/ssc_2027_pattern.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 import '../paper_editor/add_paper_dialog.dart';
 import '../paper_editor/paper_editor_screen.dart';
@@ -214,7 +216,7 @@ class _PapersTabState extends State<PapersTab> {
               Row(
                 children: <Widget>[
                   const Expanded(
-                    child: Text(
+                    child: TdText(
                       'Papers',
                       style: TextStyle(
                         fontSize: 22,
@@ -225,10 +227,10 @@ class _PapersTabState extends State<PapersTab> {
                   ),
                   TextButton(
                     onPressed: widget.onNewPaper,
-                    child: const Text('New Paper'),
+                    child: const TdText('New Paper'),
                   ),
                   IconButton(
-                    tooltip: 'Add a paper',
+                    tooltip: context.tr('Add a paper'),
                     onPressed: () => unawaited(_addPaper()),
                     icon: const PhosphorIcon(
                       PhosphorIconsRegular.plus,
@@ -241,7 +243,7 @@ class _PapersTabState extends State<PapersTab> {
               TextField(
                 onChanged: (String v) => setState(() => _query = v),
                 decoration: InputDecoration(
-                  hintText: 'Search papers',
+                  hintText: context.tr('Search papers'),
                   filled: true,
                   fillColor: TdColors.surface,
                   prefixIcon: const PhosphorIcon(
@@ -264,7 +266,7 @@ class _PapersTabState extends State<PapersTab> {
                 children: <Widget>[
                   for (final PaperFilter f in PaperFilter.values)
                     ChoiceChip(
-                      label: Text(f.label),
+                      label: TdText(f.label),
                       selected: _filter == f,
                       selectedColor: TdColors.mint,
                       backgroundColor: TdColors.surface,
@@ -293,13 +295,13 @@ class _PapersTabState extends State<PapersTab> {
       return TdCard(
         child: Column(
           children: <Widget>[
-            const Text(
+            const TdText(
               'Could not load papers.',
               style: TextStyle(color: TdColors.textSecondary),
             ),
             TextButton(
               onPressed: () => _load(),
-              child: const Text('Try again'),
+              child: const TdText('Try again'),
             ),
           ],
         ),
@@ -345,7 +347,7 @@ class _PaperCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
+          TdText(
             paper.title,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -356,7 +358,7 @@ class _PaperCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: TdSpace.xs),
-          Text(
+          TdText(
             '${paper.questionCount} questions · ${_statusLabel(paper.status)}',
             style: const TextStyle(color: TdColors.textSecondary),
           ),
@@ -364,16 +366,16 @@ class _PaperCard extends StatelessWidget {
             children: <Widget>[
               TextButton(
                 onPressed: () => onEdit?.call(paper),
-                child: const Text('Edit'),
+                child: const TdText('Edit'),
               ),
               _action(context, 'PDF'),
               TextButton(
                 onPressed: onScanOmr,
-                child: const Text('Scan OMR'),
+                child: const TdText('Scan OMR'),
               ),
               const Spacer(),
               IconButton(
-                tooltip: 'More',
+                tooltip: context.tr('More'),
                 onPressed: () =>
                     showTdMessage(context, 'Coming in the next build'),
                 icon: const PhosphorIcon(
@@ -391,7 +393,7 @@ class _PaperCard extends StatelessWidget {
   Widget _action(BuildContext context, String label) {
     return TextButton(
       onPressed: () => showTdMessage(context, 'Coming in the next build'),
-      child: Text(label),
+      child: TdText(label),
     );
   }
 

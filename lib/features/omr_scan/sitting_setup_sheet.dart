@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization.dart';
 import '../../omr/omr_batch.dart';
 import '../../roster/om_roster.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 import 'scan_common.dart';
 
@@ -105,7 +107,7 @@ class _SittingSetupFormState extends State<_SittingSetupForm> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Text(
+            TdText(
               widget.existing == null ? 'Start a sitting' : 'Edit sitting',
               style: const TextStyle(
                 fontSize: 18,
@@ -116,10 +118,10 @@ class _SittingSetupFormState extends State<_SittingSetupForm> {
             const SizedBox(height: TdSpace.md),
             TextField(
               controller: _title,
-              decoration: const InputDecoration(labelText: 'Exam title'),
+              decoration: InputDecoration(labelText: context.tr('Exam title')),
             ),
             const SizedBox(height: TdSpace.md),
-            const Text(
+            const TdText(
               'Questions',
               style: TextStyle(color: TdColors.textSecondary),
             ),
@@ -129,7 +131,7 @@ class _SittingSetupFormState extends State<_SittingSetupForm> {
               children: <Widget>[
                 for (final int n in kBatchQuestionCounts)
                   ChoiceChip(
-                    label: Text('${n}Q'),
+                    label: TdText('${n}Q'),
                     selected: _count == n,
                     onSelected: _countLocked
                         ? null
@@ -144,7 +146,7 @@ class _SittingSetupFormState extends State<_SittingSetupForm> {
             if (_countLocked)
               const Padding(
                 padding: EdgeInsets.only(top: TdSpace.xs),
-                child: Text(
+                child: TdText(
                   'Question count is fixed after the first sheet.',
                   style: TextStyle(
                     fontSize: 12,
@@ -163,23 +165,23 @@ class _SittingSetupFormState extends State<_SittingSetupForm> {
             const SizedBox(height: TdSpace.md),
             DropdownButtonFormField<String>(
               initialValue: _rosterId,
-              decoration: const InputDecoration(labelText: 'Roster'),
+              decoration: InputDecoration(labelText: context.tr('Roster')),
               items: <DropdownMenuItem<String>>[
                 const DropdownMenuItem<String>(
                   value: '',
-                  child: Text('No roster'),
+                  child: TdText('No roster'),
                 ),
                 for (final OmRoster r in widget.rosters)
                   DropdownMenuItem<String>(
                     value: r.id,
-                    child: Text(r.name),
+                    child: TdText(r.name),
                   ),
               ],
               onChanged: (String? v) => setState(() => _rosterId = v ?? ''),
             ),
             if (_error != null) ...<Widget>[
               const SizedBox(height: TdSpace.sm),
-              Text(
+              TdText(
                 _error!,
                 style: const TextStyle(color: TdColors.destructive),
               ),

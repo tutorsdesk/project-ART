@@ -8,16 +8,17 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../auth/auth_service.dart';
+import '../../core/localization.dart';
 import '../../core/prefs_readers.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 import '../billing/plan_billing_screen.dart';
 import '../help/help_support_screen.dart';
 import '../profile/edit_profile_screen.dart';
 
 const String kOfflineModeKey = 'offline_mode';
-const String kLanguageKey = 'app_language';
 
 /// Settings: Offline Mode and the English | Bangla choice. There is no glass
 /// or blur control. Preferences are read with type-checked readers.
@@ -32,7 +33,6 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   bool _offline = false;
-  String _language = 'en';
   bool _loading = true;
   AccountProfile? _account;
 
@@ -50,8 +50,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       }
       setState(() {
         _offline = prefs.readBool(kOfflineModeKey, fallback: false);
-        final String lang = prefs.readString(kLanguageKey, fallback: 'en');
-        _language = lang == 'bn' ? 'bn' : 'en';
       });
       await _refreshAccount();
     } on Object {
@@ -87,6 +85,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<void> _pickLanguage(String code) async {
+    try {
+      await setAppLanguage(code);
+    } on Object {
+      if (mounted) {
+        showTdMessage(context, 'Could not save this setting.');
+      }
+    }
+  }
+
+  Widget _languageSwitch(BuildContext context, String lang, Widget? child) {
+    return SegmentedButton<String>(
+      segments: const <ButtonSegment<String>>[
+        ButtonSegment<String>(
+          value: kLangEnglish,
+          label: TdText('English'),
+        ),
+        ButtonSegment<String>(
+          value: kLangBangla,
+          label: TdText('বাংলা'),
+        ),
+      ],
+      selected: <String>{lang},
+      onSelectionChanged: (Set<String> next) {
+        unawaited(_pickLanguage(next.first));
+      },
+    );
+  }
+
   void _open(Widget page) {
     unawaited(
       Navigator.of(context).push<void>(
@@ -113,7 +140,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: const TdText('Settings')),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -124,8 +151,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 TdCard(
                   padding: EdgeInsets.zero,
                   child: SwitchListTile(
-                    title: const Text('Offline Mode'),
-                    subtitle: const Text('Work from saved data without sync.'),
+                    title: const TdText('Offline Mode'),
+                    subtitle: const TdText(
+                      'Work from saved data without sync.',
+                    ),
                     value: _offline,
                     onChanged: (bool v) {
                       setState(() => _offline = v);
@@ -138,25 +167,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      const Text('Language'),
+                      const TdText('Language'),
                       const SizedBox(height: TdSpace.sm),
-                      SegmentedButton<String>(
-                        segments: const <ButtonSegment<String>>[
-                          ButtonSegment<String>(
-                            value: 'en',
-                            label: Text('English'),
-                          ),
-                          ButtonSegment<String>(
-                            value: 'bn',
-                            label: Text('Bangla'),
-                          ),
-                        ],
-                        selected: <String>{_language},
-                        onSelectionChanged: (Set<String> next) {
-                          final String picked = next.first;
-                          setState(() => _language = picked);
-                          unawaited(_save(kLanguageKey, picked));
-                        },
+                      ValueListenableBuilder<String>(
+                        valueListenable: appLanguage,
+                        builder: _languageSwitch,
                       ),
                     ],
                   ),
@@ -171,7 +186,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           PhosphorIconsRegular.creditCard,
                           color: TdColors.emerald,
                         ),
-                        title: const Text('Plan & Billing'),
+                        title: const TdText('Plan & Billing'),
                         trailing: const PhosphorIcon(
                           PhosphorIconsRegular.caretRight,
                           color: TdColors.textSecondary,
@@ -184,7 +199,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           PhosphorIconsRegular.question,
                           color: TdColors.emerald,
                         ),
-                        title: const Text('Help & Support'),
+                        title: const TdText('Help & Support'),
                         trailing: const PhosphorIcon(
                           PhosphorIconsRegular.caretRight,
                           color: TdColors.textSecondary,
@@ -219,7 +234,7 @@ class _ProfileCard extends StatelessWidget {
       child: ListTile(
         leading: CircleAvatar(
           backgroundColor: TdColors.mint,
-          child: Text(
+          child: TdText(
             _initials(name),
             style: const TextStyle(
               fontWeight: FontWeight.w700,
@@ -227,8 +242,8 @@ class _ProfileCard extends StatelessWidget {
             ),
           ),
         ),
-        title: Text(name),
-        subtitle: Text(detail),
+        title: TdText(name),
+        subtitle: TdText(detail),
         trailing: const PhosphorIcon(
           PhosphorIconsRegular.pencilSimple,
           color: TdColors.emerald,

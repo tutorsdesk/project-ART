@@ -3,6 +3,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../core/localization.dart';
 import '../features/auth/splash_screen.dart';
 import '../theme/design_tokens.dart';
 
@@ -19,6 +20,9 @@ class PathdanApp extends StatelessWidget {
     return MaterialApp(
       title: 'পাঠদান',
       debugShowCheckedModeBanner: false,
+      builder: (BuildContext context, Widget? child) {
+        return TdLanguageScope(child: child ?? const SizedBox.shrink());
+      },
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: scheme,

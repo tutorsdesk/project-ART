@@ -7,6 +7,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../../auth/auth_service.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 import 'auth_widgets.dart';
 import 'create_account_screen.dart';
@@ -159,7 +160,7 @@ class _SignInScreenState extends State<SignInScreen> {
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: _busy ? null : _openForgot,
-                child: const Text(
+                child: const TdText(
                   'Forgot password?',
                   style: TextStyle(color: TdColors.emerald),
                 ),
@@ -182,7 +183,7 @@ class _SignInScreenState extends State<SignInScreen> {
             Center(
               child: TextButton(
                 onPressed: _busy ? null : _openCreate,
-                child: const Text(
+                child: const TdText(
                   'Create account',
                   style: TextStyle(color: TdColors.emerald),
                 ),

@@ -7,6 +7,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../../auth/auth_service.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 import '../ai_assistant/ai_assistant_screen.dart';
 import '../auth/sign_in_screen.dart';
@@ -28,20 +29,20 @@ class MoreTab extends StatelessWidget {
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (BuildContext dialogContext) => AlertDialog(
-        title: const Text('Sign out?'),
-        content: const Text(
+        title: const TdText('Sign out?'),
+        content: const TdText(
           'You can sign in again at any time. Your papers, rosters and '
           'scans stay on this device.',
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: const TdText('Cancel'),
           ),
           TextButton(
             style: TextButton.styleFrom(foregroundColor: TdColors.destructive),
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Sign out'),
+            child: const TdText('Sign out'),
           ),
         ],
       ),
@@ -80,7 +81,7 @@ class MoreTab extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.all(TdSpace.md),
         children: <Widget>[
-          const Text(
+          const TdText(
             'More',
             style: TextStyle(
               fontSize: 22,
@@ -162,7 +163,7 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: TdSpace.sm, left: TdSpace.xs),
-      child: Text(
+      child: TdText(
         text,
         style: const TextStyle(
           fontWeight: FontWeight.w600,
@@ -191,7 +192,7 @@ class _MoreRow extends StatelessWidget {
     final Color color = destructive ? TdColors.destructive : TdColors.emerald;
     return ListTile(
       leading: PhosphorIcon(icon, color: color),
-      title: Text(
+      title: TdText(
         label,
         style: TextStyle(
           color: destructive ? TdColors.destructive : TdColors.textPrimary,

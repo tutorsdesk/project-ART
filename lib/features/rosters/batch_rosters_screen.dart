@@ -6,9 +6,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../core/localization.dart';
 import '../../roster/om_roster.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 import 'batch_editor_screen.dart';
 
@@ -108,7 +110,7 @@ class _BatchRostersScreenState extends State<BatchRostersScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Batch Rosters')),
+      appBar: AppBar(title: const TdText('Batch Rosters')),
       body: RefreshIndicator(
         onRefresh: _load,
         child: ListView(
@@ -141,13 +143,13 @@ class _BatchRostersScreenState extends State<BatchRostersScreen> {
         TdCard(
           child: Column(
             children: <Widget>[
-              const Text(
+              const TdText(
                 'Could not load rosters.',
                 style: TextStyle(color: TdColors.textSecondary),
               ),
               TextButton(
                 onPressed: () => _load(),
-                child: const Text('Try again'),
+                child: const TdText('Try again'),
               ),
             ],
           ),
@@ -174,8 +176,8 @@ class _BatchRostersScreenState extends State<BatchRostersScreen> {
                 PhosphorIconsRegular.usersThree,
                 color: TdColors.emerald,
               ),
-              title: Text(r.name),
-              subtitle: Text('${r.entries.length} students'),
+              title: TdText(r.name),
+              subtitle: TdText('${r.entries.length} students'),
               trailing: const PhosphorIcon(
                 PhosphorIconsRegular.caretRight,
                 color: TdColors.textSecondary,
@@ -207,18 +209,18 @@ class _BatchNameDialogState extends State<_BatchNameDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('New batch'),
+      title: const TdText('New batch'),
       content: TextField(
         controller: _name,
-        decoration: const InputDecoration(
-          labelText: 'Batch name',
-          hintText: 'e.g. Class 10 – Section A',
+        decoration: InputDecoration(
+          labelText: context.tr('Batch name'),
+          hintText: context.tr('e.g. Class 10 – Section A'),
         ),
       ),
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: const TdText('Cancel'),
         ),
         TextButton(
           onPressed: () {
@@ -227,7 +229,7 @@ class _BatchNameDialogState extends State<_BatchNameDialog> {
               Navigator.of(context).pop(name);
             }
           },
-          child: const Text('Create'),
+          child: const TdText('Create'),
         ),
       ],
     );

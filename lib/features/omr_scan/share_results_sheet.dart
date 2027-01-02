@@ -8,6 +8,7 @@ import '../../omr/omr_results_pdf.dart';
 import '../../roster/om_roster.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 
 /// Share Results modal: WhatsApp preview, an "Include all students" toggle,
@@ -94,7 +95,7 @@ class _ShareResultsBodyState extends State<_ShareResultsBody> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            const Text(
+            const TdText(
               'Share results',
               style: TextStyle(
                 fontSize: 18,
@@ -112,7 +113,7 @@ class _ShareResultsBodyState extends State<_ShareResultsBody> {
                 borderRadius: BorderRadius.circular(TdRadius.control),
               ),
               child: SingleChildScrollView(
-                child: Text(
+                child: TdText(
                   _text,
                   style: const TextStyle(
                     fontSize: 13,
@@ -124,7 +125,7 @@ class _ShareResultsBodyState extends State<_ShareResultsBody> {
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Include all students'),
+              title: const TdText('Include all students'),
               value: _includeAll,
               activeThumbColor: TdColors.emerald,
               onChanged: (bool v) => setState(() => _includeAll = v),

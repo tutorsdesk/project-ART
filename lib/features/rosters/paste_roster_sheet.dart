@@ -3,8 +3,10 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../../core/localization.dart';
 import '../../roster/om_roster.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 
 /// Opens the Paste List sheet. Resolves to the parsed report when the user
@@ -66,7 +68,7 @@ class _PasteRosterSheetState extends State<_PasteRosterSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            const Text(
+            const TdText(
               'Paste List',
               style: TextStyle(
                 fontSize: 18,
@@ -75,7 +77,7 @@ class _PasteRosterSheetState extends State<_PasteRosterSheet> {
               ),
             ),
             const SizedBox(height: TdSpace.xs),
-            const Text(
+            const TdText(
               'One student per line: 101,Rahim · 101 (tab) Rahim · '
               '101 - Rahim · 101 Rahim. Bengali digits are accepted.',
               style: TextStyle(color: TdColors.textSecondary),
@@ -87,13 +89,13 @@ class _PasteRosterSheetState extends State<_PasteRosterSheet> {
               maxLines: 12,
               keyboardType: TextInputType.multiline,
               onChanged: (String _) => setState(() {}),
-              decoration: const InputDecoration(
-                hintText: 'Roll, name — one per line',
+              decoration: InputDecoration(
+                hintText: context.tr('Roll, name — one per line'),
                 border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: TdSpace.sm),
-            Text(
+            TdText(
               '$count new · ${report.duplicates} duplicate · '
               '${report.invalid} invalid · ${report.skippedHeader} header',
               style: const TextStyle(color: TdColors.textSecondary),

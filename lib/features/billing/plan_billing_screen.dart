@@ -6,6 +6,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../../services/billing_service.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_status_card.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 
 enum _PlanLoad { loading, notConnected, failed, loaded }
@@ -61,7 +62,7 @@ class _PlanBillingScreenState extends State<PlanBillingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Plan & Billing')),
+      appBar: AppBar(title: const TdText('Plan & Billing')),
       body: ListView(
         padding: const EdgeInsets.all(TdSpace.md),
         children: <Widget>[
@@ -165,12 +166,12 @@ class _PlanCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Text(
+                const TdText(
                   'Current plan',
                   style: TextStyle(color: TdColors.textSecondary),
                 ),
                 const SizedBox(height: TdSpace.xs),
-                Text(
+                TdText(
                   title,
                   style: const TextStyle(
                     fontSize: 17,
@@ -179,7 +180,7 @@ class _PlanCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: TdSpace.xs),
-                Text(
+                TdText(
                   message,
                   style: const TextStyle(color: TdColors.textSecondary),
                 ),
@@ -212,8 +213,8 @@ class _FeatureRow extends StatelessWidget {
             : PhosphorIconsRegular.info,
         color: available ? TdColors.emerald : TdColors.textSecondary,
       ),
-      title: Text(label),
-      trailing: Text(
+      title: TdText(label),
+      trailing: TdText(
         status,
         style: TextStyle(
           color: available ? TdColors.emerald : TdColors.textSecondary,
@@ -233,7 +234,7 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: TdSpace.sm),
-      child: Text(
+      child: TdText(
         text,
         style: const TextStyle(
           fontSize: 13,

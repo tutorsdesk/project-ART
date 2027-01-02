@@ -43,7 +43,38 @@ flutter test
 Platform folders (`android/`, `windows/`) are generated with
 `flutter create --platforms=android,windows --org com.pathdan .` on a
 machine with the Flutter SDK. Bundled font files go in `assets/fonts/`
-(HindSiliguri Regular and Bold).
+(HindSiliguri Regular; NotoSerifBengali Regular and Bold).
+
+## Language
+
+Settings → Language switches the UI between English and বাংলা, and the
+choice is saved. Bangla text lives in `lib/core/bn_strings.dart`, keyed by
+the English string. A key that is missing there shows English, so add an
+entry there to translate a new label. Paper PDFs use the same switch.
+
+## Release
+
+Official builds come from `.github/workflows/release.yml` when a `vX.Y.Z`
+tag is pushed. It builds the Android APK and the Windows zip, then publishes
+a GitHub release that is not a prerelease and is marked as latest.
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+To build the same artifacts locally:
+
+```bash
+flutter create --platforms=android,windows --org com.pathdan --project-name pathdan .
+python3 tool/set_platform_names.py   # sets the পাঠদান display name
+flutter build apk --release
+flutter build windows --release
+```
+
+Do not commit the generated `android/` and `windows/` folders. Release
+builds currently use the template's debug signing. Add an upload keystore
+as repository secrets before a store release.
 
 ## Rules
 

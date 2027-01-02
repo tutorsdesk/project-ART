@@ -4,17 +4,19 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../core/localization.dart';
 import '../../data/local_records.dart';
-import '../../data/paper_document_store.dart';
 import '../../data/omr_batch_store.dart';
+import '../../data/paper_document_store.dart';
 import '../../roster/om_roster.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../home/home_tab.dart';
+import '../more/more_tab.dart';
 import '../omr_scan/batch_summary_screen.dart';
 import '../omr_scan/scan_screen.dart';
 import '../paper/new_paper_screen.dart';
-import '../more/more_tab.dart';
 import '../papers/papers_tab.dart';
 import '../results/results_tab.dart';
 
@@ -49,23 +51,15 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
   int _visitToken = 0;
 
   static const List<_TabSpec> _tabs = <_TabSpec>[
-    _TabSpec(
-        'Home', 'হোম', PhosphorIconsRegular.house, PhosphorIconsFill.house),
-    _TabSpec(
-      'Papers',
-      'প্রশ্নপত্র',
-      PhosphorIconsRegular.files,
-      PhosphorIconsFill.files,
-    ),
+    _TabSpec('Home', PhosphorIconsRegular.house, PhosphorIconsFill.house),
+    _TabSpec('Papers', PhosphorIconsRegular.files, PhosphorIconsFill.files),
     _TabSpec(
       'Results',
-      'ফলাফল',
       PhosphorIconsRegular.chartBar,
       PhosphorIconsFill.chartBar,
     ),
     _TabSpec(
       'More',
-      'আরও',
       PhosphorIconsRegular.dotsThree,
       PhosphorIconsFill.dotsThree,
     ),
@@ -180,7 +174,7 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
                   NavigationRailDestination(
                     icon: PhosphorIcon(t.icon),
                     selectedIcon: PhosphorIcon(t.activeIcon),
-                    label: Text(t.label),
+                    label: TdText(t.label),
                   ),
               ],
             ),
@@ -203,7 +197,7 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
             NavigationDestination(
               icon: PhosphorIcon(t.icon),
               selectedIcon: PhosphorIcon(t.activeIcon, color: TdColors.emerald),
-              label: t.label,
+              label: context.tr(t.label),
             ),
         ],
       ),
@@ -212,10 +206,9 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
 }
 
 class _TabSpec {
-  const _TabSpec(this.label, this.labelBn, this.icon, this.activeIcon);
+  const _TabSpec(this.label, this.icon, this.activeIcon);
 
   final String label;
-  final String labelBn;
   final IconData icon;
   final IconData activeIcon;
 }

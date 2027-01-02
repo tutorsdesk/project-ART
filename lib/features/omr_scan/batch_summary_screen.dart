@@ -11,6 +11,7 @@ import '../../omr/omr_results_pdf.dart';
 import '../../roster/om_roster.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_top_bar.dart';
 import '../../widgets/td_ui.dart';
 import 'scan_common.dart';
@@ -119,7 +120,7 @@ class _BatchSummaryScreenState extends State<BatchSummaryScreen> {
               TdTopBar(title: 'Batch Summary'),
               Expanded(
                 child: Center(
-                  child: Text(
+                  child: TdText(
                     'No active sitting. Scan a sheet to start one.',
                     style: TextStyle(color: TdColors.textSecondary),
                   ),
@@ -214,7 +215,7 @@ class _Stat extends StatelessWidget {
     return Expanded(
       child: Column(
         children: <Widget>[
-          Text(
+          TdText(
             value,
             style: TextStyle(
               fontSize: 22,
@@ -222,7 +223,7 @@ class _Stat extends StatelessWidget {
               color: ink ?? TdColors.textPrimary,
             ),
           ),
-          Text(
+          TdText(
             label,
             style: const TextStyle(
               fontSize: 12,
@@ -253,7 +254,7 @@ class _ReviewUnclearButton extends StatelessWidget {
           minimumSize: const Size.fromHeight(48),
         ),
         icon: const PhosphorIcon(PhosphorIconsRegular.warning),
-        label: Text('Review $count unclear'),
+        label: TdText('Review $count unclear'),
       ),
     );
   }
@@ -278,7 +279,7 @@ class _StudentsCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const Text(
+          const TdText(
             'Students',
             style: TextStyle(
               fontWeight: FontWeight.w700,
@@ -288,7 +289,7 @@ class _StudentsCard extends StatelessWidget {
           if (rows.isEmpty)
             const Padding(
               padding: EdgeInsets.only(top: TdSpace.sm),
-              child: Text(
+              child: TdText(
                 'No sheets scanned yet.',
                 style: TextStyle(color: TdColors.textSecondary),
               ),
@@ -300,7 +301,7 @@ class _StudentsCard extends StatelessWidget {
             ),
           if (roster != null) ...<Widget>[
             const SizedBox(height: TdSpace.sm),
-            Text(
+            TdText(
               'Absent (${absent.length})',
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
@@ -310,7 +311,7 @@ class _StudentsCard extends StatelessWidget {
             for (final RosterEntry e in absent)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Text(
+                child: TdText(
                   e.name.isEmpty ? 'Roll ${e.roll}' : e.name,
                   style: const TextStyle(color: TdColors.textPrimary),
                 ),
@@ -342,11 +343,11 @@ class _StudentRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(
+                  TdText(
                     row.name.isEmpty ? 'Roll ${row.roll}' : row.name,
                     style: const TextStyle(color: TdColors.textPrimary),
                   ),
-                  Text(
+                  TdText(
                     subtitle,
                     style: const TextStyle(
                       fontSize: 12,
@@ -386,7 +387,7 @@ class _MissRateCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const Text(
+          const TdText(
             'Question Miss Rate',
             style: TextStyle(
               fontWeight: FontWeight.w700,
@@ -399,8 +400,8 @@ class _MissRateCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(
                 children: <Widget>[
-                  Expanded(child: Text('Q${m.number}')),
-                  Text(
+                  Expanded(child: TdText('Q${m.number}')),
+                  TdText(
                     '${m.missed} of ${m.total} wrong · ${m.percent}%',
                     style: const TextStyle(color: TdColors.textSecondary),
                   ),

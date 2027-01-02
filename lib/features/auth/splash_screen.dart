@@ -9,6 +9,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../../app/app_version.dart';
 import '../../auth/auth_service.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/td_text.dart';
 import '../shell/workspace_shell.dart';
 import 'onboarding_screen.dart';
 import 'sign_in_screen.dart';
@@ -85,7 +86,7 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
             ),
             const SizedBox(height: TdSpace.lg),
-            const Text(
+            const TdText(
               kAppName,
               style: TextStyle(
                 fontSize: 28,
@@ -94,7 +95,7 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
             ),
             const SizedBox(height: TdSpace.sm),
-            const Text(
+            const TdText(
               'Preparing your desk...',
               style: TextStyle(color: TdColors.textSecondary),
             ),
@@ -110,7 +111,7 @@ class _SplashScreenState extends State<SplashScreen> {
             const Spacer(),
             const Padding(
               padding: EdgeInsets.only(bottom: TdSpace.md),
-              child: Text(
+              child: TdText(
                 'Version $kAppVersion',
                 style: TextStyle(
                   fontSize: 12,

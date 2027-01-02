@@ -9,6 +9,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../../data/local_records.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 
 /// Home: greeting, two hero cards, and the three most recent papers.
@@ -110,7 +111,7 @@ class _HomeTabState extends State<HomeTab> {
             Row(
               children: <Widget>[
                 const Expanded(
-                  child: Text(
+                  child: TdText(
                     'Recent',
                     style: TextStyle(
                       fontSize: 18,
@@ -121,7 +122,7 @@ class _HomeTabState extends State<HomeTab> {
                 ),
                 TextButton(
                   onPressed: widget.onOpenPapers,
-                  child: const Text('See all'),
+                  child: const TdText('See all'),
                 ),
               ],
             ),
@@ -143,13 +144,13 @@ class _HomeTabState extends State<HomeTab> {
       return TdCard(
         child: Column(
           children: <Widget>[
-            const Text(
+            const TdText(
               'Could not load recent papers.',
               style: TextStyle(color: TdColors.textSecondary),
             ),
             TextButton(
               onPressed: () => _load(),
-              child: const Text('Try again'),
+              child: const TdText('Try again'),
             ),
           ],
         ),
@@ -176,14 +177,14 @@ class _HomeTabState extends State<HomeTab> {
                   ),
                   const SizedBox(width: TdSpace.md),
                   Expanded(
-                    child: Text(
+                    child: TdText(
                       paper.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(color: TdColors.textPrimary),
                     ),
                   ),
-                  Text(
+                  TdText(
                     '${paper.questionCount} Q',
                     style: const TextStyle(color: TdColors.textSecondary),
                   ),
@@ -207,11 +208,11 @@ class _Greeting extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(
+              TdText(
                 'Welcome back',
                 style: TextStyle(color: TdColors.textSecondary),
               ),
-              Text(
+              TdText(
                 'Teacher',
                 style: TextStyle(
                   fontSize: 22,
@@ -265,7 +266,7 @@ class _HeroCard extends StatelessWidget {
               PhosphorIcon(icon, color: foreground, size: 28),
               const SizedBox(width: TdSpace.md),
               Expanded(
-                child: Text(
+                child: TdText(
                   label,
                   style: TextStyle(
                     color: foreground,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../theme/design_tokens.dart';
+import 'td_text.dart';
 import 'td_ui.dart';
 
 /// Which failure the card describes. Offline means no connection; error
@@ -59,7 +60,7 @@ class TdStatusCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: TdSpace.md),
-                Text(
+                TdText(
                   title,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
@@ -69,7 +70,7 @@ class TdStatusCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: TdSpace.xs),
-                Text(
+                TdText(
                   message,
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: TdColors.textSecondary),

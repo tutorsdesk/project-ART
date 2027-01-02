@@ -7,6 +7,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../../services/support_info.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
+import '../../widgets/td_text.dart';
 import '../../widgets/td_ui.dart';
 
 /// One frequently asked question and its answer.
@@ -64,7 +65,7 @@ class HelpSupportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Help & Support')),
+      appBar: AppBar(title: const TdText('Help & Support')),
       body: ListView(
         padding: const EdgeInsets.all(TdSpace.md),
         children: <Widget>[
@@ -120,7 +121,7 @@ class _FaqItemState extends State<_FaqItem> {
               child: Row(
                 children: <Widget>[
                   Expanded(
-                    child: Text(
+                    child: TdText(
                       widget.faq.question,
                       style: const TextStyle(
                         fontWeight: FontWeight.w600,
@@ -146,7 +147,7 @@ class _FaqItemState extends State<_FaqItem> {
                 TdSpace.md,
                 TdSpace.md,
               ),
-              child: Text(
+              child: TdText(
                 widget.faq.answer,
                 style: const TextStyle(color: TdColors.textSecondary),
               ),
@@ -182,8 +183,8 @@ class _EmailRow extends StatelessWidget {
         PhosphorIconsRegular.envelopeSimple,
         color: TdColors.emerald,
       ),
-      title: const Text(kSupportEmail),
-      subtitle: const Text('Tap to copy the support email'),
+      title: const TdText(kSupportEmail),
+      subtitle: const TdText('Tap to copy the support email'),
       trailing: const PhosphorIcon(
         PhosphorIconsRegular.copy,
         color: TdColors.textSecondary,
@@ -202,7 +203,7 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: TdSpace.sm),
-      child: Text(
+      child: TdText(
         text,
         style: const TextStyle(
           fontSize: 13,

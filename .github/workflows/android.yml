@@ -85,6 +85,9 @@ jobs:
           if [ ! -d android ]; then
             flutter create --platforms=android --org com.pathdan --project-name pathdan .
           fi
+      - name: Set display name (CI only)
+        shell: bash
+        run: python3 tool/set_platform_names.py
       - name: Build signed APK
         if: github.event_name == 'push'
         shell: bash
