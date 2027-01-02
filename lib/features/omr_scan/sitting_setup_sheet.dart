@@ -71,8 +71,7 @@ class _SittingSetupFormState extends State<_SittingSetupForm> {
       setState(() => _error = keyError);
       return;
     }
-    final String rosterName =
-        rosterById(widget.rosters, _rosterId)?.name ?? '';
+    final String rosterName = rosterById(widget.rosters, _rosterId)?.name ?? '';
     final OmBatchSession base = widget.existing ??
         OmBatchSession(
           id: newBatchId(),
