@@ -9,6 +9,8 @@ import '../support/test_view.dart';
 
 const LocalAuthService _auth = LocalAuthService();
 
+Future<AccountProfile?> _currentAccount() => _auth.currentAccount();
+
 Future<void> _settle(WidgetTester tester) async {
   for (int i = 0; i < 10; i++) {
     await tester.pump(const Duration(milliseconds: 150));
@@ -152,8 +154,7 @@ void main() {
     await _settle(tester);
 
     expect(find.text('Recent'), findsOneWidget);
-    final AccountProfile? saved =
-        await tester.runAsync(_auth.currentAccount);
+    final AccountProfile? saved = await tester.runAsync(_currentAccount);
     expect(saved?.organization, 'Mymensingh Coaching');
     expect(saved?.email, 'rahim@example.com');
   });

@@ -10,6 +10,8 @@ import '../support/test_view.dart';
 
 const LocalAuthService _auth = LocalAuthService();
 
+Future<AccountProfile?> _currentAccount() => _auth.currentAccount();
+
 Future<void> _settle(WidgetTester tester) async {
   for (int i = 0; i < 10; i++) {
     await tester.pump(const Duration(milliseconds: 150));
@@ -59,8 +61,7 @@ void main() {
 
     expect(find.text('Welcome back'), findsOneWidget);
     expect(await tester.runAsync(_auth.isSignedIn), isFalse);
-    final AccountProfile? account =
-        await tester.runAsync(_auth.currentAccount);
+    final AccountProfile? account = await tester.runAsync(_currentAccount);
     expect(account?.email, 'rahim@example.com');
     final List<PaperSummary>? papers =
         await tester.runAsync(const PrefsPaperStore().loadPapers);
@@ -123,8 +124,7 @@ void main() {
     await _settle(tester);
 
     expect(find.text('Profile saved.'), findsOneWidget);
-    final AccountProfile? saved =
-        await tester.runAsync(_auth.currentAccount);
+    final AccountProfile? saved = await tester.runAsync(_currentAccount);
     expect(saved?.organization, 'Dhaka Academy');
     expect(saved?.name, 'Rahim Uddin');
     expect(saved?.email, 'rahim@example.com');
@@ -146,8 +146,7 @@ void main() {
     await _settle(tester);
 
     expect(find.text('Enter your full name.'), findsOneWidget);
-    final AccountProfile? saved =
-        await tester.runAsync(_auth.currentAccount);
+    final AccountProfile? saved = await tester.runAsync(_currentAccount);
     expect(saved?.name, 'Rahim Uddin');
   });
 }
