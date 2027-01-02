@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           if [ ! -d windows ]; then
-            flutter create --platforms=windows --org com.tutorsdesk --project-name pathdan .
+            flutter create --platforms=windows --org com.pathdan --project-name pathdan .
           fi
       - name: Build Windows (annotated)
         shell: bash

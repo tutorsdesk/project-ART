@@ -41,7 +41,7 @@ flutter test
 ```
 
 Platform folders (`android/`, `windows/`) are generated with
-`flutter create --platforms=android,windows --org com.tutorsdesk .` on a
+`flutter create --platforms=android,windows --org com.pathdan .` on a
 machine with the Flutter SDK. Bundled font files go in `assets/fonts/`
 (HindSiliguri Regular and Bold).
 
