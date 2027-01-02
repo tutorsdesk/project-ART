@@ -66,7 +66,7 @@ void main() {
   });
 
   group('PDF labels', () {
-    test('time limit uses Bangla words and digits in বাংলা', () {
+    test('time limit uses Bangla words and Bengali digits', () {
       expect(localizedTimeLimit(90, kLangBangla), '১ ঘণ্টা ৩০ মিনিট');
       expect(localizedTimeLimit(90, kLangEnglish), '1 hour 30 minutes');
       expect(localizedTimeLimit(0, kLangBangla), 'সময়সীমা নেই');
@@ -78,7 +78,7 @@ void main() {
       expect(translateFor(english, kLangBangla), 'বহুনির্বাচনী');
     });
 
-    test('English and বাংলা PDFs are built with different labels', () async {
+    test('English and Bangla PDFs are built with different labels', () async {
       final english = await buildPaperPdf(_doc);
       final bangla = await buildPaperPdf(_doc, language: kLangBangla);
       expect(String.fromCharCodes(bangla.take(4)), '%PDF');
