@@ -10,7 +10,7 @@ import 'omr_rectify.dart';
 import 'omr_refine.dart';
 
 /// Question counts the count detector can recognise.
-const List<int> kSupportedQuestionCounts = <int>[25, 30, 50, 100];
+const List<int> kSupportedQuestionCounts = <int>[15, 25, 30, 50, 100];
 
 enum OmrScanStatus {
   ok,

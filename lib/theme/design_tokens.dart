@@ -23,6 +23,17 @@ abstract final class TdColors {
   static const Color textPrimary = Color(0xFF171717);
   static const Color textSecondary = Color(0xFF6B7280);
   static const Color destructive = Color(0xFFB42318);
+
+  /// Sheet grading colors. Flat fills and inks only, used by the legend.
+  static const Color gradeCorrect = Color(0xFF1E7D4F);
+  static const Color gradeCorrectFill = Color(0xFFE3F2EA);
+  static const Color gradeWrong = Color(0xFFB42318);
+  static const Color gradeWrongFill = Color(0xFFFBE9E7);
+  static const Color gradeReview = Color(0xFFB45309);
+  static const Color gradeRoll = Color(0xFF1D4ED8);
+  static const Color gradeRollFill = Color(0xFFE5EDFD);
+  static const Color gradeSet = Color(0xFF0F766E);
+  static const Color gradeSetFill = Color(0xFFDDF3F0);
 }
 
 /// OMR-only colors. Kept isolated from the UI palette on purpose; never use

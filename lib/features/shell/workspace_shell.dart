@@ -5,9 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../data/local_records.dart';
+import '../../data/omr_batch_store.dart';
+import '../../roster/om_roster.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
 import '../home/home_tab.dart';
+import '../omr_scan/batch_summary_screen.dart';
+import '../omr_scan/scan_screen.dart';
 import '../paper/new_paper_screen.dart';
 import '../more/more_tab.dart';
 import '../papers/papers_tab.dart';
@@ -19,11 +23,15 @@ class WorkspaceShell extends StatefulWidget {
   const WorkspaceShell({
     this.papers = const PrefsPaperStore(),
     this.exams = const PrefsExamStore(),
+    this.omrStore = const PrefsOmrBatchStore(),
+    this.rosters = const PrefsRosterStore(),
     super.key,
   });
 
   final PaperStore papers;
   final ExamStore exams;
+  final OmrBatchStore omrStore;
+  final RosterStore rosters;
 
   @override
   State<WorkspaceShell> createState() => _WorkspaceShellState();
@@ -82,6 +90,46 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
     }
   }
 
+  Future<void> _openScan() async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (BuildContext _) => ScanScreen(
+          store: widget.omrStore,
+          rosters: widget.rosters,
+        ),
+      ),
+    );
+    if (mounted) {
+      setState(() {
+        _visitToken += 1;
+      });
+    }
+  }
+
+  Future<void> _openActiveSitting() async {
+    final bool hasActive = (await widget.omrStore.loadActive()) != null;
+    if (!mounted) {
+      return;
+    }
+    if (!hasActive) {
+      showTdMessage(context, 'Open Scan OMR to review unclear sheets');
+      return;
+    }
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (BuildContext _) => BatchSummaryScreen(
+          store: widget.omrStore,
+          rosters: widget.rosters,
+        ),
+      ),
+    );
+    if (mounted) {
+      setState(() {
+        _visitToken += 1;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final bool wide =
@@ -94,17 +142,19 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
           refreshToken: _visitToken,
           onOpenPapers: () => _select(_papersIndex),
           onNewPaper: _openNewPaper,
-          onScanOmr: () => showTdMessage(
-            context,
-            'Scanner arrives in a later build',
-          ),
+          onScanOmr: _openScan,
         ),
         PapersTab(
           papers: widget.papers,
           refreshToken: _visitToken,
           onNewPaper: _openNewPaper,
+          onScanOmr: _openScan,
         ),
-        ResultsTab(exams: widget.exams, refreshToken: _visitToken),
+        ResultsTab(
+          exams: widget.exams,
+          refreshToken: _visitToken,
+          onReviewUnclear: _openActiveSitting,
+        ),
         const MoreTab(),
       ],
     );

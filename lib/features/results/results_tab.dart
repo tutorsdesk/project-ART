@@ -17,10 +17,14 @@ class ResultsTab extends StatefulWidget {
   const ResultsTab({
     required this.exams,
     required this.refreshToken,
+    this.onReviewUnclear,
     super.key,
   });
 
   final ExamStore exams;
+
+  /// Opens the active sitting's summary so its unclear sheets can be fixed.
+  final VoidCallback? onReviewUnclear;
 
   /// Bumped by the shell on every visit to this tab.
   final int refreshToken;
@@ -119,7 +123,7 @@ class _ResultsTabState extends State<ResultsTab> {
       _StatsCard(stats: stats),
       if (stats.flagged > 0) ...<Widget>[
         const SizedBox(height: TdSpace.md),
-        _ReviewCta(count: stats.flagged),
+        _ReviewCta(count: stats.flagged, onTap: widget.onReviewUnclear),
       ],
       const SizedBox(height: TdSpace.lg),
       const Text(
@@ -232,10 +236,15 @@ class _Stat extends StatelessWidget {
 
 /// Amber call to action. It is not the emerald primary, so a screen keeps
 /// one solid emerald button.
+void _showHint(BuildContext context) {
+  showTdMessage(context, 'Open Scan OMR to review unclear sheets');
+}
+
 class _ReviewCta extends StatelessWidget {
-  const _ReviewCta({required this.count});
+  const _ReviewCta({required this.count, required this.onTap});
 
   final int count;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -244,10 +253,7 @@ class _ReviewCta extends StatelessWidget {
       borderRadius: BorderRadius.circular(TdRadius.control),
       child: InkWell(
         borderRadius: BorderRadius.circular(TdRadius.control),
-        onTap: () => showTdMessage(
-          context,
-          'Review tools arrive in a later build',
-        ),
+        onTap: onTap ?? () => _showHint(context),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: TdSpace.md,

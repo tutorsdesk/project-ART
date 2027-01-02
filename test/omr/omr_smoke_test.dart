@@ -53,12 +53,46 @@ void main() {
   });
 
   group('other supported counts', () {
-    for (final int count in <int>[25, 50, 100]) {
+    for (final int count in <int>[15, 25, 50, 100]) {
       test('${count}Q reads every answer upright', () {
         final String answers = _pattern(count);
         _expectFullRead(_scan(answers, count), answers);
       });
     }
+  });
+
+  group('count detection', () {
+    test('a 15Q sheet is detected as 15 and raises no mismatch', () {
+      final String answers = _pattern(15);
+      final OmrImage page = renderBlankPage(
+        OmrGeometry.forQuestionCount(15),
+        answers: answers,
+        roll: _roll,
+        setIndex: _setIndex,
+      );
+      final OmrSheetResult result = scanSheet(
+        renderPhoto(page),
+        questionCount: 15,
+      );
+      expect(result.status, OmrScanStatus.ok);
+      expect(result.detectedQuestionCount, 15);
+      expect(result.countMismatch, isFalse);
+    });
+
+    test('a 25Q sheet is not mistaken for 15Q', () {
+      final String answers = _pattern(25);
+      final OmrImage page = renderBlankPage(
+        OmrGeometry.forQuestionCount(25),
+        answers: answers,
+        roll: _roll,
+        setIndex: _setIndex,
+      );
+      final OmrSheetResult result = scanSheet(
+        renderPhoto(page),
+        questionCount: 25,
+      );
+      expect(result.detectedQuestionCount, 25);
+    });
   });
 
   test('bare paper with no marks is rejected, not graded as zeros', () {

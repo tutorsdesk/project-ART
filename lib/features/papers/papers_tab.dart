@@ -42,6 +42,7 @@ class PapersTab extends StatefulWidget {
     required this.papers,
     required this.refreshToken,
     required this.onNewPaper,
+    this.onScanOmr,
     super.key,
   });
 
@@ -50,6 +51,7 @@ class PapersTab extends StatefulWidget {
   /// Bumped by the shell on every visit to this tab.
   final int refreshToken;
   final VoidCallback onNewPaper;
+  final VoidCallback? onScanOmr;
 
   @override
   State<PapersTab> createState() => _PapersTabState();
@@ -232,7 +234,7 @@ class _PapersTabState extends State<PapersTab> {
         for (final PaperSummary paper in visible)
           Padding(
             padding: const EdgeInsets.only(bottom: TdSpace.sm),
-            child: _PaperCard(paper: paper),
+            child: _PaperCard(paper: paper, onScanOmr: widget.onScanOmr),
           ),
       ],
     );
@@ -240,7 +242,9 @@ class _PapersTabState extends State<PapersTab> {
 }
 
 class _PaperCard extends StatelessWidget {
-  const _PaperCard({required this.paper});
+  const _PaperCard({required this.paper, this.onScanOmr});
+
+  final VoidCallback? onScanOmr;
 
   final PaperSummary paper;
 
@@ -269,7 +273,10 @@ class _PaperCard extends StatelessWidget {
             children: <Widget>[
               _action(context, 'Edit'),
               _action(context, 'PDF'),
-              _action(context, 'Scan OMR'),
+              TextButton(
+                onPressed: onScanOmr,
+                child: const Text('Scan OMR'),
+              ),
               const Spacer(),
               IconButton(
                 tooltip: 'More',

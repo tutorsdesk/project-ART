@@ -122,6 +122,15 @@ final class ExamRecord {
 
   bool get flagged => unclearMarks > 0;
 
+  Map<String, Object?> toMap() {
+    return <String, Object?>{
+      'id': id,
+      'title': title,
+      'scorePercent': scorePercent,
+      'unclearMarks': unclearMarks,
+    };
+  }
+
   static ExamRecord? tryFromMap(Object? raw) {
     if (raw is! Map<String, Object?>) {
       return null;
