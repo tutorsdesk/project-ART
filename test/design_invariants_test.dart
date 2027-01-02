@@ -54,6 +54,15 @@ void main() {
     }
   });
 
+  test('Blank OMR screen and preview use the pink drop-out plan', () {
+    final String src = File(
+      'lib/features/omr/blank_omr_screen.dart',
+    ).readAsStringSync();
+    expect(src.contains('generateBlankOmrSheetPdf'), isTrue);
+    expect(src.contains('includeQr: _includeQr'), isTrue);
+    expect(src.contains('bool _includeQr = false'), isTrue);
+  });
+
   test('app version matches pubspec', () {
     final String pubspec = File('pubspec.yaml').readAsStringSync();
     final String version = File('lib/app/app_version.dart').readAsStringSync();

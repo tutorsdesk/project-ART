@@ -4,20 +4,37 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../data/local_records.dart';
 import '../../theme/design_tokens.dart';
-import '../../widgets/td_ui.dart';
+import '../../widgets/td_feedback.dart';
+import '../home/home_tab.dart';
+import '../more/more_tab.dart';
+import '../papers/papers_tab.dart';
+import '../results/results_tab.dart';
 
 /// Four-tab shell: Home · Papers · Results · More.
 /// Bottom bar on phones; slim left rail past 900px (Windows).
 class WorkspaceShell extends StatefulWidget {
-  const WorkspaceShell({super.key});
+  const WorkspaceShell({
+    this.papers = const PrefsPaperStore(),
+    this.exams = const PrefsExamStore(),
+    super.key,
+  });
+
+  final PaperStore papers;
+  final ExamStore exams;
 
   @override
   State<WorkspaceShell> createState() => _WorkspaceShellState();
 }
 
 class _WorkspaceShellState extends State<WorkspaceShell> {
-  int _index = 0;
+  static const int _homeIndex = 0;
+  static const int _papersIndex = 1;
+  static const int _resultsIndex = 2;
+
+  int _index = _homeIndex;
+  int _visitToken = 0;
 
   static const List<_TabSpec> _tabs = <_TabSpec>[
     _TabSpec(
@@ -42,17 +59,42 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
     ),
   ];
 
+  void _select(int i) {
+    setState(() {
+      _index = i;
+      if (i == _papersIndex || i == _resultsIndex) {
+        _visitToken += 1;
+      }
+    });
+  }
+
+  void _openNewPaper() {
+    showTdMessage(context, 'Paper editor arrives in the next build');
+  }
+
   @override
   Widget build(BuildContext context) {
     final bool wide =
         MediaQuery.sizeOf(context).width >= TdBreakpoints.railMinWidth;
     final Widget body = IndexedStack(
       index: _index,
-      children: const <Widget>[
-        _PlaceholderPage(title: 'Home'),
-        _PlaceholderPage(title: 'Papers'),
-        _PlaceholderPage(title: 'Results'),
-        _PlaceholderPage(title: 'More'),
+      children: <Widget>[
+        HomeTab(
+          papers: widget.papers,
+          onOpenPapers: () => _select(_papersIndex),
+          onNewPaper: _openNewPaper,
+          onScanOmr: () => showTdMessage(
+            context,
+            'Scanner arrives in a later build',
+          ),
+        ),
+        PapersTab(
+          papers: widget.papers,
+          refreshToken: _visitToken,
+          onNewPaper: _openNewPaper,
+        ),
+        ResultsTab(exams: widget.exams, refreshToken: _visitToken),
+        const MoreTab(),
       ],
     );
 
@@ -63,7 +105,7 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
             NavigationRail(
               backgroundColor: TdColors.surface,
               selectedIndex: _index,
-              onDestinationSelected: (int i) => setState(() => _index = i),
+              onDestinationSelected: _select,
               labelType: NavigationRailLabelType.all,
               destinations: <NavigationRailDestination>[
                 for (final _TabSpec t in _tabs)
@@ -87,7 +129,7 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
         backgroundColor: TdColors.surface,
         indicatorColor: TdColors.mint,
         selectedIndex: _index,
-        onDestinationSelected: (int i) => setState(() => _index = i),
+        onDestinationSelected: _select,
         destinations: <NavigationDestination>[
           for (final _TabSpec t in _tabs)
             NavigationDestination(
@@ -108,27 +150,4 @@ class _TabSpec {
   final String labelBn;
   final IconData icon;
   final IconData activeIcon;
-}
-
-class _PlaceholderPage extends StatelessWidget {
-  const _PlaceholderPage({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(TdSpace.lg),
-          child: TdCard(
-            child: Text(
-              title,
-              style: const TextStyle(color: TdColors.textSecondary),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
