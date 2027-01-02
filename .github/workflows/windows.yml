@@ -44,14 +44,16 @@ jobs:
           flutter test --concurrency=1 --reporter expanded > test.txt 2>&1 || rc=$?
           cat test.txt
           python3 - test.txt <<'PY'
+          # GitHub keeps only 10 annotations per step, so send one combined message.
           import sys
-          lines = [l.rstrip() for l in open(sys.argv[1], encoding='utf-8') if l.strip()]
-          keys = ('[E]', 'Expected', 'Actual', 'Exception', 'Error', 'FAILED', 'Some tests failed')
+          lines = [l.rstrip() for l in open(sys.argv[1], encoding='utf-8', errors='replace') if l.strip()]
+          keys = ('[E]', 'Expected', 'Actual', 'Exception', 'Error', 'FAILED', 'Some tests failed', 'Failed')
           picked = [l for l in lines if any(k in l for k in keys)][:40]
-          for line in picked:
-              print('::error title=test::' + line.replace('%', '%25'))
-          for line in lines[-40:]:
-              print('::error title=test-tail::' + line.replace('%', '%25'))
+          body = ['--- failure lines'] + picked + ['--- tail'] + lines[-60:]
+          text = '\n'.join(body)[-15000:]
+          text = text.encode('ascii', 'backslashreplace').decode('ascii')
+          text = text.replace('%', '%25').replace('\n', '%0A')
+          print('::error title=test-summary::' + text)
           PY
           exit $rc
       - name: Generate Windows platform folder (CI only, not committed)
