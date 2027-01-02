@@ -17,7 +17,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def patch(path, pattern, replacement):
     text = path.read_text(encoding='utf-8')
-    new, count = re.subn(pattern, replacement, text)
+    # A function keeps backslashes (the \\uXXXX escapes) literal.
+    new, count = re.subn(pattern, lambda _match: replacement, text)
     if count == 0:
         sys.exit('no match for %s in %s' % (pattern, path))
     path.write_text(new, encoding='utf-8')

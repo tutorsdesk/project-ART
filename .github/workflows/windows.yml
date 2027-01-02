@@ -66,16 +66,7 @@ jobs:
           fi
       - name: Set display name (CI only)
         shell: bash
-        run: |
-          rc=0
-          python tool/set_platform_names.py > names.txt 2>&1 || rc=$?
-          { echo "rc=$rc"; cat names.txt; echo "--- main.cpp:"; grep -n "Create" windows/runner/main.cpp || true; echo "--- Runner.rc:"; grep -n "VALUE" windows/runner/Runner.rc || true; } > names_all.txt
-          python - <<'PY'
-          text = open('names_all.txt', encoding='utf-8', errors='replace').read()
-          text = text.encode('ascii', 'backslashreplace').decode('ascii')[:3800]
-          print('::error title=names::' + text.replace('%', '%25').replace('\n', '%0A'))
-          PY
-          exit $rc
+        run: python tool/set_platform_names.py
       - name: Build Windows (annotated)
         shell: bash
         run: |
