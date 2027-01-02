@@ -49,6 +49,15 @@ jobs:
               print('::error title=test-tail::' + line.replace('%', '%25'))
           PY
           exit $rc
+      - name: Diagnose localization tests (temporary)
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          rc=0
+          flutter test --reporter expanded test/core/localization_test.dart > diag.txt 2>&1 || rc=$?
+          echo "::error title=diag-rc::rc=$rc"
+          python3 tool/diagprint_tmp.py diag.txt
       - name: Generate Windows platform folder (CI only, not committed)
         shell: bash
         run: |
