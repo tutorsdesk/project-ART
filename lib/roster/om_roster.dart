@@ -186,7 +186,7 @@ final class PrefsRosterStore implements RosterStore {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final Object? raw = prefs.get(kRostersKey);
     if (raw is! String || raw.isEmpty) {
-      return const <OmRoster>[];
+      return <OmRoster>[];
     }
     final Object? decoded = jsonDecode(raw);
     if (decoded is! List<Object?>) {

@@ -74,9 +74,8 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
     _mcq = p.mcqCount;
     _cq = p.cqCount;
     _short = p.shortCount;
-    _duration = kTimeLimitChoices.contains(p.durationMinutes)
-        ? p.durationMinutes
-        : 180;
+    _duration =
+        kTimeLimitChoices.contains(p.durationMinutes) ? p.durationMinutes : 180;
   }
 
   void _selectSubject(String name) {
@@ -391,9 +390,8 @@ class _Stepper extends StatelessWidget {
         ),
         IconButton(
           tooltip: 'More $label',
-          onPressed: value < kMaxTotalQuestions
-              ? () => onChanged(value + 1)
-              : null,
+          onPressed:
+              value < kMaxTotalQuestions ? () => onChanged(value + 1) : null,
           icon: const PhosphorIcon(PhosphorIconsRegular.plus),
         ),
       ],
