@@ -154,8 +154,7 @@ void main() {
     final SscSubjectPattern p = _subject('English 1st');
     final int reading =
         _marksWithPrefix(p, <String>['Seen', 'Poem', 'Stories']);
-    final int writing =
-        _marksWithPrefix(p, <String>['Completing', 'Dialogue']);
+    final int writing = _marksWithPrefix(p, <String>['Completing', 'Dialogue']);
     expect(reading, 70);
     expect(writing, 30);
   });

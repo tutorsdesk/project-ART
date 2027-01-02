@@ -2,14 +2,12 @@ import 'package:pathdan/data/local_records.dart';
 
 /// In-memory paper store for widget tests. Saved papers go to the front.
 final class FakePaperStore implements PaperStore {
-  FakePaperStore([List<PaperSummary>? rows])
-      : rows = rows ?? <PaperSummary>[];
+  FakePaperStore([List<PaperSummary>? rows]) : rows = rows ?? <PaperSummary>[];
 
   final List<PaperSummary> rows;
 
   @override
-  Future<List<PaperSummary>> loadPapers() async =>
-      List<PaperSummary>.of(rows);
+  Future<List<PaperSummary>> loadPapers() async => List<PaperSummary>.of(rows);
 
   @override
   Future<void> savePaper(PaperSummary paper) async {
