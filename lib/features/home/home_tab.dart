@@ -210,7 +210,7 @@ class _Greeting extends StatelessWidget {
             ],
           ),
         ),
-        const CircleAvatar(
+        CircleAvatar(
           radius: 22,
           backgroundColor: TdColors.mint,
           child: PhosphorIcon(
