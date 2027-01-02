@@ -15,7 +15,7 @@ class BlankOmrPreviewPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final double sx = size.width / OmrGeometry.pageWidth;
     final double sy = size.height / OmrGeometry.pageHeight;
-    final Color pink = TdOmrInk.dropOutPink;
+    const Color pink = TdOmrInk.dropOutPink;
 
     canvas.drawRect(
       Offset.zero & size,

@@ -134,9 +134,8 @@ class _BlankOmrScreenState extends State<BlankOmrScreen> {
                 'Adds a td1 code to the header. Off by default.',
               ),
               value: _includeQr,
-              onChanged: _busy
-                  ? null
-                  : (bool v) => setState(() => _includeQr = v),
+              onChanged:
+                  _busy ? null : (bool v) => setState(() => _includeQr = v),
             ),
           ),
           const SizedBox(height: TdSpace.lg),
