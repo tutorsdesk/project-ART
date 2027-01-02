@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="docs/images/banner.png" alt="পাঠদান: question papers and a phone scanning pink OMR sheets" width="100%">
+<img src="docs/images/banner.png" alt="পাঠদান (Pathdan) brand banner" width="100%">
 
-# পাঠদান (Pathdan)
+<h1>পাঠদান</h1>
+
+**Pathdan**  ·  ![Brand](https://img.shields.io/badge/brand-emerald%20%230D4F35-0D4F35?style=flat-square) ![Theme](https://img.shields.io/badge/theme-flat%20matte-EAF4EF?style=flat-square&labelColor=0D4F35)
 
 ### সহজ পাঠদান, নির্ভুল মূল্যায়ন
 *Simple teaching, accurate assessment.*
@@ -13,7 +15,7 @@ SSC teachers and coaching centres in Bangladesh.
 [![Android](https://github.com/tutorsdesk/project-ART/actions/workflows/android.yml/badge.svg)](https://github.com/tutorsdesk/project-ART/actions/workflows/android.yml)
 [![Windows](https://github.com/tutorsdesk/project-ART/actions/workflows/windows.yml/badge.svg)](https://github.com/tutorsdesk/project-ART/actions/workflows/windows.yml)
 [![omr-smoke](https://github.com/tutorsdesk/project-ART/actions/workflows/omr-smoke.yml/badge.svg)](https://github.com/tutorsdesk/project-ART/actions/workflows/omr-smoke.yml)
-[![Latest release](https://img.shields.io/github/v/release/tutorsdesk/project-ART?label=latest&color=E83E8C)](https://github.com/tutorsdesk/project-ART/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/tutorsdesk/project-ART?label=latest&color=0D4F35)](https://github.com/tutorsdesk/project-ART/releases/latest)
 
 [Features](#-features) · [How it works](#-how-scanning-works) · [Getting started](#-getting-started) · [Release](#-release) · [License](#-license)
 
