@@ -44,16 +44,15 @@ jobs:
           flutter test --concurrency=1 --reporter expanded > test.txt 2>&1 || rc=$?
           cat test.txt
           python3 - test.txt <<'PY'
-          # GitHub keeps only 10 annotations per step, so send one combined message.
+          # GitHub keeps 10 annotations per step, each capped at ~4k chars: send the last 10 chunks.
           import sys
           lines = [l.rstrip() for l in open(sys.argv[1], encoding='utf-8', errors='replace') if l.strip()]
-          keys = ('[E]', 'Expected', 'Actual', 'Exception', 'Error', 'FAILED', 'Some tests failed', 'Failed')
-          picked = [l for l in lines if any(k in l for k in keys)][:40]
-          body = ['--- failure lines'] + picked + ['--- tail'] + lines[-60:]
-          text = '\n'.join(body)[-15000:]
+          text = '\n'.join(lines)
           text = text.encode('ascii', 'backslashreplace').decode('ascii')
-          text = text.replace('%', '%25').replace('\n', '%0A')
-          print('::error title=test-summary::' + text)
+          chunks = [text[i:i + 3800] for i in range(0, len(text), 3800)]
+          for n, chunk in enumerate(chunks[-10:]):
+              msg = chunk.replace('%', '%25').replace('\n', '%0A')
+              print('::error title=test-end-%d::%s' % (n, msg))
           PY
           exit $rc
       - name: Generate Windows platform folder (CI only, not committed)
