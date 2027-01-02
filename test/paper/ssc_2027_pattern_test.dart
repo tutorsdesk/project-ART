@@ -152,15 +152,10 @@ void main() {
 
   test('English 1st: Reading 70 and Writing 30', () {
     final SscSubjectPattern p = _subject('English 1st');
-    final int reading = p.sections
-        .where((PatternSection s) => s.label.startsWith('Seen') ||
-            s.label.startsWith('Poem') ||
-            s.label.startsWith('Stories'))
-        .fold(0, (int a, PatternSection s) => a + s.marks);
-    final int writing = p.sections
-        .where((PatternSection s) => s.label.startsWith('Completing') ||
-            s.label == 'Dialogue')
-        .fold(0, (int a, PatternSection s) => a + s.marks);
+    final int reading =
+        _marksWithPrefix(p, <String>['Seen', 'Poem', 'Stories']);
+    final int writing =
+        _marksWithPrefix(p, <String>['Completing', 'Dialogue']);
     expect(reading, 70);
     expect(writing, 30);
   });
@@ -184,4 +179,14 @@ void main() {
   test('sscPatternFor returns null for an unknown subject', () {
     expect(sscPatternFor('Geography'), isNull);
   });
+}
+
+int _marksWithPrefix(SscSubjectPattern p, List<String> prefixes) {
+  int sum = 0;
+  for (final PatternSection s in p.sections) {
+    if (prefixes.any((String x) => s.label.startsWith(x))) {
+      sum += s.marks;
+    }
+  }
+  return sum;
 }

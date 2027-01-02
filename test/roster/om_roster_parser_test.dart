@@ -32,8 +32,8 @@ void main() {
   });
 
   test('Bengali digits normalize to ASCII and leading zeros are stripped', () {
-    final RosterParseReport r =
-        parseRosterText('০০১২,রহিম\n০০৭ করিম\n');
+    const String raw = '০০১২,রহিম\n০০৭ করিম\n';
+    final RosterParseReport r = parseRosterText(raw);
     expect(
       r.entries.map((RosterEntry e) => e.roll).toList(),
       <String>['12', '7'],
