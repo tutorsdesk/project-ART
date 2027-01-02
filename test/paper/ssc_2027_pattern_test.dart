@@ -39,7 +39,12 @@ void main() {
     ]) {
       expect(_subject(name).totalMarks, 100, reason: name);
     }
-    for (final String name in <String>['Physics', 'Chemistry', 'Biology', 'Higher Math']) {
+    for (final String name in <String>[
+      'Physics',
+      'Chemistry',
+      'Biology',
+      'Higher Math',
+    ]) {
       final SscSubjectPattern p = _subject(name);
       expect(p.theoryMarks, 75, reason: name);
       expect(p.practicalMarks, 25, reason: name);
@@ -50,7 +55,7 @@ void main() {
     expect(ict.practicalMarks, 25);
   });
 
-  test('Physics / Chemistry / Biology: 25 MCQ + 7 CQ (4 = 40) + 7 Short (5 = 10)', () {
+  test('Physics / Chemistry / Biology: 25 MCQ, 7 CQ, 7 Short', () {
     for (final String name in <String>['Physics', 'Chemistry', 'Biology']) {
       final SscSubjectPattern p = _subject(name);
       expect(p.mcqCount, 25, reason: name);
@@ -66,7 +71,7 @@ void main() {
     }
   });
 
-  test('General Math: MCQ groups fit 30, CQ answer 5 is 50, Short 10 is 20', () {
+  test('General Math: MCQ groups fit 30, CQ 50, Short 20', () {
     final SscSubjectPattern p = _subject('General Math');
     expect(p.mcqCount, 30);
     expect(p.cqCount, 8);
@@ -82,7 +87,7 @@ void main() {
     expect(_section(p, SscSectionKind.short).marks, 20);
   });
 
-  test('Higher Math: 25 MCQ, 7 CQ (answer 4 = 40), 7 Short (answer 5 = 10)', () {
+  test('Higher Math: 25 MCQ, 7 CQ (40), 7 Short (10)', () {
     final SscSubjectPattern p = _subject('Higher Math');
     expect(p.mcqCount, 25);
     expect(p.cqCount, 7);
@@ -92,8 +97,14 @@ void main() {
     expect(_section(p, SscSectionKind.short).marks, 10);
   });
 
-  test('Science group: 30 MCQ, 8 CQ (5 = 50), 15 Short (10 = 20)', () {
-    for (final String name in <String>['Science', 'BGS', 'Religion', 'Arts', 'Commerce']) {
+  test('Science group: 30 MCQ, 8 CQ (50), 15 Short (20)', () {
+    for (final String name in <String>[
+      'Science',
+      'BGS',
+      'Religion',
+      'Arts',
+      'Commerce',
+    ]) {
       final SscSubjectPattern p = _subject(name);
       expect(p.mcqCount, 30, reason: name);
       expect(p.cqCount, 8, reason: name);
@@ -131,7 +142,10 @@ void main() {
     final SscSubjectPattern p = _subject('Bangla 2nd');
     expect(p.mcqCount, 30);
     expect(
-      p.sections.where((PatternSection s) => s.kind == SscSectionKind.written).single.marks,
+      p.sections
+          .where((PatternSection s) => s.kind == SscSectionKind.written)
+          .single
+          .marks,
       70,
     );
   });
