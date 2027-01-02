@@ -275,8 +275,7 @@ class _PaperEditorScreenState extends State<PaperEditorScreen> {
       showTdMessage(context, 'An OMR sheet holds up to $kMaxOmrMcq MCQs.');
       return;
     }
-    final int sheet =
-        kSupportedQuestionCounts.firstWhere((int c) => c >= mcq);
+    final int sheet = kSupportedQuestionCounts.firstWhere((int c) => c >= mcq);
     if (sheet != mcq) {
       showTdMessage(
         context,

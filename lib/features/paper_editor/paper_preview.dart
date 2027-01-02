@@ -134,7 +134,7 @@ class PaperPreviewCard extends StatelessWidget {
       for (int o = 0; o < q.options.length; o++)
         Text('${optionLetter(o)}. ${q.options[o]}', style: body),
     ];
-    final EdgeInsets pad = const EdgeInsets.only(left: TdSpace.md, top: 2);
+    const EdgeInsets pad = EdgeInsets.only(left: TdSpace.md, top: 2);
     if (doc.optionsInRow) {
       return Padding(
         padding: pad,

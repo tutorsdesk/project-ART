@@ -165,9 +165,8 @@ class _QuestionEditorState extends State<_QuestionEditor> {
               const Spacer(),
               IconButton(
                 tooltip: 'Fewer marks',
-                onPressed: _marks > 0
-                    ? () => setState(() => _marks -= 1)
-                    : null,
+                onPressed:
+                    _marks > 0 ? () => setState(() => _marks -= 1) : null,
                 icon: const PhosphorIcon(PhosphorIconsRegular.minus),
               ),
               Text('$_marks', style: const TextStyle(fontSize: 16)),
@@ -210,24 +209,24 @@ class _QuestionEditorState extends State<_QuestionEditor> {
       Row(
         children: <Widget>[
           TextButton(
-            onPressed: _options.length < kMaxOptions
-                ? () => setState(() {
-                      _options.add(TextEditingController());
-                    })
-                : null,
+            onPressed: _options.length < kMaxOptions ? _addOption : null,
             child: const Text('Add option'),
           ),
           TextButton(
-            onPressed: _options.length > 2
-                ? () => setState(() {
-                      _options.removeLast().dispose();
-                    })
-                : null,
+            onPressed: _options.length > 2 ? _removeOption : null,
             child: const Text('Remove option'),
           ),
         ],
       ),
     ];
+  }
+
+  void _addOption() {
+    setState(() => _options.add(TextEditingController()));
+  }
+
+  void _removeOption() {
+    setState(() => _options.removeLast().dispose());
   }
 }
 
