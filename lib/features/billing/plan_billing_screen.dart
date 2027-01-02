@@ -90,13 +90,13 @@ class _PlanBillingScreenState extends State<PlanBillingScreen> {
                   available: true,
                 ),
                 Divider(height: 1, color: TdColors.hairline),
-                const _FeatureRow(
+                _FeatureRow(
                   label: 'Sync across devices',
                   status: 'Not available yet',
                   available: false,
                 ),
-                const Divider(height: 1, color: TdColors.hairline),
-                const _FeatureRow(
+                Divider(height: 1, color: TdColors.hairline),
+                _FeatureRow(
                   label: 'Shared team accounts',
                   status: 'Not available yet',
                   available: false,
