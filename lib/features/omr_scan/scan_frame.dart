@@ -77,19 +77,21 @@ class _BracketPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 4
       ..strokeCap = StrokeCap.square;
-    const double l = _inset;
-    final double r = size.width - _inset;
-    const double t = _inset;
-    final double b = size.height - _inset;
+    const Offset topLeft = Offset(_inset, _inset);
+    final Offset topRight = Offset(size.width - _inset, _inset);
+    final Offset bottomLeft = Offset(_inset, size.height - _inset);
+    final Offset bottomRight =
+        Offset(size.width - _inset, size.height - _inset);
+    _corner(canvas, paint, topLeft, _arm, _arm);
+    _corner(canvas, paint, topRight, -_arm, _arm);
+    _corner(canvas, paint, bottomLeft, _arm, -_arm);
+    _corner(canvas, paint, bottomRight, -_arm, -_arm);
+  }
+
+  void _corner(Canvas canvas, Paint paint, Offset at, double dx, double dy) {
     canvas
-      ..drawLine(Offset(l, t), Offset(l + _arm, t), paint)
-      ..drawLine(Offset(l, t), Offset(l, t + _arm), paint)
-      ..drawLine(Offset(r, t), Offset(r - _arm, t), paint)
-      ..drawLine(Offset(r, t), Offset(r, t + _arm), paint)
-      ..drawLine(Offset(l, b), Offset(l + _arm, b), paint)
-      ..drawLine(Offset(l, b), Offset(l, b - _arm), paint)
-      ..drawLine(Offset(r, b), Offset(r - _arm, b), paint)
-      ..drawLine(Offset(r, b), Offset(r, b - _arm), paint);
+      ..drawLine(at, at.translate(dx, 0), paint)
+      ..drawLine(at, at.translate(0, dy), paint);
   }
 
   @override

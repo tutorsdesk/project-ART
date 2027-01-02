@@ -28,11 +28,9 @@ bool get cameraCaptureSupported {
 
 /// Default capture: the system camera or the file picker.
 Future<Uint8List?> pickSheetBytes(ScanSource source) async {
-  final XFile? file = await ImagePicker().pickImage(
-    source: source == ScanSource.camera
-        ? ImageSource.camera
-        : ImageSource.gallery,
-  );
+  final ImageSource from =
+      source == ScanSource.camera ? ImageSource.camera : ImageSource.gallery;
+  final XFile? file = await ImagePicker().pickImage(source: from);
   if (file == null) {
     return null;
   }

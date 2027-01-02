@@ -177,7 +177,7 @@ class _SheetReviewScreenState extends State<SheetReviewScreen> {
     if (s == null || sheet == null) {
       return Scaffold(
         backgroundColor: TdColors.scaffold,
-        appBar: const AppBar(title: Text('Sheet Review')),
+        appBar: AppBar(title: const Text('Sheet Review')),
         body: const Center(
           child: Text(
             'This sheet is no longer in the sitting.',
@@ -247,9 +247,7 @@ class _SheetReviewScreenState extends State<SheetReviewScreen> {
           child: SizedBox(
             width: double.infinity,
             child: TdPrimaryButton(
-              label: _saving
-                  ? 'Saving…'
-                  : (hasNext ? 'Next Unclear →' : 'Done ✓'),
+              label: _ctaLabel(hasNext, _saving),
               onPressed: _saving ? null : _nextOrDone,
             ),
           ),
@@ -257,6 +255,14 @@ class _SheetReviewScreenState extends State<SheetReviewScreen> {
       ),
     );
   }
+}
+
+/// Label for the bottom action: saving, more unclear sheets, or finished.
+String _ctaLabel(bool hasNext, bool saving) {
+  if (saving) {
+    return 'Saving…';
+  }
+  return hasNext ? 'Next Unclear →' : 'Done ✓';
 }
 
 class _ProgressBlock extends StatelessWidget {
