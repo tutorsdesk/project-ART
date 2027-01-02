@@ -20,7 +20,10 @@ Future<void> _openScreen(WidgetTester tester, FakePaperStore store) async {
           body: TextButton(
             onPressed: () => Navigator.of(context).push<bool>(
               MaterialPageRoute<bool>(
-                builder: (BuildContext _) => NewPaperScreen(papers: store),
+                builder: (BuildContext _) => NewPaperScreen(
+                  papers: store,
+                  documents: FakePaperDocumentStore(),
+                ),
               ),
             ),
             child: const Text('open'),

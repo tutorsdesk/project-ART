@@ -4,12 +4,19 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../data/local_records.dart';
+import '../../data/paper_document_store.dart';
+import '../../paper/paper_document.dart';
+import '../../paper/paper_editing.dart';
+import '../../paper/ssc_2027_pattern.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
 import '../../widgets/td_ui.dart';
+import '../paper_editor/add_paper_dialog.dart';
+import '../paper_editor/paper_editor_screen.dart';
 
 /// Filter chips shown under the search field.
 enum PaperFilter {
@@ -43,10 +50,12 @@ class PapersTab extends StatefulWidget {
     required this.refreshToken,
     required this.onNewPaper,
     this.onScanOmr,
+    this.documents = const PrefsPaperDocumentStore(),
     super.key,
   });
 
   final PaperStore papers;
+  final PaperDocumentStore documents;
 
   /// Bumped by the shell on every visit to this tab.
   final int refreshToken;
@@ -107,6 +116,79 @@ class _PapersTabState extends State<PapersTab> {
     }
   }
 
+  /// Add a Paper: title, subject, and year, then a photo or PDF source.
+  Future<void> _addPaper() async {
+    final AddPaperRequest? request = await showAddPaperDialog(context);
+    if (request == null || !mounted) {
+      return;
+    }
+    String message;
+    if (request.source == AddPaperSource.photos) {
+      final List<XFile> files;
+      try {
+        files = await ImagePicker().pickMultiImage();
+      } on Object {
+        if (mounted) {
+          showTdMessage(
+            context,
+            'Photos are not available here. Try New Paper.',
+          );
+        }
+        return;
+      }
+      if (files.isEmpty || !mounted) {
+        return;
+      }
+      message =
+          'Received ${files.length} photo(s). Reading questions from photos '
+          'is not built yet, so add questions in the editor.';
+    } else {
+      message = 'PDF import is not built yet. Add questions in the editor.';
+    }
+    final PaperDocument doc = paperFromCounts(
+      id: newPaperId(),
+      title: request.title,
+      subject: request.subject,
+      year: request.year,
+      timeLimitMinutes: sscPatternFor(request.subject)?.durationMinutes ?? 180,
+      mcq: 0,
+      cq: 0,
+      short: 0,
+    );
+    final PaperSummary summary = summaryOf(doc, status: PaperStatus.draft);
+    try {
+      await widget.documents.saveDocument(doc);
+      await widget.papers.savePaper(summary);
+    } on Object {
+      if (mounted) {
+        showTdMessage(context, 'Could not create the paper. Try again.');
+      }
+      return;
+    }
+    if (!mounted) {
+      return;
+    }
+    unawaited(_openEditor(summary));
+    showTdMessage(context, message);
+  }
+
+  /// Opens the editor, then refreshes the list since the paper may have
+  /// changed or been deleted.
+  Future<void> _openEditor(PaperSummary paper) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (BuildContext _) => PaperEditorScreen(
+          summary: paper,
+          papers: widget.papers,
+          documents: widget.documents,
+        ),
+      ),
+    );
+    if (mounted) {
+      unawaited(_load());
+    }
+  }
+
   List<PaperSummary> get _visible {
     final String q = _query.trim().toLowerCase();
     return _papers
@@ -141,9 +223,13 @@ class _PapersTabState extends State<PapersTab> {
                       ),
                     ),
                   ),
-                  IconButton(
-                    tooltip: 'New paper',
+                  TextButton(
                     onPressed: widget.onNewPaper,
+                    child: const Text('New Paper'),
+                  ),
+                  IconButton(
+                    tooltip: 'Add a paper',
+                    onPressed: () => unawaited(_addPaper()),
                     icon: const PhosphorIcon(
                       PhosphorIconsRegular.plus,
                       color: TdColors.emerald,
@@ -234,7 +320,11 @@ class _PapersTabState extends State<PapersTab> {
         for (final PaperSummary paper in visible)
           Padding(
             padding: const EdgeInsets.only(bottom: TdSpace.sm),
-            child: _PaperCard(paper: paper, onScanOmr: widget.onScanOmr),
+            child: _PaperCard(
+              paper: paper,
+              onScanOmr: widget.onScanOmr,
+              onEdit: (PaperSummary p) => unawaited(_openEditor(p)),
+            ),
           ),
       ],
     );
@@ -242,9 +332,10 @@ class _PapersTabState extends State<PapersTab> {
 }
 
 class _PaperCard extends StatelessWidget {
-  const _PaperCard({required this.paper, this.onScanOmr});
+  const _PaperCard({required this.paper, this.onScanOmr, this.onEdit});
 
   final VoidCallback? onScanOmr;
+  final void Function(PaperSummary paper)? onEdit;
 
   final PaperSummary paper;
 
@@ -271,7 +362,10 @@ class _PaperCard extends StatelessWidget {
           ),
           Row(
             children: <Widget>[
-              _action(context, 'Edit'),
+              TextButton(
+                onPressed: () => onEdit?.call(paper),
+                child: const Text('Edit'),
+              ),
               _action(context, 'PDF'),
               TextButton(
                 onPressed: onScanOmr,

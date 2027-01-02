@@ -69,7 +69,7 @@ final class PaperSummary {
     if (id is! String || title is! String || status is! String) {
       return null;
     }
-    if (questions is! int || questions <= 0) {
+    if (questions is! int || questions < 0) {
       return null;
     }
     PaperStatus? parsed;
@@ -194,6 +194,12 @@ abstract interface class PaperStore {
 
   /// Saves [paper] as the newest entry (first in the list).
   Future<void> savePaper(PaperSummary paper);
+
+  /// Replaces the row with the same id. Does nothing when the id is unknown.
+  Future<void> updatePaper(PaperSummary paper);
+
+  /// Removes the row with [id]. Does nothing when the id is unknown.
+  Future<void> deletePaper(String id);
 }
 
 abstract interface class ExamStore {
@@ -212,6 +218,31 @@ final class PrefsPaperStore implements PaperStore {
       paper.toMap(),
       for (final PaperSummary p in existing) p.toMap(),
     ];
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString(kPapersKey, jsonEncode(rows));
+  }
+
+  @override
+  Future<void> updatePaper(PaperSummary paper) async {
+    final List<PaperSummary> existing = await loadPapers();
+    final List<Map<String, Object?>> rows = <Map<String, Object?>>[
+      for (final PaperSummary p in existing)
+        p.id == paper.id ? paper.toMap() : p.toMap(),
+    ];
+    await _writeRows(rows);
+  }
+
+  @override
+  Future<void> deletePaper(String id) async {
+    final List<PaperSummary> existing = await loadPapers();
+    final List<Map<String, Object?>> rows = <Map<String, Object?>>[
+      for (final PaperSummary p in existing)
+        if (p.id != id) p.toMap(),
+    ];
+    await _writeRows(rows);
+  }
+
+  Future<void> _writeRows(List<Map<String, Object?>> rows) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString(kPapersKey, jsonEncode(rows));
   }

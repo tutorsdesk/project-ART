@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../data/local_records.dart';
+import '../../data/paper_document_store.dart';
 import '../../data/omr_batch_store.dart';
 import '../../roster/om_roster.dart';
 import '../../theme/design_tokens.dart';
@@ -22,6 +23,7 @@ import '../results/results_tab.dart';
 class WorkspaceShell extends StatefulWidget {
   const WorkspaceShell({
     this.papers = const PrefsPaperStore(),
+    this.documents = const PrefsPaperDocumentStore(),
     this.exams = const PrefsExamStore(),
     this.omrStore = const PrefsOmrBatchStore(),
     this.rosters = const PrefsRosterStore(),
@@ -29,6 +31,7 @@ class WorkspaceShell extends StatefulWidget {
   });
 
   final PaperStore papers;
+  final PaperDocumentStore documents;
   final ExamStore exams;
   final OmrBatchStore omrStore;
   final RosterStore rosters;
@@ -80,7 +83,10 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
   Future<void> _openNewPaper() async {
     final bool? saved = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (BuildContext _) => NewPaperScreen(papers: widget.papers),
+        builder: (BuildContext _) => NewPaperScreen(
+          papers: widget.papers,
+          documents: widget.documents,
+        ),
       ),
     );
     if (saved == true && mounted) {
@@ -146,6 +152,7 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
         ),
         PapersTab(
           papers: widget.papers,
+          documents: widget.documents,
           refreshToken: _visitToken,
           onNewPaper: _openNewPaper,
           onScanOmr: _openScan,

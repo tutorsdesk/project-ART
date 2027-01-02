@@ -1,14 +1,19 @@
 // Material is still the widget library used by this app. The deprecation
 // notice points at a package this project does not depend on yet.
 // ignore: deprecated_member_use
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../data/local_records.dart';
+import '../../data/paper_document_store.dart';
+import '../../paper/paper_document.dart';
 import '../../paper/ssc_2027_pattern.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
 import '../../widgets/td_ui.dart';
+import '../paper_editor/paper_editor_screen.dart';
 
 /// Time limits offered in minutes. ICT runs 30–40 minutes, the others 3 hours.
 const List<int> kTimeLimitChoices = <int>[30, 40, 60, 90, 120, 180];
@@ -19,9 +24,14 @@ const int kMaxTotalQuestions = 100;
 /// New Paper: pick a subject (prefills the SSC 2027 counts), adjust the
 /// counts, add chapters or All chapters, and save a draft.
 class NewPaperScreen extends StatefulWidget {
-  const NewPaperScreen({required this.papers, super.key});
+  const NewPaperScreen({
+    required this.papers,
+    this.documents = const PrefsPaperDocumentStore(),
+    super.key,
+  });
 
   final PaperStore papers;
+  final PaperDocumentStore documents;
 
   @override
   State<NewPaperScreen> createState() => _NewPaperScreenState();
@@ -120,8 +130,9 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
   Future<void> _create() async {
     setState(() => _saving = true);
     try {
+      final String id = DateTime.now().microsecondsSinceEpoch.toString();
       final PaperSummary paper = PaperSummary(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        id: id,
         title: _title.text.trim(),
         status: PaperStatus.draft,
         questionCount: _total,
@@ -135,10 +146,34 @@ class _NewPaperScreenState extends State<NewPaperScreen> {
         includeOmr: _includeOmr,
       );
       await widget.papers.savePaper(paper);
+      final PaperDocument doc = paperFromCounts(
+        id: id,
+        title: paper.title,
+        subject: _subject,
+        year: DateTime.now().year.toString(),
+        timeLimitMinutes: _duration,
+        mcq: _mcq,
+        cq: _cq,
+        short: _short,
+        includeOmr: _includeOmr,
+      );
+      await widget.documents.saveDocument(doc);
       if (!mounted) {
         return;
       }
-      Navigator.of(context).pop(true);
+      // Replacing keeps the result: the shell refreshes its Papers list.
+      unawaited(
+        Navigator.of(context).pushReplacement<void, bool>(
+          MaterialPageRoute<void>(
+            builder: (BuildContext _) => PaperEditorScreen(
+              summary: paper,
+              papers: widget.papers,
+              documents: widget.documents,
+            ),
+          ),
+          result: true,
+        ),
+      );
     } on Object {
       if (mounted) {
         showTdMessage(context, 'Could not save the paper. Try again.');
