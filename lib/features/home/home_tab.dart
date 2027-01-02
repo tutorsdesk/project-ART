@@ -208,7 +208,7 @@ class _Greeting extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                'Sign in to your desk',
+                'Welcome back',
                 style: TextStyle(color: TdColors.textSecondary),
               ),
               Text(
