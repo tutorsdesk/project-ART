@@ -33,7 +33,7 @@ const ScannedSheet _clean = ScannedSheet(
 const ScannedSheet _unclear = ScannedSheet(
   id: 'b',
   roll: '1?',
-  answers: 'ABCD?BCDABCDABC?',
+  answers: 'ABCD?BCDABCDABC',
   setLetter: 'A',
 );
 
