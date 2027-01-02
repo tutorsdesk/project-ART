@@ -47,5 +47,7 @@ jobs:
           picked = [l for l in lines if any(k in l for k in keys)][:50]
           for line in picked:
               print('::error title=test::' + line.replace('%', '%25'))
+          for line in lines[-60:]:
+              print('::error title=test-tail::' + line.replace('%', '%25'))
           PY
           exit $rc
