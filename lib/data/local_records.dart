@@ -18,12 +18,45 @@ final class PaperSummary {
     required this.title,
     required this.status,
     required this.questionCount,
+    this.subject = '',
+    this.mcqCount = 0,
+    this.cqCount = 0,
+    this.shortCount = 0,
+    this.durationMinutes = 0,
+    this.chapters = const <String>[],
+    this.allChapters = false,
+    this.includeOmr = false,
   });
 
   final String id;
   final String title;
   final PaperStatus status;
   final int questionCount;
+  final String subject;
+  final int mcqCount;
+  final int cqCount;
+  final int shortCount;
+  final int durationMinutes;
+  final List<String> chapters;
+  final bool allChapters;
+  final bool includeOmr;
+
+  Map<String, Object?> toMap() {
+    return <String, Object?>{
+      'id': id,
+      'title': title,
+      'status': status.name,
+      'questionCount': questionCount,
+      'subject': subject,
+      'mcqCount': mcqCount,
+      'cqCount': cqCount,
+      'shortCount': shortCount,
+      'durationMinutes': durationMinutes,
+      'chapters': chapters,
+      'allChapters': allChapters,
+      'includeOmr': includeOmr,
+    };
+  }
 
   static PaperSummary? tryFromMap(Object? raw) {
     if (raw is! Map<String, Object?>) {
@@ -48,13 +81,30 @@ final class PaperSummary {
     if (parsed == null) {
       return null;
     }
+    final Object? subject = raw['subject'];
+    final Object? chapters = raw['chapters'];
     return PaperSummary(
       id: id,
       title: title,
       status: parsed,
       questionCount: questions,
+      subject: subject is String ? subject : '',
+      mcqCount: _intOr(raw['mcqCount']),
+      cqCount: _intOr(raw['cqCount']),
+      shortCount: _intOr(raw['shortCount']),
+      durationMinutes: _intOr(raw['durationMinutes']),
+      chapters: chapters is List<Object?>
+          ? <String>[
+              for (final Object? c in chapters)
+                if (c is String) c,
+            ]
+          : const <String>[],
+      allChapters: raw['allChapters'] == true,
+      includeOmr: raw['includeOmr'] == true,
     );
   }
+
+  static int _intOr(Object? value) => value is int ? value : 0;
 }
 
 final class ExamRecord {
@@ -132,16 +182,30 @@ final class ExamStats {
 
 abstract interface class PaperStore {
   Future<List<PaperSummary>> loadPapers();
+
+  /// Saves [paper] as the newest entry (first in the list).
+  Future<void> savePaper(PaperSummary paper);
 }
 
 abstract interface class ExamStore {
   Future<List<ExamRecord>> loadExams();
 }
 
-/// Reads papers from SharedPreferences. An empty or missing key means no
-/// papers yet.
+/// Reads and writes papers in SharedPreferences. An empty or missing key
+/// means no papers yet.
 final class PrefsPaperStore implements PaperStore {
   const PrefsPaperStore();
+
+  @override
+  Future<void> savePaper(PaperSummary paper) async {
+    final List<PaperSummary> existing = await loadPapers();
+    final List<Map<String, Object?>> rows = <Map<String, Object?>>[
+      paper.toMap(),
+      for (final PaperSummary p in existing) p.toMap(),
+    ];
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString(kPapersKey, jsonEncode(rows));
+  }
 
   @override
   Future<List<PaperSummary>> loadPapers() async {

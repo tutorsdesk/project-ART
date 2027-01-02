@@ -15,6 +15,7 @@ import '../../widgets/td_ui.dart';
 class HomeTab extends StatefulWidget {
   const HomeTab({
     required this.papers,
+    required this.refreshToken,
     required this.onOpenPapers,
     required this.onNewPaper,
     required this.onScanOmr,
@@ -22,6 +23,9 @@ class HomeTab extends StatefulWidget {
   });
 
   final PaperStore papers;
+
+  /// Bumped by the shell after a paper is saved, so Recent stays current.
+  final int refreshToken;
   final VoidCallback onOpenPapers;
   final VoidCallback onNewPaper;
   final VoidCallback onScanOmr;
@@ -39,6 +43,14 @@ class _HomeTabState extends State<HomeTab> {
   void initState() {
     super.initState();
     unawaited(_load());
+  }
+
+  @override
+  void didUpdateWidget(covariant HomeTab oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.refreshToken != widget.refreshToken) {
+      unawaited(_load());
+    }
   }
 
   Future<void> _load() async {

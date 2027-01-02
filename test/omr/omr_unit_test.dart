@@ -5,7 +5,7 @@ import 'package:pathdan/omr/omr_homography.dart';
 
 void main() {
   group('OmrGeometry', () {
-    for (final int count in <int>[25, 30, 50, 100]) {
+    for (final int count in <int>[15, 25, 30, 50, 100]) {
       test('${count}Q: options sit inside their column, above setBottom', () {
         final OmrGeometry geo = OmrGeometry.forQuestionCount(count);
         for (int column = 0; column < geo.columns; column++) {

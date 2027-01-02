@@ -26,7 +26,7 @@ class BlankOmrScreen extends StatefulWidget {
 }
 
 class _BlankOmrScreenState extends State<BlankOmrScreen> {
-  static const List<int> _choices = <int>[30, 50, 100];
+  static const List<int> _choices = <int>[15, 30, 50, 100];
 
   int _questionCount = 30;
   bool _includeQr = false;

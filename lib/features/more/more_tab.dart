@@ -8,6 +8,7 @@ import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
 import '../../widgets/td_ui.dart';
 import '../omr/blank_omr_screen.dart';
+import '../rosters/batch_rosters_screen.dart';
 import 'coming_soon_screen.dart';
 import 'settings_screen.dart';
 
@@ -78,10 +79,7 @@ class MoreTab extends StatelessWidget {
                 _MoreRow(
                   icon: PhosphorIconsRegular.usersThree,
                   label: 'Batch Rosters',
-                  onTap: () => _open(
-                    context,
-                    const ComingSoonScreen(title: 'Batch Rosters'),
-                  ),
+                  onTap: () => _open(context, const BatchRostersScreen()),
                 ),
                 const Divider(height: 1, color: TdColors.hairline),
                 _MoreRow(

@@ -8,6 +8,7 @@ import '../../data/local_records.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/td_feedback.dart';
 import '../home/home_tab.dart';
+import '../paper/new_paper_screen.dart';
 import '../more/more_tab.dart';
 import '../papers/papers_tab.dart';
 import '../results/results_tab.dart';
@@ -68,8 +69,17 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
     });
   }
 
-  void _openNewPaper() {
-    showTdMessage(context, 'Paper editor arrives in the next build');
+  Future<void> _openNewPaper() async {
+    final bool? saved = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (BuildContext _) => NewPaperScreen(papers: widget.papers),
+      ),
+    );
+    if (saved == true && mounted) {
+      setState(() {
+        _visitToken += 1;
+      });
+    }
   }
 
   @override
@@ -81,6 +91,7 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
       children: <Widget>[
         HomeTab(
           papers: widget.papers,
+          refreshToken: _visitToken,
           onOpenPapers: () => _select(_papersIndex),
           onNewPaper: _openNewPaper,
           onScanOmr: () => showTdMessage(
