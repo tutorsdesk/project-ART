@@ -149,7 +149,8 @@ void main() {
       await tester.pump();
       await tester.tap(find.byTooltip('Send'));
       await tester.pump();
-      expect(find.text('Hello'), findsNothing);
+      // Only the unsent composer text remains; no message bubble is added.
+      expect(find.text('Hello'), findsOneWidget);
       expect(find.textContaining('Here is a plan'), findsNothing);
     });
 

@@ -32,7 +32,7 @@ const List<HelpFaq> kHelpFaqs = <HelpFaq>[
         'fit-to-page.',
   ),
   HelpFaq(
-    'Can I use a black-and-white photocopy?',
+    'Can I print a black-and-white copy instead?',
     'No. A black-and-white copy loses the pink drop-out printing, so the '
         'scanner cannot read the answer grid. Print each sheet in colour '
         'from the app.',
