@@ -53,6 +53,19 @@ jobs:
               print('::error title=test-tail::' + line.replace('%', '%25'))
           PY
           exit $rc
+      - name: Diagnose each test file (temporary)
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          for t in $(find test -name '*_test.dart' | sort); do
+            rc=0
+            flutter test --reporter expanded "$t" > one.txt 2>&1 || rc=$?
+            echo "::error title=diag-rc::$t rc=$rc"
+            if [ $rc -ne 0 ]; then
+              tail -n 8 one.txt | sed 's/%/%25/g' | sed 's/^/::error title=diag-tail::/'
+            fi
+          done
       - name: Generate Windows platform folder (CI only, not committed)
         shell: bash
         run: |
