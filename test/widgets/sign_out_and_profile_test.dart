@@ -61,7 +61,8 @@ void main() {
 
     expect(find.text('Welcome back'), findsOneWidget);
     expect(await tester.runAsync(_auth.isSignedIn), isFalse);
-    final AccountProfile? account = await tester.runAsync(_currentAccount);
+    final AccountProfile? account =
+        await tester.runAsync<AccountProfile?>(_currentAccount);
     expect(account?.email, 'rahim@example.com');
     final List<PaperSummary>? papers =
         await tester.runAsync(const PrefsPaperStore().loadPapers);
@@ -124,7 +125,8 @@ void main() {
     await _settle(tester);
 
     expect(find.text('Profile saved.'), findsOneWidget);
-    final AccountProfile? saved = await tester.runAsync(_currentAccount);
+    final AccountProfile? saved =
+        await tester.runAsync<AccountProfile?>(_currentAccount);
     expect(saved?.organization, 'Dhaka Academy');
     expect(saved?.name, 'Rahim Uddin');
     expect(saved?.email, 'rahim@example.com');
@@ -146,7 +148,8 @@ void main() {
     await _settle(tester);
 
     expect(find.text('Enter your full name.'), findsOneWidget);
-    final AccountProfile? saved = await tester.runAsync(_currentAccount);
+    final AccountProfile? saved =
+        await tester.runAsync<AccountProfile?>(_currentAccount);
     expect(saved?.name, 'Rahim Uddin');
   });
 }

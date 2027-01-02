@@ -154,7 +154,8 @@ void main() {
     await _settle(tester);
 
     expect(find.text('Recent'), findsOneWidget);
-    final AccountProfile? saved = await tester.runAsync(_currentAccount);
+    final AccountProfile? saved =
+        await tester.runAsync<AccountProfile?>(_currentAccount);
     expect(saved?.organization, 'Mymensingh Coaching');
     expect(saved?.email, 'rahim@example.com');
   });
